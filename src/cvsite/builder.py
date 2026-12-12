@@ -55,6 +55,7 @@ VENUE_ABBR = {
     "Plasma and Fusion Research: Rapid Communications": "PFR",
     "Plasma and Fusion Research: Regular Articles": "PFR",
     "Plasma Physics and Controlled Fusion": "PPCF",
+    "Problems of Atomic Science and Technology, Ser. Thermonuclear Fusion": "VANT",
     "Review of Scientific Instruments": "RSI",
     "Russian Patent": "RussPat",
     "Vacuum": "Vacuum",

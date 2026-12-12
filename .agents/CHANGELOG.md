@@ -6,6 +6,11 @@ session handoffs stay in [`log/`](log/), and future work stays in
 
 ## 2026-12-13
 
+### Added three 2009-2010 VANT papers
+- A Crossref sweep found three MEPhI-era papers in Problems of Atomic Science
+  and Technology, Ser. Thermonuclear Fusion; added to the publication data and
+  the BibTeX download, linked from three projects, and abbreviated `VANT`.
+
 ### Added the 2026 Physics of Plasmas paper
 - Added Oshima et al., Phys. Plasmas 33, 102503 (2026), found on Google
   Scholar, to the publication data and the BibTeX download.

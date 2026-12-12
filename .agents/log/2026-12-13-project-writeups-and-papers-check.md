@@ -35,6 +35,18 @@ up to date with its continuation (TC logger, LabKeeper, boards).
 - Scholar also lists two 2023 meeting abstracts (JPS annual meeting, DCN27)
   that are not journal papers; left off Publications.
 - arXiv 2103.04463: site carries the current v2 title; no journal version yet.
+- **Crossref sweep (owner-approved search by name):** name-only queries are
+  noisy and ranked, so the sweep combined (a) "Kuzmin" paired with each regular
+  co-author, (b) topic-filtered queries, and (c) a full cursor-paged pass over
+  all 2,350 "Kuzmin" records published since June 2023. Since mid-2023, every
+  A. Kuzmin record with a plasma co-author is now on the site. Before that,
+  three VANT papers (Problems of Atomic Science and Technology, Ser.
+  Thermonuclear Fusion, 2009 x2 and 2010) were missing; added to JSON and bib,
+  linked from the Tore Supra, oxygen-effect and oxygen-removal projects, with
+  `VANT` added to the builder's venue abbreviations. Not added: a 2017 PFR
+  erratum and the 2022 JQSRT corrigendum. Crossref does not index the arXiv
+  preprint or the 2015 JNM particle-balance paper under the name, so the sweep
+  is strong evidence, not proof, for pre-2023 years.
 - Other newer item: the PSI-2026 BH-divertor paper, under review at Nuclear
   Materials and Energy (JNME-D-26-00222R1, round-2 revision due 2026-12-20).
   Not added: the site lists published work only.
@@ -67,6 +79,31 @@ up to date with its continuation (TC logger, LabKeeper, boards).
   `date.today()` (`experience_duration` in `src/cvsite/builder.py`), so they
   freeze at the last deploy. Fix options: recompute in the About runtime JS
   from a `data-start` attribute, or a scheduled rebuild.
+
+## Bug scan (subagent, read-only, 2026-12-13)
+No build warnings and no console errors on 19 pages at 1280 and 375 px. Ranked
+findings, none fixed yet:
+1. `projects/hydrogen-retention-tore-supra/index.md:22`: a `###` heading and a
+   paragraph render as table rows (no blank line after the table). Live on
+   both sites.
+2. About: the "Hydrogen Getter Films" link points at a missing project.
+3. Bib drift: fixed today for DOIs; Featured/Corresponding flags still differ
+   for about 15 entries, and re-running `scripts/bib2json.py` would wipe
+   JSON-only fields.
+4. Printing About leaves Experience invisible (scroll-reveal opacity).
+5. Hidden "Back to top" button and closed mobile menu still take Tab stops.
+6. Gallery lightbox sits under the header (z-index 2000 vs 9999); thumbnails
+   not keyboard-reachable.
+7. Mobile Details drawer does not trap or return focus.
+8. Experience durations freeze at build time.
+9. Data glitches: raw `Br{\'e}mond`, "arXive", "Physics of Plasma", article
+   numbers lost leading zeros, mixed author name formats, conference typos.
+10. 14 images lack entries in `image-sizes.json`; 5 unreferenced images ship.
+11. Unmatched related DOIs are skipped silently; `#anchor` links in project
+    markdown would resolve against `<base href="/">`.
+12. No description/OG tags on publications and project pages; no `<main>` on
+    three pages; unused Google font import.
+Mirror drift: only `a7f2c0d` (publication filter CSS) is not in the mirror.
 
 ## Next
 - paperlib's `#_My` shelf lacks the 2026 PoP paper (PDF not available here).

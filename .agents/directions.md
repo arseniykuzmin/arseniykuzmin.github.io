@@ -115,6 +115,13 @@ needs a cross-repo deploy token or deploy key stored as a repo secret.
   last deploy (seen 2026-12-13: "7y 7m" for 12/2018–present). Recompute in
   the browser from the start date, keeping the built value as fallback.
 
+### 6. Bug-scan fixes
+- Twelve ranked findings from the 2026-12-13 scan are listed in
+  `log/2026-12-13-project-writeups-and-papers-check.md`. First three to fix:
+  the Tore Supra table that swallows a heading, print-hidden Experience on
+  About, and the lightbox under the header. Several touch the web UI, so the
+  Fleet UI route applies to them.
+
 ### 5. Broken About link
 - The Kyoto University experience entry in `data/about.json` links
   `projects.html#hydrogen-gettering` ("Hydrogen Getter Films"); no such
