@@ -105,6 +105,34 @@ findings, none fixed yet:
     three pages; unused Google font import.
 Mirror drift: only `a7f2c0d` (publication filter CSS) is not in the mirror.
 
+## Top bug fixes (owner: "Fix top bugs first")
+Fleet web-UI law read in full first (RULES §10, `WEBUI.md`,
+`WEBUI-COOKBOOK.md`): the print, durations and lightbox fixes touch the UI.
+- Tore Supra: blank line after the table; the `###` heading renders and joins
+  the outline.
+- About: removed the dead "Hydrogen Getter Films" link from `about.json`.
+- Durations: the template writes `data-start`/`data-end`; the About runtime
+  recounts open-ended entries at load, keeping the built value as fallback.
+  Proven in the live DOM by re-running the counter with the clock set to
+  July 2027 ("8y 7m"; closed entries unchanged).
+- Print: the scroll-reveal fade is now `screen`-only. A headless Chrome
+  print-to-PDF of About, rendered to an image, showed all six Experience
+  entries. The same render showed a second, unreported defect: the fixed
+  header repeated on page 2 over the first entry. Fixed with a print rule
+  (header printed once, at the top of page 1; back-to-top hidden), re-printed
+  and re-checked.
+- Lightbox: z-index 10030, above the header (9999) and the Details drawer
+  (10020); prev/next buttons labelled. At 740x360 the image top hits the
+  image, not the header; Escape and backdrop click still close.
+
+Perimeter Walk (scratch `cvsite serve` on 8790; no lab service exists for this
+site): all local links on the changed pages return 200; outline anchors land
+below the 64px header; project rails read 72px at 0/25/50/75/100% scroll at
+1280x1000 and 1280x700; at 700px the left project list scrolls inside its
+own rail (law-compliant) with the last project reachable; Back, Forward and
+reload on a deep link restore the page. Not walked: Firefox/Safari, touch,
+screen readers.
+
 ## Next
 - paperlib's `#_My` shelf lacks the 2026 PoP paper (PDF not available here).
 - Owner review of the new texts; merge `dev` to `master` and push when

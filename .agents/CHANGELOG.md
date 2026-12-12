@@ -6,6 +6,13 @@ session handoffs stay in [`log/`](log/), and future work stays in
 
 ## 2026-12-13
 
+### Fixed the top bug-scan findings
+- Tore Supra heading no longer renders as a table row; dead About link removed.
+- Experience durations recount in the browser, so they no longer freeze at
+  the last deploy.
+- Printing About shows Experience, and the header prints once.
+- The gallery lightbox opens above the site header; its arrows are labelled.
+
 ### Added three 2009-2010 VANT papers
 - A Crossref sweep found three MEPhI-era papers in Problems of Atomic Science
   and Technology, Ser. Thermonuclear Fusion; added to the publication data and

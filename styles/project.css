@@ -655,7 +655,7 @@ body.project-drawer-open {
   align-items:center;
   justify-content:center;
   background:rgba(0,0,0,.8);
-  z-index:2000;
+  z-index:10030; /* above the site header (9999) and Details drawer (10020) */
   cursor:zoom-out;
 }
 #imgLightbox.show{display:flex}

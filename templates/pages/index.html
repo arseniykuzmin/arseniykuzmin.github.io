@@ -136,7 +136,7 @@
                         <span class="experience-meta">
                             <span class="experience-dates">{{ exp.startDate | e }} - {{ exp.endDate | e }}</span>
 {% if duration %}
-                            <span class="experience-duration">{{ duration }}</span>
+                            <span class="experience-duration" data-start="{{ exp.startDate | e }}" data-end="{{ exp.endDate | e }}">{{ duration }}</span>
 {% endif %}
                         </span>
                     </summary>

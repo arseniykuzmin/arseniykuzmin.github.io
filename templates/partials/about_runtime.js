@@ -98,6 +98,38 @@
 })();
 
 (function () {
+    // The build writes each duration as of build day; recount here so an
+    // open-ended entry ("Present") stays current between deploys.
+    var spans = document.querySelectorAll('.experience-duration[data-start]');
+    if (!spans.length) return;
+
+    function monthIndex(value) {
+        var match = /^\s*(\d{1,2})\/(\d{4})\s*$/.exec(value || '');
+        if (!match) return null;
+        var month = parseInt(match[1], 10);
+        if (month < 1 || month > 12) return null;
+        return parseInt(match[2], 10) * 12 + (month - 1);
+    }
+
+    var today = new Date();
+    var current = today.getFullYear() * 12 + today.getMonth();
+
+    spans.forEach(function (span) {
+        var start = monthIndex(span.getAttribute('data-start'));
+        var endText = (span.getAttribute('data-end') || '').trim().toLowerCase();
+        var end = endText === 'present' ? current : monthIndex(endText);
+        if (start === null || end === null || end < start) return;
+        var months = end - start;
+        var years = Math.floor(months / 12);
+        var rest = months % 12;
+        var parts = [];
+        if (years) parts.push(years + 'y');
+        if (rest || !parts.length) parts.push(rest + 'm');
+        span.textContent = parts.join(' ');
+    });
+})();
+
+(function () {
     var reduceMotion = false;
     if (window.matchMedia) {
         reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

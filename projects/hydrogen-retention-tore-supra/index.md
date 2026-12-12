@@ -19,6 +19,7 @@ We investigated hydrogen retention in Tore-Supra tokamak tiles after several pla
 | Ion flux density $j$  | $(1\text{–}2)\times10^{19}\ \mathrm{at\\,s^{-1}\\,m^{-2}}$ |
 | Ion energy $E_i$      | $\sim 100\ \mathrm{eV}$                                    |
 | Tile temperature      | $500\text{–}600\ \mathrm{K}$                               |
+
 ### He glow conditioning
 $> 20$ discharges; He$^{+}$ bombardment of inner wall.
 

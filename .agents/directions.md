@@ -110,22 +110,14 @@ needs a cross-repo deploy token or deploy key stored as a repo secret.
 - Candidate new card: BH emission in LHD during boron powder injection, once
   the NME paper is accepted.
 
-### 4. Live experience durations
-- About's duration badges are computed at build time, so they freeze at the
-  last deploy (seen 2026-12-13: "7y 7m" for 12/2018–present). Recompute in
-  the browser from the start date, keeping the built value as fallback.
-
-### 6. Bug-scan fixes
+### 4. Bug-scan fixes
 - Twelve ranked findings from the 2026-12-13 scan are listed in
-  `log/2026-12-13-project-writeups-and-papers-check.md`. First three to fix:
-  the Tore Supra table that swallows a heading, print-hidden Experience on
-  About, and the lightbox under the header. Several touch the web UI, so the
-  Fleet UI route applies to them.
+  `log/2026-12-13-project-writeups-and-papers-check.md`. Fixed 2026-12-13:
+  1, 2, 4, the lightbox stacking half of 6, and 8. Still open: 3 (bib flags
+  and `bib2json.py` overwrite risk), 5, the keyboard half of 6, 7, 9-12.
+  Several touch the web UI, so the Fleet UI route applies to them.
 
-### 5. Broken About link
-- The Kyoto University experience entry in `data/about.json` links
-  `projects.html#hydrogen-gettering` ("Hydrogen Getter Films"); no such
-  project exists.
+
 
 ## Open user decisions
 - Whether to retire, archive, or leave the historical `.agents` copy in

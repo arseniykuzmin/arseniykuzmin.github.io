@@ -623,3 +623,16 @@ html.dark-mode #publicationCount {
     }
 }
 
+/* MARK: Print */
+@media print {
+    /* A fixed header repeats on every printed page and covers its first
+       lines; print it once, at the top of the first page. */
+    .site-header {
+        position: absolute;
+        box-shadow: none;
+    }
+
+    .scroll-to-top-button {
+        display: none;
+    }
+}

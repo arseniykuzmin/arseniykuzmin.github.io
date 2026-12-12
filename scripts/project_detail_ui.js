@@ -5,12 +5,12 @@
   const lightbox = document.createElement("div");
   lightbox.id = "imgLightbox";
   lightbox.innerHTML =
-    '<button class="nav prev">&#10094;</button>' +
+    '<button class="nav prev" type="button" aria-label="Previous image">&#10094;</button>' +
     "<figure>" +
     '<img alt="">' +
     "<figcaption></figcaption>" +
     "</figure>" +
-    '<button class="nav next">&#10095;</button>';
+    '<button class="nav next" type="button" aria-label="Next image">&#10095;</button>';
   let isSwiping = false;
   let touchStartX = 0;
 
