@@ -20,6 +20,12 @@ gallery:
     caption: A sibling 3D-printed module — the probe-heater box — small, self-contained, and slide-in, the way the design is heading.
   - src: /projects/plasma-device-control-unit/controlunit-tclogger.jpg
     caption: The new direction in the flesh — a networked ESP32 thermocouple logger, 3D-printed, with an OLED readout and phone access over Wi-Fi.
+  - src: /projects/plasma-device-control-unit/controlunit-hall-head-breakout.jpg
+    caption: December 2026 — the current box's Hall head (top) above the ESP32 logger breakout, both custom aklab boards, on a 3D-printed base.
+  - src: /projects/plasma-device-control-unit/controlunit-hall-head.jpg
+    caption: The Hall head, first revision — a LEM HO 6-P transducer with the measured wire through its aperture, read by a 24-bit ADS1220 ADC.
+  - src: /projects/plasma-device-control-unit/controlunit-current-box.jpg
+    caption: The assembled current box showing its reading on the OLED. Like every box, it logs to its own SD card and serves its own Wi-Fi page.
 ---
 
 An open-source control and data-acquisition unit for my plasma irradiation and
@@ -80,7 +86,7 @@ That plan is now hardware on the bench:
   box. The boxes never depend on it: each keeps measuring and writing its own
   SD card, which stays the original record.
 - **Boards.** Custom KiCad boards, generated from Python sources: a head for
-  the current box (first revision ordered in late 2026), a front panel with
+  the current box (first revision built and reading in December 2026), a front panel with
   the display, buttons and status LEDs on one cable, and a second-generation
   logger motherboard that puts the clock and SD card on the board itself.
 

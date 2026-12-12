@@ -138,5 +138,17 @@
   "static/kaa.png": {
     "width": 946,
     "height": 1171
+  },
+  "projects/plasma-device-control-unit/controlunit-hall-head-breakout.jpg": {
+    "width": 1200,
+    "height": 1600
+  },
+  "projects/plasma-device-control-unit/controlunit-hall-head.jpg": {
+    "width": 1200,
+    "height": 1600
+  },
+  "projects/plasma-device-control-unit/controlunit-current-box.jpg": {
+    "width": 1200,
+    "height": 1600
   }
 }
