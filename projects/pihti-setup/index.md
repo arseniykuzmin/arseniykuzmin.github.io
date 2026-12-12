@@ -107,13 +107,25 @@ brings in the bellows stage with a transfer probe.
 
 ## What came out of it
 
-- A combined atomic and ionic hydrogen flux probe, calibrated in PIHTI and
-  published in *Fusion Engineering and Design* (2023).
-- Conference presentations on the oxygen effect on hydrogen permeation
-  (ITC-30 2021, MRM 2023, ICMSET 2024) and on boron-containing films (ICFRM
-  2025); see
-  [Conferences](conferences.html).
-- Three manuscripts in preparation: hydrogen permeation through B-N-O films
-  on nickel (on arXiv soon), the oxygen effect on permeation through nickel
-  and PdCu, and in-situ Raman of boron films under hydrogen–oxygen plasma.
-- Several student theses, from students who ran much of this work with me.
+- **A probe method.** A combined atomic and ionic hydrogen flux probe,
+  calibrated in PIHTI and published in *Fusion Engineering and Design*
+  (2023).
+- **Three manuscripts in preparation:** hydrogen permeation through B-N-O
+  films on nickel (on arXiv soon), the oxygen effect on permeation through
+  nickel and PdCu, and in-situ Raman of boron films under hydrogen–oxygen
+  plasma.
+- **International conferences:** ITC-30 2021, MRM 2023, ICMSET 2024 and
+  ICFRM 2025; see [Conferences](conferences.html).
+- **Domestic meetings:** nine presentations, three by me and six by
+  students, mostly at meetings of the Physical Society of Japan (JPS)
+  and the Japan Society of Plasma Science and Nuclear Fusion Research
+  (JSPF):
+    - calibrating permeation probes for atomic hydrogen (JPS 2020, JSPF 2020,
+      JPS 2021);
+    - how oxygen in the plasma changes hydrogen permeation through PdCu
+      (JPS 2022) and nickel (two talks at JPS 2023);
+    - boron films measured in situ with laser tools (JSPF 2024, JPS 2025, and
+      the 2025 plasma and fusion young researchers' summer school).
+- **Theses:** ten bachelor's and five master's theses came out of work on
+  PIHTI between 2020 and 2026, and two more master's theses are due in
+  early 2027. The students ran much of this work with me.

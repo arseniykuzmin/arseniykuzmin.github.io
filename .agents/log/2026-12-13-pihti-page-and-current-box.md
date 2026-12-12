@@ -78,6 +78,31 @@ Agent: Claude Opus 5.5, on `dev`. Follows
 - Checks: build clean, 14 gallery images present and sized, no console
   errors, wide layouts open whole in the photo viewer.
 
+## Later still: "What came out of it" expanded
+- Owner: the output is more than listed; students presented at JSPF
+  (プラズマ・核融合学会) and JPS (日本物理学会), and so did he. Count bachelor's
+  and master's theses; no names.
+- Sources (local only, no web search): the per-meeting folders under
+  `10-Research/50-Conferences` (abstracts, application forms, proceedings,
+  slides), the owner's vault conference and people notes, a NIFS report
+  draft, and the student map kept with the oxygen paper. The theses
+  themselves carry no talk lists.
+- Confirmed domestic presentations on PIHTI work (9; 3 by the owner):
+  probe calibration (JPS 2020, JSPF 2020 poster, JPS 2021); oxygen and
+  permeation through PdCu (JPS 2022) and Ni (JPS 2023, two talks); boron
+  films with in-situ laser tools (JSPF 2024 poster, JPS 2025, the 2025 plasma
+  and fusion young researchers' summer school).
+- Not on the page, unconfirmed: a JPS 2024 student talk on Fulcher-band
+  spectroscopy (vault says the abstract was planned/applied, no talk record);
+  two JPS 2026 student abstracts reviewed in August 2026 (titles and whether
+  they were given are not recorded locally). Ask the owner before adding.
+- Theses counted from the student map and the theses: 10 bachelor's
+  (FY2019-FY2025) and 5 master's (FY2020-FY2025) on PIHTI, 2 master's due
+  February 2027. One FY2020 bachelor's thesis used the PIHTI hot-cathode
+  discharge and counts; the same student's master's used other discharge
+  devices and does not. A QUEST-only master's and an unrelated Raman master's
+  are excluded.
+
 ## Next
 - BN paper on arXiv (owner expects next week): add it to publications and
   link it from the PIHTI page; its setup figures can join the gallery then.
