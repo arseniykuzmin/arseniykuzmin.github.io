@@ -19,7 +19,9 @@ the QUEST/PSI publications, a populated Control Unit project, polished
 publication/conference listing alignment, a mobile project Details drawer, and
 the navbar initialization flash fix, compact publication-card role/filter
 pills, project-to-publication card links, a first WebP image pass, and
-system-following theme initialization.
+system-following theme initialization. Since 2026-12-13 also live: the PIHTI project,
+the filled-in publication-backed project pages, four newly found papers and
+the top bug-scan fixes.
 
 ## Confirmed decisions
 - **Source of truth:** `arseniykuzmin.github.io`.

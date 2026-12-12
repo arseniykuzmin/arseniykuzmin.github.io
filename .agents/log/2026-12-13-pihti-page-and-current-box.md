@@ -106,8 +106,16 @@ Agent: Claude Opus 5.5, on `dev`. Follows
   devices and does not. A QUEST-only master's and an unrelated Raman master's
   are excluded.
 
+## Published (owner approved, 2026-12-13)
+- Source: `master` fast-forwarded to `dev` and pushed (a7f2c0d..fbb27f5);
+  the Pages deploy served the new PIHTI page within a minute.
+- Mirror: fresh build of fbb27f5 copied into `cvpage` (20 new, 26 changed
+  files, none stale), committed as f1f56bc and pushed (e3f63dc..f1f56bc);
+  its old `.agents` edits were left unstaged.
+- Checked on both live sites: PIHTI page and lab photo, Hall current-box
+  photos, the PoP DOI, the ICFRM fix. Before pushing, the outgoing commits
+  were scanned: no private text, no image metadata.
+
 ## Next
 - BN paper on arXiv (owner expects next week): add it to publications and
   link it from the PIHTI page; its setup figures can join the gallery then.
-- Owner review of the PIHTI text; then merge `dev` to `master`, push, and
-  refresh the `queezz.github.io` mirror.
