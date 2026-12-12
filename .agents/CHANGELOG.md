@@ -4,6 +4,17 @@ Completed CV-site work. Keep this as the compact historical ledger; detailed
 session handoffs stay in [`log/`](log/), and future work stays in
 [`directions.md`](directions.md).
 
+## 2026-12-13
+
+### Filled in publication-backed project pages
+- Rewrote the QUEST permeation, LHD carbon flow, H₂ spectroscopy, Fulcher-α
+  analyzer and echelle toolchain pages with period, lab, links and sectioned
+  bodies drawn from the paper abstracts and repository READMEs.
+- Updated the Control Unit page with its 2026 capabilities and the ESP32 box
+  family that continues it (TC logger, LabKeeper, boards).
+- Linked more related papers from `data/projects.json` and fixed visible
+  title typos.
+
 ## 2026-07-09
 
 ### Polished mobile publication filters

@@ -104,8 +104,21 @@ needs a cross-repo deploy token or deploy key stored as a repo secret.
   scale.
 
 ### 3. Project content details
-- Fill in missing project metadata/details where available, especially periods,
-  links, tags, and short project-specific notes for the mobile Details drawer.
+- Publication-backed pages were filled in on 2026-12-13 (see the log). Still
+  thin: `wc-film-growth-model`, `cell-adhesion-study`; still without period or
+  lab: the MEPhI-era projects.
+- Candidate new card: BH emission in LHD during boron powder injection, once
+  the NME paper is accepted.
+
+### 4. Live experience durations
+- About's duration badges are computed at build time, so they freeze at the
+  last deploy (seen 2026-12-13: "7y 7m" for 12/2018–present). Recompute in
+  the browser from the start date, keeping the built value as fallback.
+
+### 5. Broken About link
+- The Kyoto University experience entry in `data/about.json` links
+  `projects.html#hydrogen-gettering` ("Hydrogen Getter Films"); no such
+  project exists.
 
 ## Open user decisions
 - Whether to retire, archive, or leave the historical `.agents` copy in

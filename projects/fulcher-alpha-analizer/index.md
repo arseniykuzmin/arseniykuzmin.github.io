@@ -1,1 +1,36 @@
-This python project workes with molecular hydrogen Fulcher-alpha emission. It analized 1 and 2 temperature Boltzman distributino, and calculates rotational and vibrational temperatures of hydrogen molecules in the ground (X) and excited (d) states. The code is avaliable on <a href='https://github.com/queezz/fulcheranalyzer' target='_blank' rel='noopener noreferrer'>GitHub</a>.
+---
+subtitle: Open Python package for rotational and vibrational temperatures of H₂ and D₂ from Fulcher-α spectra.
+period: 2022–present
+links:
+  - label: GitHub
+    url: https://github.com/queezz/fulcheranalyzer
+  - label: Zenodo DOI
+    url: https://doi.org/10.5281/zenodo.21372075
+---
+A Python package for molecular hydrogen Fulcher-α emission. It builds
+Boltzmann plots of Q-branch line intensities, fits one- and two-temperature
+distributions, and uses a coronal model to work out the rotational and
+vibrational temperatures of H₂ and D₂ in both the excited (d) and the ground
+(X) electronic states.
+
+<!--more-->
+
+## What it does
+
+- Boltzmann-plot fitting of rotational populations for hydrogen and
+  deuterium, with one or two temperatures.
+- A coronal model that maps the excited-state populations back to the ground
+  state.
+- A choice of published Einstein-coefficient tables, including the
+  recommended semiempirical set with its reported uncertainties.
+- A batch command that runs whole datasets of extracted line intensities and
+  writes summary tables and quality-check plots, in parallel when needed.
+
+## Reproducible by design
+
+The test suite reruns the complete analysis behind the published LHD results
+(the 2021 JQSRT paper on ro-vibrational populations of H₂ and D₂) and checks
+the numbers it gets against the published ones. If a physics constant, a
+formula, or a data file changes by accident, the tests fail. Released
+versions are archived on Zenodo with a DOI, so a paper can cite the exact
+code it used.

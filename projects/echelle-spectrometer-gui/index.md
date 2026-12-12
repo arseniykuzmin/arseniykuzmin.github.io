@@ -1,1 +1,39 @@
-The GUI is developed to work with 2D Echelle images to convert them into calibrated spectra. The GUI is written in <a href='https://wiki.python.org/moin/PyQt' target='_blank' rel='noopener noreferrer'>pyqt</a> and relies on <a href='https://www.pyqtgraph.org/' target='_blank' rel='noopener noreferrer'>pyqtgrph</a> for fast plotting. See the project on <a href='https://github.com/queezz/echelle_spectra' target='_blank' rel='noopener noreferrer'>GitHub</a>.
+---
+subtitle: From raw 2D echelle frames to calibrated spectra, for the LHD divertor spectrometer.
+period: 2017–present
+lab: National Institute for Fusion Science / Kyoto University
+links:
+  - label: GitHub
+    url: https://github.com/queezz/echelle_spectra
+  - label: Documentation
+    url: https://queezz.github.io/echelle_spectra
+  - label: Zenodo DOI
+    url: https://doi.org/10.5281/zenodo.21371984
+---
+An echelle spectrometer packs a wide, high-resolution spectrum into a 2D
+image of curved diffraction orders. Getting calibrated spectra out of it means
+finding the orders, calibrating wavelength, and extracting every order
+consistently, shot after shot. This toolchain does that for the echelle
+spectrometer on the Large Helical Device. It started at NIFS as my own tool
+for processing raw spectrometer images, and has grown into an open package.
+
+<!--more-->
+
+## What it does
+
+- A single-frame viewer written in
+  <a href='https://wiki.python.org/moin/PyQt' target='_blank' rel='noopener noreferrer'>PyQt</a>
+  with <a href='https://www.pyqtgraph.org/' target='_blank' rel='noopener noreferrer'>pyqtgraph</a>
+  for fast plotting.
+- Order-pattern and wavelength calibration, including a live calibration
+  bench used while the calibration lamps are being recorded.
+- Calibration snapshots and a registry of which calibration covers which
+  shots, so every processed spectrum records the calibration it came from.
+- A campaign command that turns a whole drive of raw frames into calibrated
+  spectral cubes, plus a small web page that summarizes a campaign.
+- A portable, pinned kit that runs on a visiting laptop without
+  administrator rights.
+
+Its output feeds the downstream analysis, including the
+[Fulcher-α Emission Analyzer](projects/fulcher-alpha-analizer/). Released
+versions are archived on Zenodo with a DOI.
