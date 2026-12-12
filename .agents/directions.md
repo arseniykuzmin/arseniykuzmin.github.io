@@ -109,6 +109,10 @@ needs a cross-repo deploy token or deploy key stored as a repo secret.
   lab: the MEPhI-era projects.
 - Candidate new card: BH emission in LHD during boron powder injection, once
   the NME paper is accepted.
+- PIHTI page added 2026-12-13 (see `log/2026-12-13-pihti-page-and-current-box.md`).
+  When the BN (B-N-O film) paper is on arXiv, add it to publications, link it
+  from `pihti-setup`, and consider its setup figures for the gallery. Keep
+  unpublished numbers off the page until each paper is public.
 
 ### 4. Bug-scan fixes
 - Twelve ranked findings from the 2026-12-13 scan are listed in

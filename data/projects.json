@@ -52,6 +52,17 @@
     "imageUrl": "/img/bioshake.png"
   },
   {
+    "id": 16,
+    "slug": "pihti-setup",
+    "title": "PIHTI Experimental Setup",
+    "category": "Experimental device",
+    "summary": "Plasma-driven hydrogen permeation, thin films and in-situ Raman and LIBS in one vacuum apparatus, built since 2019.",
+    "imageUrl": "/projects/pihti-setup/pihti-assembly.png",
+    "relatedPublicationDois": [
+      "10.1016/j.fusengdes.2023.113462"
+    ]
+  },
+  {
     "id": 6,
     "slug": "plasma-device-control-unit",
     "title": "Plasma Device Control Unit",

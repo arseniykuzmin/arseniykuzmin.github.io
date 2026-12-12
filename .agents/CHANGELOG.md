@@ -6,6 +6,16 @@ session handoffs stay in [`log/`](log/), and future work stays in
 
 ## 2026-12-13
 
+### Added the PIHTI project page
+- New `pihti-setup` project: what the apparatus is, how it grew from 2019
+  to 2026, and what came out of it, with a hero render and an eight-image
+  gallery of photos, schematics and CAD. No unpublished results.
+- Fixed the ICFRM 2025 conference entry ("ICFRC", "Setember").
+
+### Showed the Hall current box on the Control Unit page
+- Three metadata-free photos of the December 2026 current box and its
+  Hall head.
+
 ### Fixed the top bug-scan findings
 - Tore Supra heading no longer renders as a table row; dead About link removed.
 - Experience durations recount in the browser, so they no longer freeze at

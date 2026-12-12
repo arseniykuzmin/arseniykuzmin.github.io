@@ -150,5 +150,41 @@
   "projects/plasma-device-control-unit/controlunit-current-box.jpg": {
     "width": 1200,
     "height": 1600
+  },
+  "projects/pihti-setup/pihti-2020-bench.jpg": {
+    "width": 1228,
+    "height": 921
+  },
+  "projects/pihti-setup/pihti-2020-plasma-box.jpg": {
+    "width": 1600,
+    "height": 1200
+  },
+  "projects/pihti-setup/pihti-2020-schematic.png": {
+    "width": 1600,
+    "height": 1395
+  },
+  "projects/pihti-setup/pihti-2023-schematic.png": {
+    "width": 1439,
+    "height": 1600
+  },
+  "projects/pihti-setup/pihti-2024-cathode-flange.jpg": {
+    "width": 1600,
+    "height": 1209
+  },
+  "projects/pihti-setup/pihti-2024-membrane-cutaway.jpg": {
+    "width": 1280,
+    "height": 1024
+  },
+  "projects/pihti-setup/pihti-2026-bellows-probe.jpg": {
+    "width": 1600,
+    "height": 890
+  },
+  "projects/pihti-setup/pihti-assembly.png": {
+    "width": 1188,
+    "height": 793
+  },
+  "projects/pihti-setup/pihti-vacuum-diagram.png": {
+    "width": 1600,
+    "height": 1248
   }
 }
