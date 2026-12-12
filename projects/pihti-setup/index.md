@@ -116,16 +116,20 @@ brings in the bellows stage with a transfer probe.
   plasma.
 - **International conferences:** ITC-30 2021, MRM 2023, ICMSET 2024 and
   ICFRM 2025; see [Conferences](conferences.html).
-- **Domestic meetings:** nine presentations, three by me and six by
-  students, mostly at meetings of the Physical Society of Japan (JPS)
-  and the Japan Society of Plasma Science and Nuclear Fusion Research
-  (JSPF):
+- **Domestic meetings:** twelve presentations, three by me and nine by
+  students, mostly at meetings of the Physical Society of Japan (JPS) and
+  the Japan Society of Plasma Science and Nuclear Fusion Research (JSPF):
     - calibrating permeation probes for atomic hydrogen (JPS 2020, JSPF 2020,
       JPS 2021);
     - how oxygen in the plasma changes hydrogen permeation through PdCu
-      (JPS 2022) and nickel (two talks at JPS 2023);
+      (JPS 2022) and nickel (two talks at JPS 2023, and JPS 2026 on surfaces
+      free of metal contamination);
+    - how oxygen changes the rotational temperature of hydrogen molecules in
+      the plasma (JPS 2024);
     - boron films measured in situ with laser tools (JSPF 2024, JPS 2025, and
-      the 2025 plasma and fusion young researchers' summer school).
+      the 2025 plasma and fusion young researchers' summer school), and an
+      integrated platform for depositing, exposing and measuring them in
+      vacuum (JPS 2026).
 - **Theses:** ten bachelor's and five master's theses came out of work on
   PIHTI between 2020 and 2026, and two more master's theses are due in
   early 2027. The students ran much of this work with me.

@@ -12,7 +12,7 @@ session handoffs stay in [`log/`](log/), and future work stays in
   gallery of photos, schematics and CAD. No unpublished results.
 - Added lab photos from 2024 and 2026 and three layouts from the 2026
   master's-thesis configurations; the gallery now has 14 images.
-- "What came out of it" now lists nine domestic JPS and JSPF presentations
+- "What came out of it" now lists twelve domestic JPS and JSPF presentations
   by topic and counts the theses (10 bachelor's, 5 master's, 2 due 2027).
 - Fixed the ICFRM 2025 conference entry ("ICFRC", "Setember").
 

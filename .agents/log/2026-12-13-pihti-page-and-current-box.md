@@ -92,10 +92,13 @@ Agent: Claude Opus 5.5, on `dev`. Follows
   permeation through PdCu (JPS 2022) and Ni (JPS 2023, two talks); boron
   films with in-situ laser tools (JSPF 2024 poster, JPS 2025, the 2025 plasma
   and fusion young researchers' summer school).
-- Not on the page, unconfirmed: a JPS 2024 student talk on Fulcher-band
-  spectroscopy (vault says the abstract was planned/applied, no talk record);
-  two JPS 2026 student abstracts reviewed in August 2026 (titles and whether
-  they were given are not recorded locally). Ask the owner before adding.
+- Then confirmed and added: the JPS 2024 student talk (plasma spectroscopy
+  in H-O plasma) and two JPS 2026 student talks (Ni permeation; boron-film
+  platform). The owner confirmed all three were given. Topics come from the
+  final abstracts in the owner's local Gmail archive (fleet `gmail-archive`,
+  started with `lab start` and stopped afterwards; attachments read into
+  scratch and deleted). No mail content is recorded here. Total: 12 domestic
+  presentations, 3 by the owner and 9 by students.
 - Theses counted from the student map and the theses: 10 bachelor's
   (FY2019-FY2025) and 5 master's (FY2020-FY2025) on PIHTI, 2 master's due
   February 2027. One FY2020 bachelor's thesis used the PIHTI hot-cathode
