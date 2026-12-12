@@ -86,6 +86,9 @@ system-following theme initialization.
   transparent regions, or dark text, prepare the image asset so it remains
   readable on the site background; do not add a global white canvas behind all
   project/gallery images.
+- Gallery captions and other front-matter values are plain YAML scalars:
+  a `: ` inside one breaks the build. Reword with a comma or dash, or quote
+  the value.
 
 ## Next work
 

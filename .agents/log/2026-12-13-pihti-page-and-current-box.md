@@ -55,6 +55,29 @@ Agent: Claude Opus 5.5, on `dev`. Follows
   gallery script creates on every project page (pre-existing, harmless).
 - Control Unit gallery: 9 images, none broken.
 
+## Later the same day: modern PIHTI photos and thesis layouts
+- Owner picked three photos in the photo archive: the PIHTI cross on the
+  bench (July 2024), the lab (October 2026) and the control rack (October
+  2026). All three re-encoded from the originals with no metadata; the rack
+  photo was a motion photo, and the re-encode drops its embedded video
+  (checked: no `ftyp`, no `GPS` bytes in the outputs).
+- The lab photo shows two people at the bench. I cropped them out by default;
+  the owner said to leave them in ("Leave us in"), so it is uncropped and the
+  caption names no one.
+- Owner asked for PIHTI layouts from the two 2026 master's-thesis repos.
+  Added three, apparatus only: the probe-at-the-plasma-box section (one
+  thesis), the bellows-stage CAD assembly view with the Inventor ribbon
+  cropped off, and the proposed compact layout with the ICF70 cross (the
+  other). Left out the station vacuum diagram, which repeats the existing
+  one. Students are not named on the page.
+- One sentence added to the story: in December 2026 the rig was laid out for
+  two master's theses.
+- Gallery is now 14 images in date order. Gotcha: gallery captions are plain
+  YAML scalars, so a `: ` inside one breaks the build ("mapping values are not
+  allowed here"); reworded four captions with commas.
+- Checks: build clean, 14 gallery images present and sized, no console
+  errors, wide layouts open whole in the photo viewer.
+
 ## Next
 - BN paper on arXiv (owner expects next week): add it to publications and
   link it from the PIHTI page; its setup figures can join the gallery then.

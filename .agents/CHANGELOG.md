@@ -10,6 +10,8 @@ session handoffs stay in [`log/`](log/), and future work stays in
 - New `pihti-setup` project: what the apparatus is, how it grew from 2019
   to 2026, and what came out of it, with a hero render and an eight-image
   gallery of photos, schematics and CAD. No unpublished results.
+- Added lab photos from 2024 and 2026 and three layouts from the 2026
+  master's-thesis configurations; the gallery now has 14 images.
 - Fixed the ICFRM 2025 conference entry ("ICFRC", "Setember").
 
 ### Showed the Hall current box on the Control Unit page

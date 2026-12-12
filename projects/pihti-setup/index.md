@@ -19,10 +19,22 @@ gallery:
     caption: 2024 — CAD of the cathode flange, with the tungsten filament on its feedthroughs.
   - src: /projects/pihti-setup/pihti-2024-membrane-cutaway.jpg
     caption: 2024 — cutaway of the copper plasma box, with the membrane holder facing the plasma.
+  - src: /projects/pihti-setup/pihti-2024-cross-photo.jpg
+    caption: July 2024 — the PIHTI cross on the bench, a month after the new plasma source went in, with the red and green 3D-printed caged modules of the CAD model.
   - src: /projects/pihti-setup/pihti-vacuum-diagram.png
     caption: The vacuum system, from the lab's interactive vacuum diagram — gas panel (H₂, O₂, Ar, He, N₂), plasma chamber, turbomolecular and rotary pumps, and gauges.
+  - src: /projects/pihti-setup/pihti-2026-lab.jpg
+    caption: October 2026 — the PIHTI lab, with the vacuum line and its pumps in front, the team at work at the bench behind, and a 3D-printed PIHTI label on the parts table.
+  - src: /projects/pihti-setup/pihti-2026-control-rack.jpg
+    caption: October 2026 — the control rack, with the Control Unit's touchscreen on top, gauge controllers for the plasma chamber and the QMS line beside the probe-heater box, and the DC supplies below.
   - src: /projects/pihti-setup/pihti-2026-bellows-probe.jpg
     caption: 2026 — design of a new sliding bellows probe on a linear rail, shown extended.
+  - src: /projects/pihti-setup/pihti-2026-bellows-stage-cad.jpg
+    caption: December 2026 — CAD assembly of the bellows stage on its rail, with the transfer probe leading through the plasma vessel to an outboard diagnostic cross.
+  - src: /projects/pihti-setup/pihti-2026-thesis-section.png
+    caption: December 2026 — section of one master's-thesis configuration, in which the permeation probe passes a sliding O-ring seal and a gate valve, putting its membrane at the copper plasma box.
+  - src: /projects/pihti-setup/pihti-2026-compact-layout.png
+    caption: December 2026 — a proposed compact layout for a second thesis, in which a two-section bellows stage slides a transfer probe from the growth chamber, past the large gate valve, into a small ICF70 measurement cross.
 ---
 PIHTI — Plasma Irradiation and Hydrogen Transport Investigations — is the
 laboratory apparatus I have been building at Kyoto University since 2019. At
@@ -89,7 +101,9 @@ Raman and LIBS. In January 2026 PIHTI compared hydrogen permeation through bare
 nickel and nickel coated with pulsed-laser-deposited B-N-O films. Feedback
 control of the plasma current went live in April 2026; a membrane screen on
 the probe, a shared lab journal, and the design of a new bellows probe
-followed later in the year.
+followed later in the year. In December 2026 the rig was laid out for two
+master's theses: one keeps the permeation probe at the plasma box, the other
+brings in the bellows stage with a transfer probe.
 
 ## What came out of it
 
