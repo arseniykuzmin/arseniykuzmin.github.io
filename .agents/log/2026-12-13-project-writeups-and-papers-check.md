@@ -24,8 +24,18 @@ up to date with its continuation (TC logger, LabKeeper, boards).
 - All 46 entries match the paperlib own-works shelf (`#_My`). Not on the site,
   correctly: a 2016 NF manuscript marked rejected, and a 2022 JQSRT
   corrigendum.
+- **Correction (same day):** the owner's Google Scholar profile showed a
+  published paper missing from both the site and `#_My`: Oshima et al.,
+  Physics of Plasmas 33(10), 102503 (2026), doi:10.1063/5.0346396. Added to
+  `data/publications.json` and `data/mypapers.bib` from Crossref metadata.
+  Lesson: paperlib's own-works shelf is not a complete list of co-authored
+  papers; check Scholar or Crossref before calling the list current.
+- `data/mypapers.bib` (published as the BibTeX download) also lacked the 2025
+  RSI paper; added. Bib and JSON now carry the same DOIs.
+- Scholar also lists two 2023 meeting abstracts (JPS annual meeting, DCN27)
+  that are not journal papers; left off Publications.
 - arXiv 2103.04463: site carries the current v2 title; no journal version yet.
-- Only newer item: the PSI-2026 BH-divertor paper, under review at Nuclear
+- Other newer item: the PSI-2026 BH-divertor paper, under review at Nuclear
   Materials and Energy (JNME-D-26-00222R1, round-2 revision due 2026-12-20).
   Not added: the site lists published work only.
 - Conferences page runs through PSI-27 (May 2026). Domestic and workshop talks
@@ -59,6 +69,7 @@ up to date with its continuation (TC logger, LabKeeper, boards).
   from a `data-start` attribute, or a scheduled rebuild.
 
 ## Next
+- paperlib's `#_My` shelf lacks the 2026 PoP paper (PDF not available here).
 - Owner review of the new texts; merge `dev` to `master` and push when
   approved, then refresh the `queezz.github.io` mirror.
 - Possible new project card: BH emission in LHD during boron powder injection

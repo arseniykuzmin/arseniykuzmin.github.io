@@ -753,6 +753,23 @@
   },
   {
     "type": "article",
+    "authors": "Oshima, K. and Shikama, T. and Hanada, K. and Onchi, T. and Otsuka, Y. and Kuroda, K. and Kuzmin, A. and Idei, H. and Ido, T. and Ikezoe, R. and Hasegawa, M. and Ejiri, A. and Kono, K. and Kinoshita, T. and Peng, Y. and Raman, R. and Ono, M. and Hasuo, M.",
+    "title": "Spectroscopic measurements of chromium atom and ion densities in coaxial helicity injection plasmas on QUEST",
+    "venue": "Physics of Plasmas",
+    "year": "2026",
+    "note": "",
+    "issn": "",
+    "doi": "10.1063/5.0346396",
+    "url": "",
+    "volume": "33",
+    "pages": "102503",
+    "abstract": "The densities of chromium atoms and ions in coaxial helicity injection plasmas on QUEST, a spherical tokamak with a major radius of 0.68 m and a minor radius of 0.40 m, were measured using optical emission spectroscopy. Effective electron temperatures and densities were evaluated from the ratios of chord-integrated Balmer line intensities using a collisional–radiative model, yielding values of approximately 3 eV and 3.6 × 10¹⁹ m⁻³ near the electrodes during the early phase and 12 eV and 1.4 × 10¹⁸ m⁻³ in the confinement region during the closed flux surface (CFS) formation phase. Using these plasma parameters and the chord-integrated intensities of Cr I, Cr II, and C II lines, the chord-averaged densities of chromium atoms and Cr⁺ and C⁺ ions were estimated. The chromium atom density near the electrodes during the early phase was approximately 8 × 10¹² m⁻³. The estimated ionization mean free path indicated that chromium atoms are ionized primarily near the electrodes. Cr⁺ ions were inferred to be transported into the confinement region by the upward plasma flow. The resulting Cr⁺ ion density during the CFS formation phase was approximately 1 × 10¹⁷ m⁻³, and the C⁺ ion density was of the same order of magnitude. These results provide insight into the ionization and transport of electrode-derived metallic impurities.",
+    "language": "english",
+    "aknotes": "",
+    "keywords": ""
+  },
+  {
+    "type": "article",
     "authors": "K. Hanada and N. Yoshida and T. Honda and Z. Wang and A. Kuzmin and I. Takagi and T. Hirata and Y. Oya and M. Miyamoto and H. Zushi and M. Hasegawa and K. Nakamura and A. Fujisawa and H. Idei and Y. Nagashima and O. Watanabe and T. Onchi and K. Kuroda and H. Long and H. Watanabe and K. Tokunaga and A. Higashijima and S. Kawasaki and T. Nagata and Y. Takase and A. Fukuyama and O. Mitarai",
     "title": "Investigation of hydrogen recycling in long-duration discharges and its modification with a hot wall in the spherical tokamak QUEST",
     "venue": "Nuclear Fusion",

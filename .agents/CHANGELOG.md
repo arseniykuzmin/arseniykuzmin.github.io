@@ -6,6 +6,12 @@ session handoffs stay in [`log/`](log/), and future work stays in
 
 ## 2026-12-13
 
+### Added the 2026 Physics of Plasmas paper
+- Added Oshima et al., Phys. Plasmas 33, 102503 (2026), found on Google
+  Scholar, to the publication data and the BibTeX download.
+- Brought the BibTeX download level with the site by adding the 2025 RSI
+  paper.
+
 ### Filled in publication-backed project pages
 - Rewrote the QUEST permeation, LHD carbon flow, H₂ spectroscopy, Fulcher-α
   analyzer and echelle toolchain pages with period, lab, links and sectioned
