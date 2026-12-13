@@ -1,6 +1,14 @@
 local/
 dist/
+review-screenshots/
 __pycache__/
 *.pyc
 *.egg-info/
 .venv/
+# Agent notes and tool state: local only, synced by Dropbox, never pushed.
+.agents/
+AGENTS.md
+CLAUDE.md
+.claude/
+.codex/
+.codex-remote-attachments/
