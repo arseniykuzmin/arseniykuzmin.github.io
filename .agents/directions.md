@@ -24,7 +24,10 @@ the filled-in publication-backed project pages, four newly found papers and
 the top bug-scan fixes.
 
 Live since 2026-12-13 as well: the Papers-page Highlights view (ten paper
-cards with composed figures) and the ADC breakout caption fix. To add a card: add
+cards with composed figures) and the ADC breakout caption fix.
+Also live: the Projects page grouped by place, newest first, with a period
+on every project (set `place` in `data/projects.json` and `period:` in the
+project's front matter for new projects). To add a card: add
 the figures and a line to `CARDS` in `local/paper-highlights/make_cards.py`,
 run it, then add an entry to `data/paper-highlights.json` (DOI, image, alt,
 era, project, takeaway). Keep unpublished papers (BN, oxygen, BH) off until

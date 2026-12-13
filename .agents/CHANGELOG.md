@@ -6,7 +6,7 @@ session handoffs stay in [`log/`](log/), and future work stays in
 
 ## 2026-12-13
 
-### Sorted the Projects page by place and date (on dev, not published)
+### Sorted the Projects page by place and date
 - Projects are grouped by where the work was done (Kyoto, NIFS/LHD,
   Kyushu/QUEST, the technical-physics institute, MEPhI; defined in
   `data/project-places.json`, assigned by `place` in `data/projects.json`).

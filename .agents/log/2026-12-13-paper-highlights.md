@@ -48,6 +48,22 @@ than in journal format.
   Publications, card and enlarged images served, the ADC caption, the new CSS.
   Not checked by eye on the live sites.
 
+## Later: Projects page sorted by place and date (b6cf75a)
+- Owner chose date order. Projects are grouped by place
+  (`data/project-places.json`, `place` in `data/projects.json`), ongoing
+  first by start year, then finished by end year; cards show the period and
+  project-page rails follow the same order.
+- Periods added. Owner-given: boron powder starts with the ITPA DivSOL
+  meeting (Uji, 26-29 Feb 2024); cell adhesion was COVID-era, dated
+  2021-2022 from the BioShake CAD (June-Dec 2021) and a June 2022 prototype
+  note. Inferred: Tore Supra 2007-2009 (2007 contract folder, 2009 papers),
+  oxygen removal 2009-2011, oxygen effect 2009-2012, deposition device and
+  WC model 2011-2012, X-ray filter 2012-2013. The owner may still correct
+  the inferred ones.
+- Published (owner approved): source pushed 6dfda02..b6cf75a; mirror
+  committed as 455c214 and pushed 4b98079..455c214 (21 changed files). Both live sites serve the five place sections, 16 cards, and the
+  re-ordered rails (checked with curl).
+
 ## Next
 - Owner review of the card findings and era tags.
 - Possible cards: PoP 2024, BN once on arXiv.
