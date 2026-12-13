@@ -34,10 +34,15 @@
                 <h1 class="page-title">Projects</h1>
             </header>
 
-            <div class="grid-container" id="gridContainer">
-{% for p in projects %}
-{% set image_loading = "eager" if loop.index <= 4 else "lazy" %}
-{% set image_priority = "high" if loop.index <= 4 else "auto" %}
+{% set counter = namespace(n=0) %}
+{% for group in project_groups %}
+            <section class="project-group" aria-labelledby="place-{{ group.key }}">
+                <h2 class="project-group-title" id="place-{{ group.key }}">{{ group.label | e }}{% if group.years %} <span class="project-group-years">{{ group.years | e }}</span>{% endif %}</h2>
+                <div class="grid-container">
+{% for p in group.projects %}
+{% set counter.n = counter.n + 1 %}
+{% set image_loading = "eager" if counter.n <= 4 else "lazy" %}
+{% set image_priority = "high" if counter.n <= 4 else "auto" %}
                 <article class="grid-item" id="{{ p.slug }}">
                     <a class="project-card-cover" href="projects/{{ p.slug }}/" aria-label="Open project: {{ p.title | e }}"></a>
                     <figure class="project-card-media">
@@ -52,8 +57,8 @@
 {% endif %}
                     </figure>
                     <div class="project-card-body">
-                        <span class="project-card-meta">{{ p.category | default("Selected work") }}</span>
-                        <h2>{{ p.title }}</h2>
+                        <span class="project-card-meta">{{ p.category | default("Selected work") }}{% if p.period_short %} · {{ p.period_short }}{% endif %}</span>
+                        <h3>{{ p.title }}</h3>
                         <p>{{ p.summary }}</p>
 {% if p.related_papers or p.patents %}
                         <div class="project-card-papers" aria-label="Project outputs">
@@ -68,6 +73,8 @@
                     </div>
                 </article>
 {% endfor %}
-            </div>
+                </div>
+            </section>
+{% endfor %}
         </section>
 {% endblock %}

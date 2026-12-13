@@ -1,4 +1,5 @@
 ---
+period: 2009–2011
 subtitle: Glow-discharge cleaning parameters for oxygen removal.
 hero_caption: >
   Oxygen removal from graphite materials during deuterium glow-discharge

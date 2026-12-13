@@ -1,7 +1,7 @@
 ---
 hero: /projects/seawater-desalination-device/desalination-field-installation.png
 hero_caption: Outdoor collector-field installation for the desalination system.
-period: 2006-2012
+period: 2006–2012
 lab: Prof. Begrambekov lab, MEPhI
 gallery:
   - src: /projects/seawater-desalination-device/desalination-flow-diagram.png

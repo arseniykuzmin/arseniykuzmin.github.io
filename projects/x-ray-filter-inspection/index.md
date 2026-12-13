@@ -1,4 +1,5 @@
 ---
+period: 2012–2013
 subtitle: MCNP simulation and patented filter design for radioisotope inspection of annular welded joints.
 hero_caption: >
   Concept of the perforated radiographic filter disk. The hexagonal channels

@@ -332,6 +332,52 @@ def build_project_card_media(projects: list[dict]) -> dict[str, dict]:
     return out
 
 
+PERIOD_RE = re.compile(r"((?:19|20)\d{2})(?:\s*[–-]\s*((?:19|20)\d{2}|present))?", re.I)
+
+
+def parse_period(text) -> tuple[int, int | None] | None:
+    """'2019–present' -> (2019, None); '2013–2017 (...)' -> (2013, 2017); '2011' -> (2011, 2011)."""
+    match = PERIOD_RE.search(str(text or ""))
+    if not match:
+        return None
+    start = int(match.group(1))
+    end = match.group(2)
+    if not end:
+        return start, start
+    return start, None if end.lower() == "present" else int(end)
+
+
+def project_period_text(project: dict) -> str:
+    path = PROJECTS_SRC / str(project.get("slug")) / "index.md"
+    front_matter = parse_front_matter(path.read_text(encoding="utf-8"))[0] if path.is_file() else {}
+    return str(front_matter.get("period") or project.get("period") or "")
+
+
+def group_projects(projects: list[dict], places: list[dict]) -> list[dict]:
+    """Group projects by place (in data/project-places.json order), newest first within each.
+
+    Ongoing projects lead, newest start first; finished ones follow by end year, then start year.
+    Projects with no period keep their data order at the end of their group.
+    """
+    groups = {place["key"]: {**place, "projects": []} for place in places}
+    other = {"key": "other", "label": "Other work", "years": "", "projects": []}
+    for index, project in enumerate(projects):
+        item = dict(project)
+        period = parse_period(project_period_text(project))
+        if period:
+            start, end = period
+            item["period_short"] = f"{start}–present" if end is None else (f"{start}" if end == start else f"{start}–{end}")
+            item["_sort"] = (0 if end is None else 1, -(end or start), -start, index)
+        else:
+            item["period_short"] = ""
+            item["_sort"] = (2, 0, 0, index)
+        groups.get(project.get("place"), other)["projects"].append(item)
+    ordered = list(groups.values()) + [other]
+    for group in ordered:
+        group["projects"].sort(key=lambda p: p["_sort"])
+    return [group for group in ordered if group["projects"]]
+
+
 def build_paper_highlights(highlights: list[dict], publications: list[dict], projects: list[dict]) -> list[dict]:
     """Join data/paper-highlights.json to its papers and projects, and make card-sized WebP copies."""
     pubs_by_doi = {publication_doi_key(p.get("doi")): p for p in publications if p.get("doi")}
@@ -723,6 +769,7 @@ def main() -> None:
     about_media = build_about_media()
     project_card_media = build_project_card_media(projects)
     paper_highlights = build_paper_highlights(load_json("paper-highlights.json"), publications, projects)
+    project_groups = group_projects(projects, load_json("project-places.json"))
 
     pubs_sorted = initial_publications_sorted(publications)
     conf_sorted = initial_conferences_sorted(conferences)
@@ -739,7 +786,7 @@ def main() -> None:
         DIST / "projects.html",
         env.get_template("pages/projects.html").render(
             **render_ctx("projects.html", nav_active="projects"),
-            projects=projects,
+            project_groups=project_groups,
             image_sizes=image_sizes,
             project_card_media=project_card_media,
         ),
@@ -764,7 +811,7 @@ def main() -> None:
 
     # dist/projects/<slug>/index.html
     tpl_detail = env.get_template("pages/project_detail.html")
-    projects_nav = [{"slug": p["slug"], "title": p["title"]} for p in projects]
+    projects_nav = [{"slug": p["slug"], "title": p["title"]} for g in project_groups for p in g["projects"]]
     for proj in projects:
         slug = proj["slug"]
         body_html, outline, project_meta = build_project_container_html(

@@ -1,4 +1,5 @@
 ---
+period: 2009–2012
 subtitle: Small oxygen additions make graphite retain much more hydrogen.
 hero_caption: >
   Deuterium release from carbon-fiber composite after irradiation in pure D2

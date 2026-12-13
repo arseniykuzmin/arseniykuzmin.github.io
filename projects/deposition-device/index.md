@@ -1,4 +1,5 @@
 ---
+period: 2011–2012
 hero: /projects/deposition-device/wc_maker_cad.png
 hero_caption: W–C thin film deposition device
 gallery:

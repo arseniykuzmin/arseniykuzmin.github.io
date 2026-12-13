@@ -6,6 +6,20 @@ session handoffs stay in [`log/`](log/), and future work stays in
 
 ## 2026-12-13
 
+### Sorted the Projects page by place and date (on dev, not published)
+- Projects are grouped by where the work was done (Kyoto, NIFS/LHD,
+  Kyushu/QUEST, the technical-physics institute, MEPhI; defined in
+  `data/project-places.json`, assigned by `place` in `data/projects.json`).
+  Within a place, ongoing projects lead, newest start first, then finished
+  ones by end year. Cards show the period; project-page rails follow the
+  same order.
+- Every project now has a period. Owner-given: boron powder from the
+  February 2024 ITPA DivSOL meeting; cell adhesion during COVID, dated
+  2021–2022 from the BioShake CAD and notebooks. Inferred from papers, the
+  2007 Tore Supra contract and the Experience dates: Tore Supra 2007–2009,
+  oxygen removal 2009–2011, oxygen effect 2009–2012, deposition device and
+  WC film model 2011–2012, X-ray filter 2012–2013.
+
 ### Added a Highlights view to the Papers page
 - A List / Highlights switch on Publications; the list stays the default,
   and `?view=highlights` opens the cards directly.

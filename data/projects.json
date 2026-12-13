@@ -4,6 +4,7 @@
     "slug": "deposition-device",
     "title": "W-C Deposition Device",
     "category": "Experimental device",
+    "place": "mephi",
     "summary": "Device for simultaneous tungsten-carbon film deposition.",
     "imageUrl": "/img/vup2-metal.jpg",
     "relatedPublicationDois": [
@@ -15,6 +16,7 @@
     "slug": "hydrogen-retention-tore-supra",
     "title": "Hydrogen Retention in Tore-Supra Tiles",
     "category": "Materials analysis",
+    "place": "mephi",
     "summary": "Study of hydrogen retention in Tore-Supra tokamak tiles.",
     "imageUrl": "/img/ToreSupra.png",
     "relatedPublicationDois": [
@@ -28,6 +30,7 @@
     "slug": "wc-film-growth-model",
     "title": "Tungsten-Carbon Film Growth Model",
     "category": "Growth model",
+    "place": "mephi",
     "summary": "Modeling growth of W-C films during dual sputtering.",
     "imageUrl": "/img/wcfilm.jpg"
   },
@@ -36,6 +39,7 @@
     "slug": "oxygen-removal-graphite-wall",
     "title": "Oxygen Removal from Graphite Wall",
     "category": "Plasma cleaning",
+    "place": "mephi",
     "summary": "A doctoral-project piece of tokamak housekeeping: how energetic should cleaning ions be before they start burying the oxygen you are trying to remove?",
     "imageUrl": "/img/CO2-m.png",
     "relatedPublicationDois": [
@@ -48,6 +52,7 @@
     "slug": "cell-adhesion-study",
     "title": "Cell Adhesion Study",
     "category": "Bioinstrumentation",
+    "place": "kyoto",
     "summary": "Prototype to measure cell adhesion forces using automated tracking.",
     "imageUrl": "/img/bioshake.png"
   },
@@ -56,6 +61,7 @@
     "slug": "pihti-setup",
     "title": "PIHTI Experimental Setup",
     "category": "Experimental device",
+    "place": "kyoto",
     "summary": "Plasma-driven hydrogen permeation, thin films and in-situ Raman and LIBS in one vacuum apparatus, built since 2019.",
     "imageUrl": "/projects/pihti-setup/pihti-assembly.png",
     "relatedPublicationDois": [
@@ -67,6 +73,7 @@
     "slug": "plasma-device-control-unit",
     "title": "Plasma Device Control Unit",
     "category": "Instrument control",
+    "place": "kyoto",
     "summary": "Raspberry Pi control and acquisition unit for plasma experiments, now growing into a family of networked ESP32 instrument boxes.",
     "imageUrl": "/img/ControlUnit.png"
   },
@@ -75,6 +82,7 @@
     "slug": "x-ray-filter-inspection",
     "title": "X-ray Filter for Non-destructive Inspection",
     "category": "Design patent",
+    "place": "industry",
     "summary": "MCNP simulation and patented filter design for radioisotope inspection of annular welded joints.",
     "imageUrl": "/img/Xrayfilter.jpg",
     "patents": [
@@ -89,6 +97,7 @@
     "slug": "quest-permeation-experiments",
     "title": "Permeation Experiments in QUEST",
     "category": "Tokamak diagnostic",
+    "place": "quest",
     "summary": "Hydrogen flux measurements with membrane probes in QUEST tokamak.",
     "imageUrl": "/img/kaainquest.jpg",
     "relatedPublicationDois": [
@@ -110,6 +119,7 @@
     "slug": "carbon-impurity-flow-lhd",
     "title": "Carbon Impurity Flow in LHD",
     "category": "Spectroscopy analysis",
+    "place": "nifs",
     "summary": "Doppler-shift measurements of carbon ion flows in the stochastic edge and divertor legs of LHD.",
     "imageUrl": "/img/carbonflow.png",
     "relatedPublicationDois": [
@@ -125,6 +135,7 @@
     "slug": "boron-powder-plasma-sputtering",
     "title": "Boron powder plasma sputtering",
     "category": "Plasma sputtering",
+    "place": "kyoto",
     "summary": "Plasma sputtering source for boron-film deposition and in-situ surface studies.",
     "imageUrl": "/projects/boron-powder-plasma-sputtering/2024-11-11-Boron-Deposition-Installation-02.jpg"
   },
@@ -133,6 +144,7 @@
     "slug": "hydrogen-molecule-spectroscopy",
     "title": "Hydrogen Molecule Spectroscopy",
     "category": "Molecular spectroscopy",
+    "place": "kyoto",
     "summary": "Two-temperature ro-vibrational populations of H₂ and D₂ in the LHD divertor, from Fulcher-α spectra.",
     "imageUrl": "/img/fulcheralpha.png",
     "relatedPublicationDois": [
@@ -146,6 +158,7 @@
     "slug": "seawater-desalination-device",
     "title": "Sea Water Desalination Device",
     "category": "Applied R&D",
+    "place": "mephi",
     "summary": "Solar-assisted multi-effect evaporation desalination work with practical product-engineering lessons.",
     "imageUrl": "/projects/seawater-desalination-device/desalination-field-installation.png"
   },
@@ -154,6 +167,7 @@
     "slug": "echelle-spectrometer-gui",
     "title": "Echelle Spectrometer Image Processing",
     "category": "Analysis software",
+    "place": "nifs",
     "summary": "Open PyQt toolchain that turns 2D echelle images into calibrated LHD spectra.",
     "imageUrl": "/img/echellegui.png"
   },
@@ -162,6 +176,7 @@
     "slug": "oxygen-effect-hydrogen-retention",
     "title": "Oxygen Effect on Hydrogen Retention in Graphites",
     "category": "Retention study",
+    "place": "mephi",
     "summary": "Small oxygen additions make graphite retain much more hydrogen.",
     "imageUrl": "/img/D2O2-m.png",
     "relatedPublicationDois": [
@@ -174,6 +189,7 @@
     "slug": "fulcher-alpha-analizer",
     "title": "Fulcher-α Emission Analyzer",
     "category": "Analysis software",
+    "place": "kyoto",
     "summary": "Open Python package for H₂ and D₂ rotational and vibrational temperatures from Fulcher-α spectra.",
     "imageUrl": "/img/fulcheranalizer.png",
     "relatedPublicationDois": [

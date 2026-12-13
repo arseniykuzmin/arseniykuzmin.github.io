@@ -1,4 +1,5 @@
 ---
+period: 2007–2009
 hero: /projects/hydrogen-retention-tore-supra/ToreSupra.png
 hero_caption: First wall overview and selected tiles
 gallery:

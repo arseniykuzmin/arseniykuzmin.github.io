@@ -1,0 +1,27 @@
+[
+  {
+    "key": "kyoto",
+    "label": "Kyoto University",
+    "years": "2018–present"
+  },
+  {
+    "key": "nifs",
+    "label": "National Institute for Fusion Science · LHD",
+    "years": "2017–2018"
+  },
+  {
+    "key": "quest",
+    "label": "Kyushu University · QUEST tokamak",
+    "years": "2013–2017"
+  },
+  {
+    "key": "industry",
+    "label": "Research Institute of Technical Physics and Automation",
+    "years": "2012–2013"
+  },
+  {
+    "key": "mephi",
+    "label": "National Research Nuclear University MEPhI",
+    "years": "2006–2012"
+  }
+]
