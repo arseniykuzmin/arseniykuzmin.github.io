@@ -160,7 +160,7 @@
 .paper-year {
     display: inline-flex;
     flex: 0 0 auto;
-    align-items: center;
+    align-items: baseline;
     gap: 0.35em;
     color: #8c0c0c;
     font-size: 14px;
@@ -171,6 +171,11 @@
 .paper-year::before {
     content: "";
     flex: 0 0 auto;
+    position: relative;
+    /* Baseline alignment puts the icon's bottom edge on the digits' baseline;
+       drop it by the drawing's bottom margin (3 of 24 units) so the calendar
+       body spans baseline to cap height, like the digits. */
+    top: 0.13em;
     width: 1.05em;
     height: 1.05em;
     background-color: currentColor;
