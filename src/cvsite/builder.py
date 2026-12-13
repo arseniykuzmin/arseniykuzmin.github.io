@@ -285,7 +285,9 @@ def image_has_alpha(im: Image.Image) -> bool:
     return im.mode in {"RGBA", "LA"} or (im.mode == "P" and "transparency" in im.info)
 
 
-def save_optimized_image(src: Path, rel_out: str, max_width: int, quality: int = 78) -> dict | None:
+def save_optimized_image(
+    src: Path, rel_out: str, max_width: int, quality: int = 78, max_height: int | None = None
+) -> dict | None:
     dst = DIST / GENERATED_ASSETS / rel_out
     dst.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -293,7 +295,7 @@ def save_optimized_image(src: Path, rel_out: str, max_width: int, quality: int =
             has_alpha = image_has_alpha(im)
             im = im.convert("RGBA" if has_alpha else "RGB")
             width, height = im.size
-            out_w, out_h = fit_size(width, height, max_width)
+            out_w, out_h = fit_size(width, height, max_width, max_height)
             if (out_w, out_h) != im.size:
                 im = im.resize((out_w, out_h), Image.Resampling.LANCZOS)
             save_kwargs = {"quality": quality, "method": 6}
@@ -327,6 +329,42 @@ def build_project_card_media(projects: list[dict]) -> dict[str, dict]:
         optimized = save_optimized_image(src, f"project-cards/{slug}.webp", max_width=720, quality=78)
         if optimized:
             out[str(slug)] = optimized
+    return out
+
+
+def build_paper_highlights(highlights: list[dict], publications: list[dict], projects: list[dict]) -> list[dict]:
+    """Join data/paper-highlights.json to its papers and projects, and make card-sized WebP copies."""
+    pubs_by_doi = {publication_doi_key(p.get("doi")): p for p in publications if p.get("doi")}
+    projects_by_slug = {p.get("slug"): p for p in projects}
+    out = []
+    for entry in highlights:
+        pub = pubs_by_doi.get(publication_doi_key(entry.get("doi")))
+        if not pub:
+            print(f"Skipping highlight: no publication with DOI {entry.get('doi')}")
+            continue
+        item = dict(entry)
+        item["pub"] = pub
+        project = projects_by_slug.get(entry.get("project"))
+        item["project_title"] = project.get("title", "") if project else ""
+        item["image"] = site_asset_url(entry.get("image", ""))
+        item["media"] = item["full"] = item["tall_media"] = item["tall_full"] = {}
+        src = source_path_for_site_asset(entry.get("image", ""))
+        if src:
+            # Card and enlarged copies of the side-by-side layout, plus a stacked
+            # "-tall" layout for phones when local/paper-highlights made one.
+            rel = f"paper-highlights/{src.stem}"
+            item["media"] = save_optimized_image(src, f"{rel}.webp", max_width=960, quality=82) or {}
+            item["full"] = save_optimized_image(src, f"{rel}-full.webp", max_width=1600, quality=86) or {}
+            tall = src.with_name(f"{src.stem}-tall{src.suffix}")
+            if tall.is_file():
+                item["tall_media"] = (
+                    save_optimized_image(tall, f"{rel}-tall.webp", max_width=720, max_height=1100, quality=82) or {}
+                )
+                item["tall_full"] = (
+                    save_optimized_image(tall, f"{rel}-tall-full.webp", max_width=1000, max_height=1500, quality=86)
+                    or {}
+                )
+        out.append(item)
     return out
 
 
@@ -684,6 +722,7 @@ def main() -> None:
     image_sizes = load_json("image-sizes.json")
     about_media = build_about_media()
     project_card_media = build_project_card_media(projects)
+    paper_highlights = build_paper_highlights(load_json("paper-highlights.json"), publications, projects)
 
     pubs_sorted = initial_publications_sorted(publications)
     conf_sorted = initial_conferences_sorted(conferences)
@@ -711,6 +750,7 @@ def main() -> None:
             **render_ctx("publications.html", nav_active="publications"),
             publications=publications,
             publications_sorted=pubs_sorted,
+            paper_highlights=paper_highlights,
         ),
     )
     write(

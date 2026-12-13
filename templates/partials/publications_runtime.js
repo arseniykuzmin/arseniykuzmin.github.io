@@ -157,6 +157,55 @@ function clearLinkedPaperHighlight() {
     }
 }
 
+var currentView = 'list';
+var figureOverlay;
+var figureTrigger;
+
+function setView(view, updateUrl) {
+    if (view !== 'highlights' || !document.getElementById('highlights')) {
+        view = 'list';
+    }
+    currentView = view;
+    document.querySelectorAll('[data-view-panel]').forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-view-panel') !== view;
+    });
+    document.querySelectorAll('.view-switch-button').forEach(function (button) {
+        var isOn = button.getAttribute('data-view') === view;
+        button.classList.toggle('active', isOn);
+        button.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    });
+    if (updateUrl && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + (view === 'highlights' ? '?view=highlights' : ''));
+    }
+}
+
+function openFigure(link) {
+    if (!figureOverlay) {
+        figureOverlay = document.createElement('div');
+        figureOverlay.className = 'figure-lightbox';
+        figureOverlay.setAttribute('role', 'dialog');
+        figureOverlay.setAttribute('aria-modal', 'true');
+        figureOverlay.setAttribute('aria-label', 'Enlarged figure');
+        figureOverlay.innerHTML = '<img alt=""><button class="figure-lightbox-close" type="button" aria-label="Close">&times;</button>';
+        figureOverlay.addEventListener('click', closeFigure);
+        document.body.appendChild(figureOverlay);
+    }
+    var thumb = link.querySelector('img');
+    var image = figureOverlay.querySelector('img');
+    var tall = link.getAttribute('data-figure-tall');
+    image.src = tall && window.matchMedia('(max-width: 680px)').matches ? tall : link.href;
+    image.alt = thumb ? thumb.alt : '';
+    figureTrigger = link;
+    figureOverlay.classList.add('show');
+    figureOverlay.querySelector('button').focus();
+}
+
+function closeFigure() {
+    if (!figureOverlay || !figureOverlay.classList.contains('show')) return;
+    figureOverlay.classList.remove('show');
+    if (figureTrigger) figureTrigger.focus();
+}
+
 function applyLinkedPaperHighlight() {
     if (!window.location.hash) return;
 
@@ -164,12 +213,15 @@ function applyLinkedPaperHighlight() {
         var target = document.getElementById(window.location.hash.slice(1));
         if (!target) return;
 
+        if (currentView !== 'list' && target.closest('[data-view-panel="list"]')) {
+            setView('list', false);
+        }
         clearLinkedPaperHighlight();
         target.classList.add('is-linked-target');
         target.scrollIntoView({ block: 'start' });
 
         if (window.history && window.history.replaceState) {
-            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            window.history.replaceState(null, '', window.location.pathname + (currentView === 'highlights' ? '?view=highlights' : ''));
         }
 
         linkedPaperHighlightTimer = setTimeout(clearLinkedPaperHighlight, 9000);
@@ -317,9 +369,31 @@ if (filterInput) {
 document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
         clearLinkedPaperHighlight();
+        closeFigure();
     }
+});
+
+document.querySelectorAll('.view-switch-button').forEach(function (button) {
+    button.addEventListener('click', function () {
+        setView(button.getAttribute('data-view'), true);
+        var heading = document.querySelector('.citations-heading');
+        if (heading && heading.getBoundingClientRect().top < 0) {
+            heading.scrollIntoView({ block: 'start' });
+        }
+    });
+});
+
+document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[data-figure]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openFigure(link);
 });
 
 window.addEventListener('hashchange', applyLinkedPaperHighlight);
 
+setView(
+    new URLSearchParams(window.location.search).get('view') === 'highlights' && !window.location.hash ? 'highlights' : 'list',
+    false
+);
 renderPublications();

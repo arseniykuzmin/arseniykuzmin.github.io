@@ -1,0 +1,82 @@
+[
+  {
+    "doi": "10.1016/j.fusengdes.2023.113462",
+    "image": "/img/papers/fed2023-flux-probe.png",
+    "alt": "Side view and sensor of the combined permeation and Langmuir probe beside a tokamak, and a QUEST discharge in which the permeation probe, the Langmuir probe and H-alpha follow each other over 600 s.",
+    "era": "Kyoto",
+    "project": "pihti-setup",
+    "takeaway": "One probe head measures both atomic and ionic hydrogen flux, from 10¹⁶ to beyond 10²⁰ H m⁻² s⁻¹. A preparation chamber cleans its membrane with argon plasma, and spectroscopy calibrates it absolutely."
+  },
+  {
+    "doi": "10.1016/j.nme.2020.100872",
+    "image": "/img/papers/nme2021-radial-atomic-flux.png",
+    "alt": "QUEST cross-section with the reciprocating permeation probe, a render of the probe head, and atomic and ion flux against major radius across the radiation shield.",
+    "era": "QUEST",
+    "project": "quest-permeation-experiments",
+    "takeaway": "Behind the plasma-facing components of QUEST, hydrogen arrives as atoms while the ion flux is negligible. The atomic flux there is about 6% of that just in front."
+  },
+  {
+    "doi": "10.1016/j.nme.2018.11.009",
+    "image": "/img/papers/nme2018-lhd-impurity-flow.png",
+    "alt": "Simulated carbon ion flow velocity in the thin and thick stochastic layers of LHD, and a measured C III line profile compared with simulations.",
+    "era": "LHD",
+    "project": "carbon-impurity-flow-lhd",
+    "takeaway": "Carbon impurities flow at tens of km/s in the divertor legs of LHD, three times faster in the thick stochastic layer. EMC3-EIRENE reproduces the trends, but the measured flow is ten times faster."
+  },
+  {
+    "doi": "10.1016/j.nme.2017.03.027",
+    "image": "/img/papers/nme2017-atomic-ion-flux.png",
+    "alt": "QUEST cross-section with permeation probe positions, and incident and ion hydrogen flux against major radius up to the wall.",
+    "era": "QUEST",
+    "project": "quest-permeation-experiments",
+    "takeaway": "Permeation and Langmuir probes together separate atoms from ions in the hydrogen flux to the wall. Behind the plasma-facing components the flux stays nearly constant, about 2 × 10¹⁸ H s⁻¹ m⁻²."
+  },
+  {
+    "doi": "10.1016/j.vacuum.2016.04.025",
+    "image": "/img/papers/vacuum2016-permeation-probes.jpg",
+    "alt": "Drawing and photographs of a heated PdCu membrane permeation probe, and the incident flux reconstructed from the permeated flux with TMAP7.",
+    "era": "QUEST",
+    "project": "quest-permeation-experiments",
+    "takeaway": "Four fixed and one movable PdCu membrane probes map the atomic and ion hydrogen flux around QUEST. Fitting the permeated flux recovers the incident flux and resolves a 10% change, about 10¹⁷ H m⁻² s⁻¹."
+  },
+  {
+    "doi": "10.1016/j.jnucmat.2014.12.092",
+    "image": "/img/papers/jnm2015-quest-balance.png",
+    "alt": "QUEST cross-section with the permeation probe positions, and wall retention from the global gas balance compared with three probes over a 900 s discharge.",
+    "era": "QUEST",
+    "project": "quest-permeation-experiments",
+    "takeaway": "In discharges up to 820 s long, the all-metal wall of QUEST retains 70–80% of the injected hydrogen. Permeation probes measure the retention flux directly, to check the global balance."
+  },
+  {
+    "doi": "10.1016/j.jnucmat.2013.01.211",
+    "image": "/img/papers/jnm2013-carbon-films.png",
+    "alt": "Hydrogen-to-carbon ratio of films from four devices against deposition time, and thermal desorption spectra of H2, HD and D2.",
+    "era": "MEPhI",
+    "project": "deposition-device",
+    "takeaway": "Carbon films grown in four devices, from laboratory stands to Tore Supra, trap more hydrogen the slower they grow. Half or more of that hydrogen comes from the residual gas."
+  },
+  {
+    "doi": "10.1016/j.jnucmat.2010.10.054",
+    "image": "/img/papers/jnm2011-glow-discharge.png",
+    "alt": "Oxygen retained in carbon fibre composite against sputtered thickness during deuterium glow discharge cleaning at 100 and 400 eV.",
+    "era": "MEPhI · PhD",
+    "project": "oxygen-removal-graphite-wall",
+    "takeaway": "Glow discharge cleaning removes oxygen from graphite once about 2 nm is sputtered. Carbon fibre composite needs 500–1000 nm, because fast deuterium ions drive the oxygen into the bulk."
+  },
+  {
+    "doi": "10.1016/j.jnucmat.2009.01.118",
+    "image": "/img/papers/jnm2009-cfc-trapping.png",
+    "alt": "Deuterium desorbed from pyrolytic graphite and carbon fibre composite against ion energy, and thermal desorption spectra after irradiation from 10 to 1000 eV.",
+    "era": "MEPhI · PhD",
+    "project": "hydrogen-retention-tore-supra",
+    "takeaway": "Carbon fibre composite and graphite trap deuterium even under 10 eV ions and electrons. At equal fluence, a lower ion flux traps more deuterium and forms more CD₄."
+  },
+  {
+    "doi": "10.21517/0202-3822-2009-32-3-30-34",
+    "image": "/img/papers/vant2009-tore-supra.jpg",
+    "alt": "Inside Tore Supra with the inboard bumper tiles 14 and 20 marked, and hydrogen and deuterium retention in the tiles against depth.",
+    "era": "MEPhI · Master's",
+    "project": "hydrogen-retention-tore-supra",
+    "takeaway": "In Tore Supra tiles after several campaigns, most hydrogen sits in the deposits and the top surface layer, but some diffuses millimetres deep into the graphite."
+  }
+]

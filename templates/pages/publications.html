@@ -21,9 +21,15 @@
         <div class="citations">
             <div class="citations-heading">
                 <h1 class="page-title">Publication List</h1>
+{% if paper_highlights %}
+                <div class="view-switch" role="group" aria-label="View">
+                    <button class="view-switch-button active" type="button" data-view="list" aria-pressed="true">List</button>
+                    <button class="view-switch-button" type="button" data-view="highlights" aria-pressed="false">Highlights</button>
+                </div>
+{% endif %}
                 <a class="bibtex-link" href="data/ArseniyKuzmin.bib" download="ArseniyKuzmin.bib">BibTeX</a>
             </div>
-            <div class="button-container">
+            <div class="button-container" data-view-panel="list">
                 <input type="search" id="publicationFilter" class="filter-box" placeholder="Filter publications…" aria-label="Filter publications" autocomplete="off">
                 <button id="sortButton" class="sort-button">Year<span class="arrow"></span></button>
                 <button id="filterButton" class="toggle-button" type="button" aria-pressed="false">Featured</button>
@@ -32,11 +38,57 @@
             </div>
         </div>
 
-        <div id="citations" class="citations paper-grid">
+        <div id="citations" class="citations paper-grid" data-view-panel="list">
 {% for pub in publications_sorted %}
 {{ citation_item(pub) }}
 {% endfor %}
         </div>
+{% if paper_highlights %}
+
+        <section id="highlights" class="citations highlight-grid" data-view-panel="highlights" aria-label="Highlighted papers" hidden>
+{% for h in paper_highlights %}
+{% set pub = h.pub %}
+            <article class="paper-card highlight-card" style="--badge-hue: {{ pub.badge_hue }}">
+                <a class="highlight-media" href="{{ (h.full.url or h.image) | e }}"{% if h.tall_full %} data-figure-tall="{{ h.tall_full.url | e }}"{% endif %} data-figure aria-label="Enlarge the figures: {{ pub.title | clean_publication_title | e }}">
+{% if h.media %}
+                    <picture>
+{% if h.tall_media %}
+                        <source media="(max-width: 680px)" srcset="{{ h.tall_media.url }}" type="image/webp" width="{{ h.tall_media.width }}" height="{{ h.tall_media.height }}">
+{% endif %}
+                        <source srcset="{{ h.media.url }}" type="image/webp">
+                        <img src="{{ h.image | e }}" alt="{{ h.alt | e }}" loading="lazy" decoding="async" width="{{ h.media.width }}" height="{{ h.media.height }}">
+                    </picture>
+{% else %}
+                    <img src="{{ h.image | e }}" alt="{{ h.alt | e }}" loading="lazy" decoding="async">
+{% endif %}
+                </a>
+                <div class="highlight-body">
+                    <div class="paper-card-top">
+                        <div class="paper-card-badges">
+                            <span class="venue-badge">{{ pub.venue_abbr | e }}</span>
+{% if h.era %}
+                            <span class="paper-role-pill highlight-era">{{ h.era | e }}</span>
+{% endif %}
+                        </div>
+                        <span class="paper-year">📅 {{ pub.year | e }}</span>
+                    </div>
+                    <h2 class="paper-title">{{ pub.title | clean_publication_title | e }}</h2>
+                    <p class="highlight-takeaway">{{ h.takeaway | e }}</p>
+                    <div class="authors">{{ pub.authors | transform_authors }}</div>
+                    <div class="paper-actions">
+{% if pub.doi %}
+                        <a class="paper-link" href="https://doi.org/{{ pub.doi | e }}" target="_blank" rel="noopener noreferrer">open DOI</a>
+{% endif %}
+                        <a class="paper-link" href="publications.html#{{ pub.anchor_id | e }}">in the list</a>
+{% if h.project_title %}
+                        <a class="paper-link" href="projects/{{ h.project | e }}/">project: {{ h.project_title | e }}</a>
+{% endif %}
+                    </div>
+                </div>
+            </article>
+{% endfor %}
+        </section>
+{% endif %}
 {% endblock %}
 
 {% block body_scripts_bottom %}

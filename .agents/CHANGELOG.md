@@ -6,6 +6,20 @@ session handoffs stay in [`log/`](log/), and future work stays in
 
 ## 2026-12-13
 
+### Added a Highlights view to the Papers page (on dev, not published)
+- A List / Highlights switch on Publications; the list stays the default,
+  and `?view=highlights` opens the cards directly.
+- Ten cards, 2009-2023, PhD and master's work at MEPhI included: the paper's
+  own figures composed as one picture, a one-line finding, and links to the
+  DOI, the paper in the list, and its project page.
+- Card pictures come in two layouts: side by side for desktop and stacked for
+  phones. Tapping a picture enlarges it.
+- Data: `data/paper-highlights.json`; pictures: `img/papers/`. The script
+  that composes them, and its source figures, live in the ignored
+  `local/paper-highlights/`.
+- The ADC breakout photo on the Control Unit page is captioned correctly
+  (it was called the Pi-Hat breakout).
+
 ### Added the PIHTI project page
 - New `pihti-setup` project: what the apparatus is, how it grew from 2019
   to 2026, and what came out of it, with a hero render and an eight-image
