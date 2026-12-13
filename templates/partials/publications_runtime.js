@@ -248,7 +248,7 @@ function renderPublications() {
             badgeHTML += '<span class="paper-role-pill">Corresponding</span>';
         }
         badgeHTML += '</div>';
-        top.innerHTML = badgeHTML + '<span class="paper-year">📅 ' + escapeHTML(publication.year) + '</span>';
+        top.innerHTML = badgeHTML + '<span class="paper-year">' + escapeHTML(publication.year) + '</span>';
         card.appendChild(top);
 
         var title = document.createElement('h2');

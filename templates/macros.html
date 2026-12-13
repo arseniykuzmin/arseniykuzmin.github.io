@@ -7,7 +7,7 @@
                     <span class="paper-role-pill">Corresponding</span>
 {% endif %}
                 </div>
-                <span class="paper-year">📅 {{ pub.year | e }}</span>
+                <span class="paper-year">{{ pub.year | e }}</span>
             </div>
             <h2 class="paper-title">{{ pub.title | clean_publication_title | e }}</h2>
 {% if pub.translated_title %}
@@ -44,7 +44,7 @@
             <article class="paper-card conference-card" style="--badge-hue: {{ conf.conference.badge_hue }}">
                 <div class="paper-card-top">
                     <span class="venue-badge">{{ conf.conference.abbr | e }}</span>
-                    <span class="paper-year">📅 {{ conf.conference.year | e }}</span>
+                    <span class="paper-year">{{ conf.conference.year | e }}</span>
                 </div>
                 <h2 class="paper-title">{{ conf.title | e }}</h2>
                 <div class="authors">{{ conf.authors | e }}</div>

@@ -93,7 +93,7 @@ function renderConferences() {
         var top = document.createElement('div');
         top.className = 'paper-card-top';
         top.innerHTML = '<span class="venue-badge">' + escapeHTML(code) + '</span>' +
-            '<span class="paper-year">📅 ' + escapeHTML(c.year) + '</span>';
+            '<span class="paper-year">' + escapeHTML(c.year) + '</span>';
         card.appendChild(top);
 
         var title = document.createElement('h2');
