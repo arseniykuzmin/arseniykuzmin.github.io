@@ -6,7 +6,7 @@ session handoffs stay in [`log/`](log/), and future work stays in
 
 ## 2026-12-13
 
-### Added a Highlights view to the Papers page (on dev, not published)
+### Added a Highlights view to the Papers page
 - A List / Highlights switch on Publications; the list stays the default,
   and `?view=highlights` opens the cards directly.
 - Ten cards, 2009-2023, PhD and master's work at MEPhI included: the paper's
