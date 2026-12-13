@@ -13,7 +13,7 @@ gallery:
   - src: /projects/plasma-device-control-unit/controlunit-prototype.jpg
     caption: 2020 — the breadboard prototype beside its CAD render and the first aluminum-extrusion enclosure.
   - src: /projects/plasma-device-control-unit/controlunit-pcb.jpg
-    caption: 2025 — the custom aklab Pi-Hat Breakout (rev 1) PCB, retiring the hand-soldered perfboards for a proper board.
+    caption: September 2025 — the aklab ADC breakout (rev 1) behind the BNC panel. One ribbon cable brings the analog inputs to a single board with the connectors, ferrite-and-capacitor filters and TVS protection, replacing a forest of wires to panel-mounted connectors.
   - src: /projects/plasma-device-control-unit/controlunit-panel-2026.jpg
     caption: 2026 — cleaning up the plug interfaces — the scratched, hand-labeled panel (bottom) gives way to keyed connectors, labeled BNCs, and an RJ45 for LAN (top).
   - src: /projects/plasma-device-control-unit/controlunit-heater.jpg
@@ -49,7 +49,7 @@ and fully documented.
 - Records the plasma power supply's voltage and current over LAN, when wanted.
 - Answers a browser as well: a read-only web view lets anyone on the lab
   network see the rig's state without touching it.
-- Built on a Raspberry Pi with custom PiHat breakout PCBs, Hall current
+- Built on a Raspberry Pi with custom PiHat and ADC breakout PCBs, Hall current
   sensors, a proper power supply, and deliberate grounding and EMI proofing.
 - Python software — open-source and documented. Off the rig, the same program
   starts on Windows or macOS with dummy hardware, for development and teaching.
