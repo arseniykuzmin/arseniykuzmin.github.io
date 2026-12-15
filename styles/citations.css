@@ -453,7 +453,8 @@ html.dark-mode #publicationCount {
 
 .highlight-media {
     display: block;
-    aspect-ratio: 16 / 10;
+    /* Matches local/paper-highlights: most figure pairs run 1.9-2.7 wide. */
+    aspect-ratio: 16 / 7;
     background: #ffffff;
     border-bottom: 1px solid #ded8cf;
     cursor: zoom-in;
@@ -554,6 +555,8 @@ html.dark-mode .view-switch-button.active {
 }
 
 html.dark-mode .highlight-media {
+    /* White dimmed by the image filter below, so letterbox bands match. */
+    background: #ededed;
     border-bottom-color: rgba(255, 255, 255, 0.12);
 }
 
@@ -583,7 +586,10 @@ html.dark-mode .highlight-takeaway {
         aspect-ratio: auto;
     }
 
+    /* A preview, not the full figure: the stacked figures ran about 575 px
+       tall on a phone. Tapping opens them full size. */
     .highlight-media img {
         height: auto;
+        max-height: min(50vh, 400px);
     }
 }
