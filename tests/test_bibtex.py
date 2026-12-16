@@ -20,6 +20,12 @@ class PublicBibtexTest(unittest.TestCase):
             if paper.get("doi"):
                 self.assertIn(paper["doi"].lower(), self.text.lower())
 
+    def test_arxiv_numbers_match_the_page(self) -> None:
+        for paper in load_json("publications.json"):
+            if paper.get("arxiv"):
+                entry = next(e for e in self.text.split("\n@") if paper["doi"].lower() in e.lower())
+                self.assertIn(f"eprint = {{{paper['arxiv']}}}", entry)
+
     def test_working_tags_and_dates_stay_home(self) -> None:
         for private in ("aknotes", "MARK:", "Edit date", "noreview", "peerreview", "opturl", "abstracttex"):
             self.assertNotIn(private, self.text)

@@ -112,6 +112,7 @@ function publicationMatches(publication, text) {
         publication.venue_abbr,
         publication.year,
         publication.doi,
+        publication.arxiv ? 'arXiv ' + publication.arxiv : '',
         takeaways[publicationAnchorId(publication)]
     ].join(' ').toLowerCase();
     return hay.indexOf(text) !== -1;
@@ -289,6 +290,15 @@ function renderPublications() {
                 patent.rel = 'noopener noreferrer';
                 patent.textContent = 'patent';
                 actions.appendChild(patent);
+            }
+            if (publication.arxiv) {
+                var arxiv = document.createElement('a');
+                arxiv.className = 'paper-link';
+                arxiv.href = 'https://arxiv.org/abs/' + publication.arxiv;
+                arxiv.target = '_blank';
+                arxiv.rel = 'noopener noreferrer';
+                arxiv.textContent = 'arXiv';
+                actions.appendChild(arxiv);
             }
             if (publication.html_url) {
                 var html = document.createElement('a');

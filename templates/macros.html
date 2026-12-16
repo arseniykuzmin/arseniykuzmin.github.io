@@ -25,6 +25,9 @@
 {% if pub.patent_url %}
                 <a class="paper-link" href="{{ pub.patent_url | e }}" target="_blank" rel="noopener noreferrer">patent</a>
 {% endif %}
+{% if pub.arxiv %}
+                <a class="paper-link" href="https://arxiv.org/abs/{{ pub.arxiv | e }}" target="_blank" rel="noopener noreferrer">arXiv</a>
+{% endif %}
 {% if pub.html_url %}
                 <a class="paper-link" href="{{ pub.html_url | e }}" target="_blank" rel="noopener noreferrer">read online</a>
 {% endif %}
