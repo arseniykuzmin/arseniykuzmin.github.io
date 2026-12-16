@@ -245,8 +245,117 @@
     "authors": "A. Kuzmin, T. Shikama, M. Goto, T. Kawate, S. Masuzaki, M. Shoji, F. Nespoli, R. Lunsford, E. Gilson, M. Hasuo",
     "presentation": "poster presentation"
     
-  }  
+  },
 
+  {
+    "title": "Installation of Echelle type spectroscopy and investigation of the impurities and hydrogen molecule transports in the edge plasma of LHD",
+    "conference": {
+      "name": "Plasma Conference 2017",
+      "conf": "PLASMA2017",
+      "year": "2017",
+      "location": "Himeji, Japan",
+      "date": "20-24 November 2017"
+    },
+    "authors": "A. Kuzmin, M. Kobayashi, M. Hasuo, T. Shikama, T. Nakano, K. Fujii, T. Morisaki",
+    "presentation": "poster presentation",
+    "scope": "domestic"
+  },
 
+  {
+    "title": "Collisional-radiative model applied to carbon impurity in the edge plasma of LHD",
+    "conference": {
+      "name": "12th Joint Conference on Fusion Energy",
+      "conf": "JCFE-12",
+      "year": "2018",
+      "location": "Otsu, Japan",
+      "date": "28-29 June 2018"
+    },
+    "authors": "A. Kuzmin, M. Kobayashi, T. Nakano, M. Hasuo, K. Fujii, M. Goto, T. Shikama, T. Morisaki",
+    "presentation": "poster presentation",
+    "scope": "domestic"
+  },
 
+  {
+    "title": "Investigation of hydrogen molecules characteristics in the edge plasma of LHD",
+    "conference": {
+      "name": "35th Annual Meeting of the Japan Society of Plasma Science and Nuclear Fusion Research",
+      "conf": "JSPF-35",
+      "year": "2018",
+      "location": "Suita, Osaka, Japan",
+      "date": "3-6 December 2018"
+    },
+    "authors": "A. Kuzmin, M. Kobayashi, M. Hasuo, T. Shikama, T. Nakano, K. Fujii, T. Morisaki",
+    "presentation": "poster presentation",
+    "scope": "domestic"
+  },
+
+  {
+    "title": "Device for studying molecular and atomic hydrogen interaction with solids",
+    "conference": {
+      "name": "36th Annual Meeting of the Japan Society of Plasma Science and Nuclear Fusion Research",
+      "conf": "JSPF-36",
+      "year": "2019",
+      "location": "Kasugai, Japan",
+      "date": "29 November - 2 December 2019"
+    },
+    "authors": "A. Kuzmin, M. Hasuo, T. Shikama, K. Fujii, S. Kado, M. Kobayashi, K. Hanada",
+    "presentation": "poster presentation",
+    "scope": "domestic"
+  },
+
+  {
+    "title": "Development of an in-situ calibration method for permeation probes for atomic hydrogen detection in fusion devices",
+    "conference": {
+      "name": "37th Annual Meeting of the Japan Society of Plasma Science and Nuclear Fusion Research",
+      "conf": "JSPF-37",
+      "year": "2020",
+      "location": "Japan (online)",
+      "date": "1-4 December 2020"
+    },
+    "authors": "A. Kuzmin, M. Hasuo, T. Shikama, K. Fujii, S. Kado, M. Kobayashi, K. Hanada",
+    "presentation": "poster presentation",
+    "scope": "domestic"
+  },
+
+  {
+    "title": "Investigation of oxide formation kinetics on PdCu alloy and its effect on hydrogen permeation during plasma irradiation",
+    "conference": {
+      "name": "Winter joint workshop of the National Institute for Fusion Science",
+      "conf": "NIFS workshop",
+      "year": "2021",
+      "location": "Japan (online)",
+      "date": "23 December 2021"
+    },
+    "authors": "A. Kuzmin, K. Miura, N. Kageyama, S. Kurokawa, K. Hanada, T. Shikama, K. Fujii, M. Kobayashi, M. Hasuo",
+    "presentation": "oral presentation",
+    "scope": "domestic"
+  },
+
+  {
+    "title": "Effect of surface oxidation on transient plasma driven hydrogen permeation through Ni",
+    "conference": {
+      "name": "78th Annual Meeting of the Physical Society of Japan",
+      "conf": "JPS-78",
+      "year": "2023",
+      "location": "Sendai, Japan",
+      "date": "16-19 September 2023"
+    },
+    "authors": "A. Kuzmin, K. Miura, S. Kurokawa, T. Shikama, M. Hasuo",
+    "presentation": "oral presentation",
+    "scope": "domestic"
+  },
+
+  {
+    "title": "Investigation of plasma-deposited boron films using in-situ laser-based tools as a function of oxygen concentration",
+    "conference": {
+      "name": "41st Annual Meeting of the Japan Society of Plasma Science and Nuclear Fusion Research",
+      "conf": "JSPF-41",
+      "year": "2024",
+      "location": "Tokyo, Japan",
+      "date": "17-20 November 2024"
+    },
+    "authors": "A. Kuzmin, J. Hayashi, T. Shikama, M. Hasuo",
+    "presentation": "poster presentation",
+    "scope": "domestic"
+  }
 ]

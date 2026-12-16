@@ -68,6 +68,12 @@ var PageRail = (function () {
         close: function () {
             setOpen(false);
         },
+        markSet: function (set) {
+            rail.querySelectorAll('[data-set]').forEach(function (link) {
+                if (link.getAttribute('data-set') === set) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+            });
+        },
         onClear: function (reset) {
             clear.addEventListener('click', reset);
         },

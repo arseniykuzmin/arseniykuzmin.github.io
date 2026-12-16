@@ -205,10 +205,7 @@ function goToLinkedPaper() {
 function refresh() {
     var set = shownSet();
     document.documentElement.setAttribute('data-papers', set === 'highlights' ? 'highlights' : 'list');
-    document.querySelectorAll('.rail-sets [data-set]').forEach(function (link) {
-        if (link.getAttribute('data-set') === set) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-    });
+    PageRail.markSet(set);
     renderPublications();
     PageRail.status(currentPublications().length, publicationsData.length, Boolean(filterText.trim()));
     YearBar.draw();

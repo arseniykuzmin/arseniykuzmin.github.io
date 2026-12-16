@@ -36,6 +36,10 @@ class PaperSetsTest(unittest.TestCase):
         for conf in load_json("conferences.json"):
             self.assertNotRegex(conf["authors"], r",\S|  ", conf["title"])
 
+    def test_conference_scope_is_one_the_page_can_show(self) -> None:
+        for conf in load_json("conferences.json"):
+            self.assertIn(conf.get("scope", "international"), ("international", "domestic"), conf["title"])
+
 
 if __name__ == "__main__":
     unittest.main()

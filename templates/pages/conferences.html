@@ -21,16 +21,29 @@
 
 {% block content %}
         <div class="rail-page">
-            <h1 class="visually-hidden">International Conferences</h1>
-            <aside class="page-rail" id="page-rail" aria-label="Find conferences" data-noun="conferences">
+            <h1 class="visually-hidden">Conferences</h1>
+            <aside class="page-rail" id="page-rail" aria-label="Find conferences" data-noun="conferences" data-rest="in all {{ conferences_sorted | length }} conferences">
                 <div class="rail-box">
                     <label class="rail-label" for="conferenceFilter">Find</label>
                     <input type="search" id="conferenceFilter" class="rail-find" placeholder="Title, meeting, city…" autocomplete="off">
                     <div class="rail-state">
-                        <p class="rail-count" role="status" data-rail-count>{{ conferences_sorted | length }} conferences</p>
+                        <p class="rail-count is-rest" role="status" data-rail-count>in all {{ conferences_sorted | length }} conferences</p>
                         <button class="rail-clear is-idle" type="button" data-rail-clear>Clear</button>
                     </div>
                 </div>
+                <nav class="rail-box" aria-labelledby="rail-sets">
+                    <p class="rail-label" id="rail-sets">Show</p>
+                    <ul class="rail-sets">
+                        <li>
+                            <a data-set="all" href="conferences.html" aria-current="true">All conferences <span>{{ conferences_sorted | length }}</span></a>
+                            <ul>
+{% for scope in ("international", "domestic") %}
+                                <li><a data-set="{{ scope }}" href="conferences.html?view={{ scope }}">{{ scope | capitalize }} <span>{{ conferences_sorted | selectattr("scope", "equalto", scope) | list | length }}</span></a></li>
+{% endfor %}
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
 {% include "partials/rail_years.html" %}
             </aside>
 {% set pill_text = "Find" %}

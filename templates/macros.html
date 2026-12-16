@@ -44,9 +44,14 @@
 {% endmacro %}
 
 {% macro conference_item(conf) %}
-            <article class="paper-card conference-card" data-years="{{ conf.conference.year | e }}" style="--badge-hue: {{ conf.conference.badge_hue }}">
+            <article class="paper-card conference-card" data-scope="{{ conf.scope | e }}" data-years="{{ conf.conference.year | e }}" style="--badge-hue: {{ conf.conference.badge_hue }}">
                 <div class="paper-card-top">
-                    <span class="venue-badge">{{ conf.conference.abbr | e }}</span>
+                    <div class="paper-card-badges">
+                        <span class="venue-badge">{{ conf.conference.abbr | e }}</span>
+{% if conf.scope == "domestic" %}
+                        <span class="paper-role-pill">Domestic</span>
+{% endif %}
+                    </div>
                     <span class="paper-year">{{ conf.conference.year | e }}</span>
                 </div>
                 <h2 class="paper-title">{{ conf.title | e }}</h2>
