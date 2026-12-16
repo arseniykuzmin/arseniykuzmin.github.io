@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{ asset_url('styles/rail.css') }}">
     <link rel="stylesheet" href="{{ asset_url('styles/citations.css') }}">
     <meta name="viewport" content="width=device-width">
+    <noscript><style>.rail-main #citations { display: grid !important; }</style></noscript>
 {% endblock %}
 
 {% block navbar %}
@@ -19,48 +20,51 @@
 {% endblock %}
 
 {% block content %}
-        <div class="rail-page">
+        <div class="rail-page has-years">
             <h1 class="visually-hidden">Publications</h1>
-            <aside class="page-rail" id="page-rail" aria-label="Find and view" data-noun="papers">
+            <aside class="page-rail" id="page-rail" aria-label="Find papers" data-noun="papers" data-rest="in all {{ publications | length }} papers">
                 <div class="rail-box">
                     <label class="rail-label" for="publicationFilter">Find</label>
                     <input type="search" id="publicationFilter" class="rail-find" placeholder="Title, author, venue…" autocomplete="off">
                     <div class="rail-state">
-                        <p class="rail-count" role="status" data-rail-count>{{ publications_sorted | length }} papers</p>
+                        <p class="rail-count is-rest" role="status" data-rail-count>in all {{ publications | length }} papers</p>
                         <button class="rail-clear is-idle" type="button" data-rail-clear>Clear</button>
                     </div>
                 </div>
-                <div class="rail-box">
+                <nav class="rail-box" aria-labelledby="rail-sets">
+                    <p class="rail-label" id="rail-sets">Show</p>
+                    <ul class="rail-sets">
 {% if paper_highlights %}
-                    <p class="rail-label" id="rail-view">View</p>
-                    <div class="rail-switch" role="group" aria-labelledby="rail-view">
-                        <button type="button" data-view="list" aria-pressed="true">List</button>
-                        <button type="button" data-view="highlights" aria-pressed="false">Highlights</button>
-                    </div>
+                        <li><a data-set="highlights" href="publications.html" aria-current="true">Highlights <span>{{ paper_highlights | length }}</span></a></li>
 {% endif %}
-                    <p class="rail-label" id="rail-order">Order</p>
-                    <div class="rail-switch" role="group" aria-labelledby="rail-order">
-                        <button type="button" data-order="newest" aria-pressed="true">Newest</button>
-                        <button type="button" data-order="oldest" aria-pressed="false">Oldest</button>
-                    </div>
-                    <p class="rail-label">Show only</p>
-                    <button id="filterButton" class="rail-button" type="button" aria-pressed="false">Featured <span class="rail-button-count" data-count></span></button>
-                    <button id="correspondingButton" class="rail-button" type="button" aria-pressed="false">Corresponding author <span class="rail-button-count" data-count></span></button>
-                </div>
+                        <li>
+                            <a data-set="all" href="publications.html?view=all">All papers <span>{{ publications | length }}</span></a>
+                            <ul>
+                                <li><a data-set="corresponding" href="publications.html?view=corresponding">Corresponding author <span>{{ publications | selectattr('is_corresponding') | list | length }}</span></a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+                <nav class="rail-box rail-years" aria-labelledby="rail-years">
+                    <p class="rail-label" id="rail-years">Go to a year</p>
+                    <div class="rail-years-grid" data-year-bar></div>
+                </nav>
                 <a class="rail-download" href="data/ArseniyKuzmin.bib" download="ArseniyKuzmin.bib">BibTeX file &darr;</a>
             </aside>
-{% set pill_text = "Find & view" %}
+{% set pill_text = "Find papers" %}
 {% include "partials/rail_controls.html" %}
             <div class="rail-main">
         <p class="rail-empty" data-rail-empty hidden>No papers match this search.</p>
-        <div id="citations" class="citations paper-grid" data-view-panel="list">
-{% for pub in publications_sorted %}
-{{ citation_item(pub) }}
-{% endfor %}
-        </div>
 {% if paper_highlights %}
-
-        <section id="highlights" class="citations highlight-grid" data-view-panel="highlights" aria-label="Highlighted papers" hidden>
+        <script>
+// Before the cards are drawn, so that a link into the list never flashes the Highlights.
+if (/^#paper-/.test(location.hash) || /[?&]view=(all|corresponding)\b/.test(location.search)) {
+    document.documentElement.setAttribute('data-papers', 'list');
+}
+        </script>
+        <div id="highlights">
+        <p class="set-line">{{ paper_highlights | length }} of {{ publications | length }} papers <a data-set="all" href="publications.html?view=all">see all</a></p>
+        <section class="citations highlight-grid" aria-label="Highlighted papers">
 {% for h in paper_highlights %}
 {% set pub = h.pub %}
             <article class="paper-card highlight-card" data-paper="{{ pub.anchor_id | e }}" style="--badge-hue: {{ pub.badge_hue }}">
@@ -113,9 +117,31 @@
                 </div>
             </article>
 {% endfor %}
-        </section>
+{% if more_papers.count %}
+            <a class="paper-card more-card" data-set="all" href="publications.html?view=all">
+                <strong class="more-count">{{ more_papers.count }}</strong>
+                <span class="more-what">more papers, {{ more_papers.first_year }}–{{ more_papers.last_year }}</span>
+                <span class="more-venues">
+{% for venue in more_papers.venues %}
+                    <span class="venue-badge" style="--badge-hue: {{ venue.hue }}">{{ venue.abbr | e }}{% if venue.count > 1 %} <small>× {{ venue.count }}</small>{% endif %}</span>
+{% endfor %}
+{% if more_papers.other_venues %}
+                    <span class="more-others">and {{ more_papers.other_venues }} others</span>
 {% endif %}
+                </span>
+                <span class="more-go">See all {{ publications | length }} papers &rarr;</span>
+            </a>
+{% endif %}
+        </section>
+        </div>
+{% endif %}
+        <div id="citations" class="citations paper-grid" tabindex="-1">
+{% for pub in publications_sorted %}
+{{ citation_item(pub) }}
+{% endfor %}
+        </div>
             </div>
+            <nav class="year-bar" aria-label="Go to a year" data-year-bar></nav>
         </div>
 {% endblock %}
 
@@ -124,6 +150,7 @@
     <script>
 window.__PUBLICATIONS_DATA__ = JSON.parse(document.getElementById('embed-publications').textContent);
 {% include "partials/rail_runtime.js" %}
+{% include "partials/year_bar_runtime.js" %}
 {% include "partials/publications_runtime.js" %}
     </script>
 {% endblock %}

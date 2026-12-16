@@ -117,6 +117,11 @@ html.dark-mode .rail-page {
     font-weight: 700;
 }
 
+.rail-count.is-rest {
+    color: var(--rail-muted);
+    font-weight: 400;
+}
+
 .rail-button,
 .rail-clear {
     box-sizing: border-box;
@@ -221,6 +226,69 @@ html.dark-mode .rail-download {
     text-decoration: underline;
 }
 
+/* One list with one choice in it; a narrower set stands under the wider one. */
+.rail-sets,
+.rail-sets ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rail-sets {
+    margin: 0 -6px -6px;
+}
+
+.rail-sets li + li,
+.rail-sets ul {
+    margin-top: 2px;
+}
+
+.rail-sets ul {
+    margin-left: 10px;
+    padding-left: 5px;
+    border-left: 1px solid var(--rail-line);
+}
+
+.rail-sets a,
+html.dark-mode .rail-sets a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 34px;
+    box-sizing: border-box;
+    padding: 4px 9px;
+    color: var(--rail-ink);
+    border-radius: 6px;
+    font-size: 14.5px;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+.rail-sets ul a,
+html.dark-mode .rail-sets ul a {
+    font-size: 13px;
+}
+
+.rail-sets span {
+    color: var(--rail-muted);
+    font-size: 12.5px;
+}
+
+.rail-sets a:hover {
+    background: var(--rail-press-hover);
+}
+
+.rail-sets a[aria-current],
+html.dark-mode .rail-sets a[aria-current] {
+    color: var(--rail-on-ink);
+    background: var(--rail-on);
+}
+
+.rail-sets a[aria-current] span {
+    color: inherit;
+}
+
 .rail-places {
     margin: -4px 0 -6px;
     padding: 0;
@@ -268,10 +336,59 @@ html.dark-mode .rail-places a[aria-current] {
     display: none;
 }
 
-.rail-page :is(button, input, .rail-download, .rail-places a):focus-visible,
+.rail-page :is(button, input, .rail-download, .rail-places a, .rail-sets a):focus-visible,
 .rail-pill:focus-visible {
     outline: 2px solid var(--rail-accent, #8c0c0c);
     outline-offset: 2px;
+}
+
+/* The years of the cards on the page; those on screen are lit. */
+.year-bar {
+    display: none;
+}
+
+.year-bar button,
+.rail-years-grid button {
+    box-sizing: border-box;
+    margin: 0;
+    color: var(--rail-muted);
+    background: transparent;
+    border: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.year-bar button:hover,
+.rail-years-grid button:hover {
+    color: var(--rail-ink);
+    background: var(--rail-press-hover);
+}
+
+.year-bar button[data-on-screen],
+.rail-years-grid button[data-on-screen] {
+    color: var(--rail-accent);
+    font-weight: 700;
+}
+
+.rail-years-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    margin: 0 -6px -4px;
+}
+
+.rail-years-grid button {
+    min-height: 42px;
+    padding: 0;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.rail-years.is-idle,
+.year-bar.is-idle {
+    display: none;
 }
 
 .rail-empty {
@@ -314,6 +431,38 @@ html.dark-mode .rail-places a[aria-current] {
         max-height: calc(100vh - var(--header-height) - 24px);
         overflow-y: auto;
         scrollbar-width: thin;
+    }
+
+    .rail-page.has-years {
+        grid-template-columns: 220px minmax(0, 1fr) 48px;
+    }
+
+    .rail-years {
+        display: none;
+    }
+
+    .year-bar:not(.is-idle) {
+        --year-row: clamp(19px, calc((100vh - var(--header-height) - 30px) / var(--years)), 30px);
+        position: sticky;
+        top: calc(var(--header-height) + 12px);
+        align-self: start;
+        display: block;
+    }
+
+    .year-bar button {
+        display: block;
+        width: 100%;
+        height: var(--year-row);
+        padding: 0 0 0 9px;
+        border-left: 2px solid var(--rail-line);
+        border-radius: 0 5px 5px 0;
+        font-size: 13px;
+        line-height: 1;
+        text-align: left;
+    }
+
+    .year-bar button[data-on-screen] {
+        border-left-color: var(--rail-accent);
     }
 }
 
@@ -418,6 +567,17 @@ html.dark-mode .rail-places a[aria-current] {
         min-height: 34px;
     }
 
+    .rail-sets a,
+    html.dark-mode .rail-sets a {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .rail-sets ul a,
+    html.dark-mode .rail-sets ul a {
+        font-size: 15px;
+    }
+
     .rail-places a,
     html.dark-mode .rail-places a {
         padding-block: 11px;
@@ -444,6 +604,7 @@ html.dark-mode .rail-places a[aria-current] {
 
 @media print {
     .page-rail,
+    .year-bar,
     .rail-pill,
     .rail-scrim {
         display: none !important;

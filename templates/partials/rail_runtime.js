@@ -10,6 +10,7 @@ var PageRail = (function () {
     var clear = rail.querySelector('[data-rail-clear]');
     var empty = document.querySelector('[data-rail-empty]');
     var noun = rail.getAttribute('data-noun');
+    var rest = rail.getAttribute('data-rest');
     var restText = pillText.textContent;
     var label = restText;
     var open = false;
@@ -57,7 +58,8 @@ var PageRail = (function () {
     return {
         // What is on the page now; `active` is true while a filter narrows it.
         status: function (shown, total, active) {
-            count.textContent = (active ? shown + ' of ' + total : total) + ' ' + noun;
+            count.textContent = !active && rest ? rest : (active ? shown + ' of ' + total : total) + ' ' + noun;
+            count.classList.toggle('is-rest', !active && Boolean(rest));
             clear.classList.toggle('is-idle', !active);
             if (empty) empty.hidden = shown > 0;
             label = active ? shown + ' of ' + total : restText;

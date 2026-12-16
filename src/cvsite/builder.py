@@ -9,6 +9,7 @@ import json
 import re
 import shutil
 import time
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -447,6 +448,24 @@ def build_paper_highlights(highlights: list[dict], publications: list[dict], pro
                     )
         out.append(item)
     return out
+
+
+def papers_beyond(highlights: list[dict], publications: list[dict]) -> dict:
+    """What the last Highlights card says about the papers without a card: how many, when and where."""
+    shown = {h["pub"]["anchor_id"] for h in highlights}
+    rest = [p for p in publications if p["anchor_id"] not in shown]
+    if not rest:
+        return {"count": 0}
+    venues = Counter((p["venue_abbr"], p["badge_hue"]) for p in rest).most_common()
+    named = [{"abbr": abbr, "hue": hue, "count": n} for (abbr, hue), n in venues if n > 1]
+    years = [int(p["year"]) for p in rest]
+    return {
+        "count": len(rest),
+        "first_year": min(years),
+        "last_year": max(years),
+        "venues": named,
+        "other_venues": len(venues) - len(named),
+    }
 
 
 SHARE_SIZE = (1200, 630)  # the shape chat apps and social sites show large
@@ -913,6 +932,7 @@ def main() -> None:
             publications=publications,
             publications_sorted=pubs_sorted,
             paper_highlights=paper_highlights,
+            more_papers=papers_beyond(paper_highlights, publications),
             share=share_meta(f"{name}: Publications", pubs_text, pubs_image, pubs_alt),
         ),
     )

@@ -1,0 +1,37 @@
+"""The last Highlights card counts exactly the papers that have no card."""
+
+from __future__ import annotations
+
+import unittest
+
+from cvsite.builder import load_json, papers_beyond
+
+
+def paper(anchor: str, venue: str, year: str) -> dict:
+    return {"anchor_id": anchor, "venue_abbr": venue, "badge_hue": len(venue), "year": year}
+
+
+class PaperSetsTest(unittest.TestCase):
+    def test_counts_the_rest_by_venue(self) -> None:
+        papers = [
+            paper("a", "JNM", "2009"),
+            paper("b", "JNM", "2015"),
+            paper("c", "NF", "2012"),
+            paper("d", "PoP", "2026"),
+        ]
+        more = papers_beyond([{"pub": papers[3]}], papers)
+        self.assertEqual((more["count"], more["first_year"], more["last_year"]), (3, 2009, 2015))
+        self.assertEqual(more["venues"], [{"abbr": "JNM", "hue": 3, "count": 2}])
+        self.assertEqual(more["other_venues"], 1)
+
+    def test_no_card_when_every_paper_is_a_highlight(self) -> None:
+        papers = [paper("a", "JNM", "2009")]
+        self.assertEqual(papers_beyond([{"pub": papers[0]}], papers), {"count": 0})
+
+    def test_author_names_have_no_raw_latex(self) -> None:
+        for pub in load_json("publications.json"):
+            self.assertNotRegex(pub["authors"], r"[\\{}]", pub["title"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -24,7 +24,7 @@
     {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
     {% if alternate_url %}<link rel="alternate" href="{{ alternate_url }}">{% endif %}
 {% if share %}
-    {# No og:url: the canonical link names the page, and og:url would drop ?view=highlights from shared links. #}
+    {# No og:url: the canonical link names the page, and og:url would drop ?view=all from shared links. #}
     <meta name="description" content="{{ share.description | e }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Arseniy Kuzmin">
