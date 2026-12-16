@@ -23,6 +23,19 @@
     <title>{% block head_title %}{% endblock %}</title>
     {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
     {% if alternate_url %}<link rel="alternate" href="{{ alternate_url }}">{% endif %}
+{% if share %}
+    {# No og:url: the canonical link names the page, and og:url would drop ?view=highlights from shared links. #}
+    <meta name="description" content="{{ share.description | e }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Arseniy Kuzmin">
+    <meta property="og:title" content="{{ share.title | e }}">
+    <meta property="og:description" content="{{ share.description | e }}">
+    <meta property="og:image" content="{{ share.image.url | e }}">
+    <meta property="og:image:width" content="{{ share.image.width }}">
+    <meta property="og:image:height" content="{{ share.image.height }}">
+    <meta property="og:image:alt" content="{{ share.alt | e }}">
+    <meta name="twitter:card" content="{{ 'summary_large_image' if share.image.width >= share.image.height * 1.3 else 'summary' }}">
+{% endif %}
     <link rel="icon" href="static/favicon.ico">
     <link rel="stylesheet" href="{{ asset_url('styles/styles.css') }}">
     <script type="speculationrules">

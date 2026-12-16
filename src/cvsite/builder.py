@@ -17,7 +17,7 @@ import yaml
 from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "dist"
@@ -414,6 +414,61 @@ def build_paper_highlights(highlights: list[dict], publications: list[dict], pro
     return out
 
 
+SHARE_SIZE = (1200, 630)  # the shape chat apps and social sites show large
+SHARE_MIN_WIDTH = 400  # chat apps skip smaller pictures
+
+
+def open_flat(src: Path) -> Image.Image:
+    """Open an image as RGB, with any transparency on white."""
+    with Image.open(src) as im:
+        if not image_has_alpha(im):
+            return im.convert("RGB")
+        rgba = im.convert("RGBA")
+        return Image.alpha_composite(Image.new("RGBA", rgba.size, "white"), rgba).convert("RGB")
+
+
+def save_share_image(im: Image.Image, name: str) -> dict:
+    """Save a link-preview picture. JPEG with an absolute URL, which every chat app accepts.
+
+    Pictures wider than the preview shape get white bands, so their ends are not cropped off.
+    """
+    if im.width < SHARE_MIN_WIDTH:
+        im = im.resize((SHARE_MIN_WIDTH, round(im.height * SHARE_MIN_WIDTH / im.width)), Image.Resampling.LANCZOS)
+    im = im.resize(fit_size(*im.size, *SHARE_SIZE), Image.Resampling.LANCZOS)
+    band_height = round(im.width * SHARE_SIZE[1] / SHARE_SIZE[0])
+    if im.height < band_height:
+        im = ImageOps.pad(im, (im.width, band_height), color="white")
+    rel = f"share/{name}.jpg"
+    dst = DIST / GENERATED_ASSETS / rel
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dst, "JPEG", quality=85, optimize=True, progressive=True)
+    return {"url": f"{SITE_URL}/{generated_asset_url(rel)}", "width": im.width, "height": im.height}
+
+
+def portrait_share_image() -> dict:
+    """The About photo, cropped square around the face."""
+    im = open_flat(STATIC / "kaa.png")
+    top = round(im.height * 0.06)
+    return save_share_image(im.crop((0, top, im.width, top + im.width)), "about")
+
+
+def projects_share_image(projects: list[dict]) -> tuple[dict, str] | None:
+    """The picture of the first project that has a landscape one, with its title."""
+    for project in projects:
+        src = source_path_for_site_asset(project.get("imageUrl", ""))
+        if not src:
+            continue
+        im = open_flat(src)
+        if im.width >= im.height * 1.4:
+            return save_share_image(im, "projects"), project["title"]
+    return None
+
+
+def share_meta(title: str, description: str, image: dict, alt: str) -> dict:
+    """What a chat app shows for a link to the page; base_build.html writes the tags."""
+    return {"title": title, "description": " ".join(description.split()), "image": image, "alt": alt}
+
+
 def author_name_span(name: str, is_me: bool = False) -> str:
     safe = esc_text(name.strip())
     if is_me:
@@ -776,12 +831,27 @@ def main() -> None:
     pubs_sorted = initial_publications_sorted(publications)
     conf_sorted = initial_conferences_sorted(conferences)
 
+    name = about["name"]
+    portrait = portrait_share_image()
+    portrait_alt = f"Portrait of {name}"
+    pubs_image, pubs_alt = portrait, portrait_alt
+    pubs_text = f"{len(publications)} publications on hydrogen in fusion materials and plasma spectroscopy."
+    if paper_highlights:
+        newest = paper_highlights[0]
+        newest_src = source_path_for_site_asset(newest["image"])
+        if newest_src:
+            pubs_image, pubs_alt = save_share_image(open_flat(newest_src), "publications"), newest["alt"]
+        pubs_text = f"Latest: {newest['pub']['title']} ({newest['pub']['venue_abbr']} {newest['pub']['year']}). {pubs_text}"
+
     write(
         DIST / "index.html",
         env.get_template("pages/index.html").render(
             **render_ctx(nav_active="about"),
             about=about,
             about_media=about_media,
+            share=share_meta(
+                name, f"{about['title']}. {about['position']}, {about['location']}.", portrait, portrait_alt
+            ),
         ),
     )
     write(
@@ -791,6 +861,11 @@ def main() -> None:
             project_groups=project_groups,
             image_sizes=image_sizes,
             project_card_media=project_card_media,
+            share=share_meta(
+                f"{name}: Projects",
+                f"{len(projects)} projects: laboratory devices, plasma diagnostics, experiments and open software.",
+                *(projects_share_image([p for g in project_groups for p in g["projects"]]) or (portrait, portrait_alt)),
+            ),
         ),
     )
     write(
@@ -800,6 +875,7 @@ def main() -> None:
             publications=publications,
             publications_sorted=pubs_sorted,
             paper_highlights=paper_highlights,
+            share=share_meta(f"{name}: Publications", pubs_text, pubs_image, pubs_alt),
         ),
     )
     write(
@@ -808,6 +884,13 @@ def main() -> None:
             **render_ctx("conferences.html", nav_active="conferences"),
             conferences=conferences,
             conferences_sorted=conf_sorted,
+            share=share_meta(
+                f"{name}: Conferences",
+                f"{len(conferences)} international conference contributions on plasma–surface interaction, "
+                "hydrogen and spectroscopy.",
+                portrait,
+                portrait_alt,
+            ),
         ),
     )
 
@@ -816,6 +899,7 @@ def main() -> None:
     projects_nav = [{"slug": p["slug"], "title": p["title"]} for g in project_groups for p in g["projects"]]
     for proj in projects:
         slug = proj["slug"]
+        share_src = source_path_for_site_asset(proj.get("imageUrl", ""))
         body_html, outline, project_meta = build_project_container_html(
             slug, proj, image_sizes, project_card_media.get(slug)
         )
@@ -829,6 +913,12 @@ def main() -> None:
                 project_meta=project_meta,
                 projects_nav=projects_nav,
                 current_slug=slug,
+                share=share_meta(
+                    proj["title"],
+                    proj.get("summary", ""),
+                    save_share_image(open_flat(share_src), f"project-{slug}") if share_src else portrait,
+                    proj["title"] if share_src else portrait_alt,
+                ),
             ),
         )
 
