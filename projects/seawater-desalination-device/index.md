@@ -16,7 +16,7 @@ gallery:
   - src: /projects/seawater-desalination-device/2011-mephi-lbb-lab-06.jpg
     caption: Lab-scale desalination hardware in the MEPhI lab, with vacuum, heating, and condensation hardware under active development.
   - src: /projects/seawater-desalination-device/2011-mephi-lbb-lab-deposition-stand-01.jpg
-    caption: Plasma deposition work around collector-pipe black coatings and related lab hardware.
+    caption: The plasma deposition vessel in 2011, from the work on black coatings for the collector pipes.
 ---
 
 All students in Professor Begrambekov's lab participated in the desalination
