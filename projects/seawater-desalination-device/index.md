@@ -1,9 +1,14 @@
 ---
-hero: /projects/seawater-desalination-device/desalination-field-installation.png
-hero_caption: Outdoor collector-field installation for the desalination system.
+hero_caption: >
+  Steam from each vessel boils the sea water in the next one at a lower
+  pressure, so the same heat is used twelve times. The pilot plant in Oman
+  made 850–910 litres of fresh water a day. Simplified drawing.
 period: 2006–2012
 lab: Prof. Begrambekov lab, MEPhI
 gallery:
+  - src: /projects/seawater-desalination-device/desalination-field-installation.png
+    caption: >
+      Outdoor collector-field installation for the desalination system.
   - src: /projects/seawater-desalination-device/desalination-flow-diagram.png
     caption: Process schematic for the solar-assisted multi-effect evaporation desalination device.
   - src: /projects/seawater-desalination-device/desalination-system-render.png

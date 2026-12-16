@@ -2,10 +2,17 @@
 period: 2009–2012
 subtitle: Small oxygen additions make graphite retain much more hydrogen.
 hero_caption: >
-  Deuterium release from carbon-fiber composite after irradiation in pure D2
-  plasma and in D2 + 4.3% O2 plasma. The oxygen-containing plasma produces
-  much higher retained deuterium over the whole ion-energy range, including
-  very low-energy irradiation.
+  The same carbon-fibre composite after pure deuterium plasma and after plasma
+  with 4.3% oxygen. With 100 eV ions the oxygen raises the trapped deuterium
+  about five times; at 800 eV, about 1.6 times. The positions of the trapped
+  atoms are schematic.
+gallery:
+  - src: /img/D2O2-m.png
+    caption: >
+      Deuterium release from carbon-fiber composite after irradiation in pure
+      D2 plasma and in D2 + 4.3% O2 plasma. The oxygen-containing plasma
+      produces much higher retained deuterium over the whole ion-energy range,
+      including very low-energy irradiation.
 ---
 This project came from the very real background of Tore Supra and carbon-wall tokamaks: there is oxygen in the wall. Not a little abstract impurity in a vacuum textbook, but a practical plasma-facing-material problem. Oxygen sits on surfaces, comes from conditioning history, residual water, oxides, leaks, and wall chemistry. Once a hydrogen plasma touches that wall, the problem is no longer "hydrogen on clean graphite."
 

@@ -65,8 +65,8 @@
   },
   {
     "doi": "10.1016/j.jnucmat.2010.10.054",
-    "image": "/img/papers/jnm2011-glow-discharge.png",
-    "alt": "Oxygen retained in carbon fibre composite against sputtered thickness during deuterium glow discharge cleaning at 100 and 400 eV.",
+    "image": "/img/papers/jnm2011-glow-discharge.jpg",
+    "alt": "Drawing: a 100 eV deuterium ion pushes an oxygen atom a little way into carbon, a 400 eV ion drives it deep. Cleaning then has to remove 500 nm in 200 minutes, or 1000 nm in 90 minutes.",
     "era": "MEPhI · PhD",
     "project": "oxygen-removal-graphite-wall",
     "takeaway": "Glow discharge cleaning removes oxygen from graphite once about 2 nm is sputtered. Carbon fibre composite needs 500–1000 nm, because fast deuterium ions drive the oxygen into the bulk."

@@ -1,8 +1,13 @@
 ---
+hero_caption: >
+  Tiles from the inner wall of Tore Supra were cut into 1 mm slices and heated
+  to drive the trapped gas out. About 95% of the deuterium, the fusion fuel,
+  sat at the surface and 5% in the bulk. The machine is a drawing.
 period: 2007–2009
-hero: /projects/hydrogen-retention-tore-supra/ToreSupra.png
-hero_caption: First wall overview and selected tiles
 gallery:
+  - src: /projects/hydrogen-retention-tore-supra/ToreSupra.png
+    caption: >
+      First wall overview and selected tiles.
   - src: /projects/hydrogen-retention-tore-supra/sem_1.jpg
     caption: Coating detail
   - src: /projects/hydrogen-retention-tore-supra/retention_tsitrone.png

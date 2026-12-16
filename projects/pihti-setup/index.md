@@ -1,12 +1,19 @@
 ---
 subtitle: Plasma Irradiation and Hydrogen Transport Investigations — a laboratory apparatus for plasma-driven hydrogen permeation, thin films and in-situ surface diagnostics.
-hero_caption: CAD model of the PIHTI assembly (2024) — the central vacuum cross, two caged modules, and the long probe arm.
+hero_caption: >
+  The 2024 CAD model, and what happens at its centre. Hydrogen ions and atoms
+  from the plasma enter a hot metal membrane, leave it on the vacuum side as
+  molecules, and a mass spectrometer counts them.
 period: 2019–present
 lab: Kyoto University
 links:
   - label: CAD on GitHub
     url: https://github.com/queezz/PIHTI
 gallery:
+  - src: /projects/pihti-setup/pihti-assembly.png
+    caption: >
+      CAD model of the PIHTI assembly (2024) — the central vacuum cross, two
+      caged modules, and the long probe arm.
   - src: /projects/pihti-setup/pihti-2020-bench.jpg
     caption: 2020 — the first PIHTI bench, as labelled in April 2020 — upstream plasma chamber, downstream membrane and QMS, VIS and VUV spectrometer ports, and the controls.
   - src: /projects/pihti-setup/pihti-2020-schematic.png

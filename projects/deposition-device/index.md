@@ -1,8 +1,13 @@
 ---
+hero_caption: >
+  The device running in 2011, and what happens inside. Plasma ions knock atoms
+  off a graphite disc and the tungsten ring around it, and both land on the
+  heated samples as one film.
 period: 2011–2012
-hero: /projects/deposition-device/wc_maker_cad.png
-hero_caption: W–C thin film deposition device
 gallery:
+  - src: /projects/deposition-device/wc_maker_cad.png
+    caption: >
+      CAD model of the deposition device.
   - src: /projects/deposition-device/samples_heated.jpg
     caption: Sample heater at work
   - src: /projects/deposition-device/vup2-metal.jpg

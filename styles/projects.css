@@ -8,6 +8,14 @@
     padding: clamp(6px, 1.5vw, 14px) 0 48px;
 }
 
+/* Wider than the 1040px text column on large screens, like the project pages,
+   so that the words in the pictures stay readable. */
+@media (min-width: 1400px) {
+    .projects-page {
+        margin-inline: calc(50% - 660px);
+    }
+}
+
 .projects-header {
     max-width: 760px;
     margin: 0 0 clamp(20px, 4vw, 34px);
@@ -63,7 +71,8 @@
 
 .grid-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* auto-fill, not auto-fit: a group with one project keeps a normal card. */
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
     gap: clamp(16px, 2.4vw, 26px);
     align-items: stretch;
 }
@@ -116,9 +125,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    /* The pictures from local/project-heroes are 16:10 and fill the box. */
     aspect-ratio: 16 / 10;
     margin: 0;
-    padding: 12px;
     background:
         linear-gradient(135deg, rgba(140, 12, 12, 0.07), transparent 42%),
         var(--project-surface);
@@ -226,6 +235,10 @@ html.dark-mode .projects-page {
 }
 
 html.dark-mode .projects-kicker,
+html.dark-mode .project-card-media img {
+    filter: brightness(0.93);
+}
+
 html.dark-mode .project-card-meta {
     color: #b9cbbd;
 }
@@ -276,10 +289,6 @@ html.dark-mode .project-patent-link:focus-visible {
     .grid-container {
         grid-template-columns: 1fr;
         gap: 16px;
-    }
-
-    .project-card-media {
-        aspect-ratio: 4 / 3;
     }
 }
 

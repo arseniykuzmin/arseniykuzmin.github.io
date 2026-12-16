@@ -2,9 +2,14 @@
 period: 2012–2013
 subtitle: MCNP simulation and patented filter design for radioisotope inspection of annular welded joints.
 hero_caption: >
-  Concept of the perforated radiographic filter disk. The hexagonal channels
-  shape the radiation field reaching the detector.
+  All holes of the filter point at the source, so direct rays reach the
+  detector and scattered rays are stopped. The filter turns during the
+  exposure. The recorded image is drawn after the simulation shown below.
 gallery:
+  - src: /img/Xrayfilter.jpg
+    caption: >
+      Concept of the perforated radiographic filter disk. The hexagonal
+      channels shape the radiation field reaching the detector.
   - src: /projects/x-ray-filter-inspection/mcnp-simulation-layout.png
     caption: >
       MCNP geometry used to test the inspection concept: source, fuel pipe,

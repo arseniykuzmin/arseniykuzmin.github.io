@@ -1,11 +1,18 @@
 ---
 subtitle: Measuring the atomic and ionic hydrogen flux that reaches the walls of a steady-state tokamak.
-hero_caption: Inside the QUEST vacuum vessel.
+hero_caption: >
+  Membrane probes in the wall of QUEST catch the hydrogen that reaches it.
+  Left: inside the vessel in 2014, during the installation of a probe. Vessel
+  and probe positions are drawn to scale.
 period: 2013–2017 (analysis and papers through 2023)
 lab: Kyushu University, RIAM — QUEST spherical tokamak
 links:
   - label: QUEST
     url: https://www.triam.kyushu-u.ac.jp/QUEST_HP/indexen.html
+gallery:
+  - src: /img/kaainquest.jpg
+    caption: >
+      Inside the QUEST vacuum vessel.
 ---
 From 2013 to 2017 I was a member of the QUEST spherical tokamak team at
 Kyushu University. My work there was about one question: how much hydrogen is

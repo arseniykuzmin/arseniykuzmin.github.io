@@ -326,7 +326,7 @@ def build_project_card_media(projects: list[dict]) -> dict[str, dict]:
         src = source_path_for_site_asset(project.get("imageUrl", ""))
         if not slug or not src:
             continue
-        optimized = save_optimized_image(src, f"project-cards/{slug}.webp", max_width=720, quality=78)
+        optimized = save_optimized_image(src, f"project-cards/{slug}.webp", max_width=960, quality=84)
         if optimized:
             out[str(slug)] = optimized
     return out
@@ -460,7 +460,7 @@ def projects_share_image(projects: list[dict]) -> tuple[dict, str] | None:
             continue
         im = open_flat(src)
         if im.width >= im.height * 1.4:
-            return save_share_image(im, "projects"), project["title"]
+            return save_share_image(im, "projects"), project.get("imageAlt") or project["title"]
     return None
 
 
@@ -663,6 +663,7 @@ def build_project_container_html(
     layout_classes = ["project-layout"]
     hero_raw = fm.get("hero") or project.get("imageUrl") or ""
     use_optimized_hero = hero_media and hero_raw == project.get("imageUrl")
+    hero_alt = project.get("imageAlt") or title if use_optimized_hero else title
     hero_src = hero_media["url"] if use_optimized_hero else site_asset_url(hero_raw) if hero_raw else ""
     layout_mode = fm.get("layout")
     if not hero_src:
@@ -682,7 +683,7 @@ def build_project_container_html(
         if wh:
             w_h = f' width="{esc_attr(wh["width"])}" height="{esc_attr(wh["height"])}"'
         fig_inner = (
-            f'<img src="{esc_attr(hero_src)}" alt="{esc_attr(title)}" '
+            f'<img src="{esc_attr(hero_src)}" alt="{esc_attr(hero_alt)}" '
             f'decoding="async" fetchpriority="high"{w_h}>'
         )
         cap = fm.get("hero_caption")
@@ -917,7 +918,7 @@ def main() -> None:
                     proj["title"],
                     proj.get("summary", ""),
                     save_share_image(open_flat(share_src), f"project-{slug}") if share_src else portrait,
-                    proj["title"] if share_src else portrait_alt,
+                    (proj.get("imageAlt") or proj["title"]) if share_src else portrait_alt,
                 ),
             ),
         )

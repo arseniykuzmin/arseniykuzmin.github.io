@@ -45,7 +45,7 @@
 {% if card_media %}
                         <picture>
                             <source srcset="{{ card_media.url }}" type="image/webp">
-                            <img src="{{ p.imageUrl }}" alt="{{ p.title }}" loading="{{ image_loading }}" fetchpriority="{{ image_priority }}" decoding="async" width="{{ card_media.width }}" height="{{ card_media.height }}">
+                            <img src="{{ p.imageUrl }}" alt="{{ (p.imageAlt or p.title) | e }}" loading="{{ image_loading }}" fetchpriority="{{ image_priority }}" decoding="async" width="{{ card_media.width }}" height="{{ card_media.height }}">
                         </picture>
 {% else %}
                         <img src="{{ p.imageUrl }}" alt="{{ p.title }}" loading="{{ image_loading }}" fetchpriority="{{ image_priority }}" decoding="async"{{ project_img_size_attrs(p.imageUrl) }}>

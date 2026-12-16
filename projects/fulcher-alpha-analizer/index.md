@@ -1,11 +1,19 @@
 ---
 subtitle: Open Python package for rotational and vibrational temperatures of H₂ and D₂ from Fulcher-α spectra.
+hero_caption: >
+  Seven measured lines from the package's example become seven points, and a
+  fit with a cold and a hot part gives the two temperatures of the hydrogen
+  molecules.
 period: 2022–present
 links:
   - label: GitHub
     url: https://github.com/queezz/fulcheranalyzer
   - label: Zenodo DOI
     url: https://doi.org/10.5281/zenodo.21372075
+gallery:
+  - src: /img/fulcheranalizer.png
+    caption: >
+      A notebook session: the two-temperature fit and the coronal model.
 ---
 A Python package for molecular hydrogen Fulcher-α emission. It builds
 Boltzmann plots of Q-branch line intensities, fits one- and two-temperature

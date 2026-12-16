@@ -1,6 +1,8 @@
 ---
-hero: /projects/plasma-device-control-unit/controlunit-render.jpg
-hero_caption: CAD layout of the aluminum-framed unit — a Raspberry Pi with a stacked HAT, DAC boards, and a front panel of feedthroughs, thermocouple ports, and mains inlet.
+hero_caption: >
+  The Control Unit reads pressures, temperatures and the plasma current, and
+  drives the gas flow and the plasma. The box is the CAD model, the curves on
+  its screen are drawn, and the plasma is a 2024 photo.
 period: 2019–present
 links:
   - label: GitHub
@@ -8,6 +10,11 @@ links:
   - label: Documentation
     url: https://queezz.github.io/ControlUnit/
 gallery:
+  - src: /projects/plasma-device-control-unit/controlunit-render.jpg
+    caption: >
+      CAD layout of the aluminum-framed unit — a Raspberry Pi with a stacked
+      HAT, DAC boards, and a front panel of feedthroughs, thermocouple ports,
+      and mains inlet.
   - src: /projects/plasma-device-control-unit/controlunit-spaghetti.jpg
     caption: 2019 — a bare Raspberry Pi and HAT in a food container, wired straight into the plasma bench.
   - src: /projects/plasma-device-control-unit/controlunit-prototype.jpg

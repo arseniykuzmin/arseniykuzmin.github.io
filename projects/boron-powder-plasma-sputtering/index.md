@@ -2,10 +2,14 @@
 period: 2024–present
 subtitle: Plasma sputtering source for boron-film deposition and in-situ surface studies.
 hero_caption: >
-  Boron powder loaded into a biased stainless-steel sputtering target. Plasma
-  ions are drawn into the powder bed by the target bias, sputtering boron
-  toward a sample placed in front of the target.
+  From powder to film. Plasma ions are drawn into the powder bed by the target
+  bias and knock boron atoms out, which land on the sample above.
 gallery:
+  - src: /projects/boron-powder-plasma-sputtering/2024-11-11-Boron-Deposition-Installation-02.jpg
+    caption: >
+      Boron powder loaded into a biased stainless-steel sputtering target.
+      Plasma ions are drawn into the powder bed by the target bias, sputtering
+      boron toward a sample placed in front of the target.
   - src: /projects/boron-powder-plasma-sputtering/2024-11-11-Boron-Deposition-Installation-03.jpg
     caption: >
       Boron powder target with shielding SUS ring installed. The ring limits

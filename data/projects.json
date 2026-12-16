@@ -6,7 +6,8 @@
     "category": "Experimental device",
     "place": "mephi",
     "summary": "Device for simultaneous tungsten-carbon film deposition.",
-    "imageUrl": "/img/vup2-metal.jpg",
+    "imageUrl": "/img/projects/deposition-device.jpg",
+    "imageAlt": "The deposition device running, with a glowing red heater, beside a drawing of plasma ions knocking atoms off a graphite disc and a tungsten ring onto heated samples.",
     "relatedPublicationDois": [
       "10.1016/j.jnucmat.2013.01.211"
     ]
@@ -18,7 +19,8 @@
     "category": "Materials analysis",
     "place": "mephi",
     "summary": "Study of hydrogen retention in Tore-Supra tokamak tiles.",
-    "imageUrl": "/img/ToreSupra.png",
+    "imageUrl": "/img/projects/hydrogen-retention-tore-supra.jpg",
+    "imageAlt": "A tile from the inner wall of the Tore Supra tokamak, cut into slices and heated: 95 % of the trapped fuel comes out of the front slice, 5 % from deeper ones.",
     "relatedPublicationDois": [
       "10.1016/j.jnucmat.2009.01.118",
       "10.1088/1742-6596/516/1/012026",
@@ -32,7 +34,8 @@
     "category": "Growth model",
     "place": "mephi",
     "summary": "Modeling growth of W-C films during dual sputtering.",
-    "imageUrl": "/img/wcfilm.jpg"
+    "imageUrl": "/img/projects/wc-film-growth-model.jpg",
+    "imageAlt": "A tungsten-carbon film in three stages: evenly mixed when thin, tungsten columns with carbon globules when thicker, and flaking off when too thick."
   },
   {
     "id": 4,
@@ -41,7 +44,8 @@
     "category": "Plasma cleaning",
     "place": "mephi",
     "summary": "A doctoral-project piece of tokamak housekeeping: how energetic should cleaning ions be before they start burying the oxygen you are trying to remove?",
-    "imageUrl": "/img/CO2-m.png",
+    "imageUrl": "/img/projects/oxygen-removal-graphite-wall.jpg",
+    "imageAlt": "Two processes compete under deuterium ions: oxygen leaves together with the stripped carbon, and oxygen is knocked deeper. Harsh 400 eV ions push it much deeper than gentle 100 eV ions.",
     "relatedPublicationDois": [
       "10.1016/j.jnucmat.2010.10.054",
       "10.21517/0202-3822-2010-33-3-29-34"
@@ -54,7 +58,8 @@
     "category": "Bioinstrumentation",
     "place": "kyoto",
     "summary": "Prototype to measure cell adhesion forces using automated tracking.",
-    "imageUrl": "/img/bioshake.png"
+    "imageUrl": "/img/projects/cell-adhesion-study.jpg",
+    "imageAlt": "A shaker moves a dish of cells, a microscope films them, and the distance each cell moves shows how strongly it sticks."
   },
   {
     "id": 16,
@@ -63,7 +68,8 @@
     "category": "Experimental device",
     "place": "kyoto",
     "summary": "Plasma-driven hydrogen permeation, thin films and in-situ Raman and LIBS in one vacuum apparatus, built since 2019.",
-    "imageUrl": "/projects/pihti-setup/pihti-assembly.png",
+    "imageUrl": "/img/projects/pihti-setup.jpg",
+    "imageAlt": "CAD model of the PIHTI apparatus with a close-up of its core: hydrogen from a plasma passes through a hot metal membrane into vacuum, where a mass spectrometer counts it.",
     "relatedPublicationDois": [
       "10.48550/arXiv.2612.23638",
       "10.1016/j.fusengdes.2023.113462"
@@ -76,7 +82,8 @@
     "category": "Instrument control",
     "place": "kyoto",
     "summary": "Raspberry Pi control and acquisition unit for plasma experiments, now growing into a family of networked ESP32 instrument boxes.",
-    "imageUrl": "/img/ControlUnit.png"
+    "imageUrl": "/img/projects/plasma-device-control-unit.jpg",
+    "imageAlt": "The Control Unit, a home-built box with a touchscreen. It reads pressure, temperature and plasma current, and drives the gas flow and the plasma."
   },
   {
     "id": 7,
@@ -85,7 +92,8 @@
     "category": "Design patent",
     "place": "industry",
     "summary": "MCNP simulation and patented filter design for radioisotope inspection of annular welded joints.",
-    "imageUrl": "/img/Xrayfilter.jpg",
+    "imageUrl": "/img/projects/x-ray-filter-inspection.jpg",
+    "imageAlt": "A gamma source inside a tube lights up a ring weld. A turning filter passes the direct rays and stops a stray one; a flaw in the weld appears on the detector as a bright spot.",
     "patents": [
       {
         "label": "RU2530452C1",
@@ -100,7 +108,8 @@
     "category": "Tokamak diagnostic",
     "place": "quest",
     "summary": "Hydrogen flux measurements with membrane probes in QUEST tokamak.",
-    "imageUrl": "/img/kaainquest.jpg",
+    "imageUrl": "/img/projects/quest-permeation-experiments.jpg",
+    "imageAlt": "The author inside the QUEST vacuum vessel, the tokamak in section with its wall probes, and a probe that counts the hydrogen atoms passing through its membrane.",
     "relatedPublicationDois": [
       "10.1585/pfr.9.3405041",
       "10.1016/j.jnucmat.2014.12.092",
@@ -122,7 +131,8 @@
     "category": "Spectroscopy analysis",
     "place": "nifs",
     "summary": "Doppler-shift measurements of carbon ion flows in the stochastic edge and divertor legs of LHD.",
-    "imageUrl": "/img/carbonflow.png",
+    "imageUrl": "/img/projects/carbon-impurity-flow-lhd.jpg",
+    "imageAlt": "Carbon ions stream away from the viewer through the twisted LHD vessel, and their spectral line shifts to the red, which gives a speed of 27 km/s.",
     "relatedPublicationDois": [
       "10.1585/pfr.13.3402058",
       "10.1016/j.nme.2018.11.009",
@@ -138,7 +148,8 @@
     "category": "Plasma sputtering",
     "place": "kyoto",
     "summary": "Plasma sputtering source for boron-film deposition and in-situ surface studies.",
-    "imageUrl": "/projects/boron-powder-plasma-sputtering/2024-11-11-Boron-Deposition-Installation-02.jpg"
+    "imageUrl": "/img/projects/boron-powder-plasma-sputtering.jpg",
+    "imageAlt": "Boron powder in a metal dish, plasma ions knocking boron atoms out of it onto a sample above, and the finished film with its interference colours."
   },
   {
     "id": 11,
@@ -147,7 +158,8 @@
     "category": "Molecular spectroscopy",
     "place": "kyoto",
     "summary": "Two-temperature ro-vibrational populations of H₂ and D₂ in the LHD divertor, from Fulcher-α spectra.",
-    "imageUrl": "/img/fulcheralpha.png",
+    "imageUrl": "/img/projects/hydrogen-molecule-spectroscopy.jpg",
+    "imageAlt": "Slowly spinning cold hydrogen molecules give few red lines, fast spinning hot ones give many. Both are present at once, at 750 K and 4170 K.",
     "relatedPublicationDois": [
       "10.1016/j.jqsrt.2021.107592",
       "10.1016/j.jqsrt.2023.108751",
@@ -161,7 +173,8 @@
     "category": "Applied R&D",
     "place": "mephi",
     "summary": "Solar-assisted multi-effect evaporation desalination work with practical product-engineering lessons.",
-    "imageUrl": "/projects/seawater-desalination-device/desalination-field-installation.png"
+    "imageUrl": "/img/projects/seawater-desalination-device.jpg",
+    "imageAlt": "The sun heats a collector, its steam boils sea water in the first of twelve vessels, and the steam of each vessel boils the next one at lower pressure, giving 850 to 910 litres of fresh water a day."
   },
   {
     "id": 13,
@@ -170,7 +183,8 @@
     "category": "Analysis software",
     "place": "nifs",
     "summary": "Open PyQt toolchain that turns 2D echelle images into calibrated LHD spectra.",
-    "imageUrl": "/img/echellegui.png"
+    "imageUrl": "/img/projects/echelle-spectrometer-gui.jpg",
+    "imageAlt": "A camera frame with 28 curved rainbow stripes, and the single spectrum from 409 to 801 nm made from it, with the bright red hydrogen line."
   },
   {
     "id": 14,
@@ -179,7 +193,8 @@
     "category": "Retention study",
     "place": "mephi",
     "summary": "Small oxygen additions make graphite retain much more hydrogen.",
-    "imageUrl": "/img/D2O2-m.png",
+    "imageUrl": "/img/projects/oxygen-effect-hydrogen-retention.jpg",
+    "imageAlt": "The same graphite under hydrogen plasma, and under plasma with 4.3 % oxygen, where five times more hydrogen is trapped between the carbon layers.",
     "relatedPublicationDois": [
       "10.1016/j.jnucmat.2013.01.211",
       "10.21517/0202-3822-2009-32-3-25-29"
@@ -192,7 +207,8 @@
     "category": "Analysis software",
     "place": "kyoto",
     "summary": "Open Python package for H₂ and D₂ rotational and vibrational temperatures from Fulcher-α spectra.",
-    "imageUrl": "/img/fulcheranalizer.png",
+    "imageUrl": "/img/projects/fulcher-alpha-analizer.jpg",
+    "imageAlt": "Red spectral lines of hydrogen go into the fulcheranalyzer program, and a bent curve through seven points gives two temperatures, 750 K and 4170 K.",
     "relatedPublicationDois": [
       "10.1016/j.jqsrt.2021.107592",
       "10.1016/j.jqsrt.2023.108751"

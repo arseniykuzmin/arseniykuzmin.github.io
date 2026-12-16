@@ -1,7 +1,16 @@
 ---
 subtitle: Ro-vibrational populations of H₂ and D₂ in the LHD divertor from Fulcher-α emission.
+hero_caption: >
+  Cold molecules spin slowly and give few lines; hot ones spin fast and give
+  many. Both glow at once in the LHD divertor: 750 K and 4170 K for H₂, from
+  the 2022 corrigendum. The line patterns are calculated.
 period: 2018–present
 lab: Kyoto University, with the National Institute for Fusion Science — LHD
+gallery:
+  - src: /img/fulcheralpha.png
+    caption: >
+      Fulcher-α spectra of H₂ and D₂ measured in LHD, with the Q-branch lines
+      labelled.
 ---
 Molecular hydrogen in the edge of a fusion plasma is far from thermal
 equilibrium, and its emission carries the record of how it got there. With

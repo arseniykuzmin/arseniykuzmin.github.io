@@ -1,5 +1,9 @@
 ---
 subtitle: From raw 2D echelle frames to calibrated spectra, for the LHD divertor spectrometer.
+hero_caption: >
+  A real frame from the LHD spectrometer with its 28 curved orders, coloured
+  by wavelength, and the single spectrum the software makes of it. The
+  intensity scale is logarithmic.
 period: 2017–present
 lab: National Institute for Fusion Science / Kyoto University
 links:
@@ -9,6 +13,11 @@ links:
     url: https://queezz.github.io/echelle_spectra
   - label: Zenodo DOI
     url: https://doi.org/10.5281/zenodo.21371984
+gallery:
+  - src: /img/echellegui.png
+    caption: >
+      The single-frame viewer with a raw LHD frame and the spectra extracted
+      from it.
 ---
 An echelle spectrometer packs a wide, high-resolution spectrum into a 2D
 image of curved diffraction orders. Getting calibrated spectra out of it means
