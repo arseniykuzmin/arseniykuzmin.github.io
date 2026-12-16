@@ -1,4 +1,4 @@
-"""Every project picture has a twin for the dark theme, of the same size, or this fails."""
+"""Every project picture and paper card has a twin for the dark theme, of the same size, or this fails."""
 
 from __future__ import annotations
 
@@ -20,6 +20,19 @@ class DarkPicturesTest(unittest.TestCase):
                 self.assertIsNotNone(dark, f"draw {light.stem}-dark{light.suffix}")
                 with Image.open(light) as a, Image.open(dark) as b:
                     self.assertEqual(a.size, b.size)
+
+    def test_every_paper_card_has_both_shapes_and_twins(self) -> None:
+        cards = json.loads((ROOT / "data" / "paper-highlights.json").read_text(encoding="utf-8"))
+        for card in cards:
+            wide = ROOT / card["image"].lstrip("/")
+            tall = wide.with_name(f"{wide.stem}-tall{wide.suffix}")
+            for light in (wide, tall):
+                with self.subTest(picture=light.name):
+                    self.assertTrue(light.is_file())
+                    dark = dark_twin(light)
+                    self.assertIsNotNone(dark, f"draw the dark twin of {light.name}")
+                    with Image.open(light) as a, Image.open(dark) as b:
+                        self.assertEqual(a.size, b.size)
 
     def test_tall_layout_finds_its_twin(self) -> None:
         twin = dark_twin(ROOT / "img" / "papers" / "jnm2011-glow-discharge-tall.jpg")
