@@ -357,5 +357,138 @@
     "authors": "A. Kuzmin, J. Hayashi, T. Shikama, M. Hasuo",
     "presentation": "poster presentation",
     "scope": "domestic"
+  },
+
+  {
+    "title": "Hydrogen isotope trapping in Tore Supra tokamak tiles",
+    "conference": {
+      "name": "MEPhI Scientific Session 2008",
+      "conf": "MEPhI session",
+      "year": "2008",
+      "location": "Moscow, Russia",
+      "date": "24-25 January 2008"
+    },
+    "authors": "A. Airapetov, L. Begrambekov, S. Vergasov, A. Zakharov, A. Kuzmin, Ya. Sadovsky, P. Shigin",
+    "scope": "domestic"
+  },
+
+  {
+    "title": "Thermal desorption study of hydrogen isotope trapping in the carbon fiber composite CFC N11",
+    "conference": {
+      "name": "6th Kurchatov Youth Scientific School",
+      "conf": "Kurchatov school",
+      "year": "2008",
+      "location": "Moscow, Russia",
+      "date": "17-19 November 2008"
+    },
+    "authors": "A. Airapetov, L. Begrambekov, A. Kuzmin, P. Shigin",
+    "scope": "domestic"
+  },
+
+  {
+    "title": "Hydrogen trapping in pyrolytic graphite and carbon fiber composite",
+    "conference": {
+      "name": "MEPhI Scientific Session 2009",
+      "conf": "MEPhI session",
+      "year": "2009",
+      "location": "Moscow, Russia",
+      "date": "27-29 January 2009"
+    },
+    "authors": "A. Airapetov, L. Begrambekov, A. Kuzmin, Ya. Sadovsky, P. Shigin",
+    "scope": "domestic"
+  },
+
+  {
+    "title": "Oxygen and deuterium trapping in graphite under plasma irradiation",
+    "conference": {
+      "name": "MEPhI Scientific Session 2009",
+      "conf": "MEPhI session",
+      "year": "2009",
+      "location": "Moscow, Russia",
+      "date": "27-29 January 2009"
+    },
+    "authors": "A. Airapetov, L. Begrambekov, A. Kuzmin, Ya. Sadovsky, P. Shigin",
+    "scope": "domestic"
+  },
+
+  {
+    "title": "Patterns of oxygen removal from graphite and carbon fiber composite under deuterium plasma irradiation",
+    "conference": {
+      "name": "MEPhI Scientific Session 2009",
+      "conf": "MEPhI session",
+      "year": "2009",
+      "location": "Moscow, Russia",
+      "date": "27-29 January 2009"
+    },
+    "authors": "L. Begrambekov, A. Airapetov, A. Kaziev, A. Kuzmin",
+    "scope": "domestic"
+  },
+
+  {
+    "title": "Oxygen removal from the carbon fiber composite CFC N11 in deuterium plasma",
+    "conference": {
+      "name": "NRNU MEPhI Scientific Session 2010",
+      "conf": "MEPhI session",
+      "year": "2010",
+      "location": "Moscow, Russia",
+      "date": "25-31 January 2010"
+    },
+    "authors": "A. Kuzmin, L. Begrambekov",
+    "scope": "domestic"
+  },
+
+  {
+    "title": "Glow discharge cleaning of volumetric graphite and stainless steel implanted in deuterium plasma with oxygen impurity",
+    "conference": {
+      "name": "4th International Workshop and Summer School on Plasma Physics",
+      "conf": "IWSSPP",
+      "year": "2010",
+      "location": "Kiten, Bulgaria",
+      "date": "5-10 July 2010"
+    },
+    "authors": "A. Airapetov, L. Begrambekov, S. Brémond, D. Douai, A. Kuzmin, Ya. Sadovsky, P. Shigin, S. Vergasov",
+    "presentation": "oral presentation"
+  },
+
+  {
+    "title": "Formation of two-component W-C nanolayers during plasma deposition",
+    "conference": {
+      "name": "1st All-Russian School-Seminar “Functional Nanomaterials for Energy”",
+      "conf": "Nano school",
+      "year": "2010",
+      "location": "Moscow, Russia",
+      "date": "24-26 November 2010"
+    },
+    "authors": "A. Kuzmin, A. Makarov, A. Mishchenko",
+    "presentation": "oral presentation",
+    "scope": "domestic"
+  },
+
+  {
+    "title": "Growth and hydrogen trapping of carbon and carbon-tungsten layers deposited in a gas discharge",
+    "conference": {
+      "name": "2nd All-Russian School-Seminar “Functional Nanomaterials for Energy”",
+      "conf": "Nano school",
+      "year": "2011",
+      "location": "Moscow, Russia",
+      "date": "26-28 April 2011"
+    },
+    "authors": "L. Begrambekov, A. Kaplevsky, A. Kuzmin, A. Makarov, A. Mishchenko, Ya. Sadovsky, P. Shigin",
+    "presentation": "oral presentation",
+    "scope": "domestic"
+  },
+
+  {
+    "title": "Dependence of hydrogen trapping in carbon films on the deposition rate",
+    "conference": {
+      "name": "15th Conference on Plasma-Surface Interaction, MEPhI",
+      "conf": "PSI MEPhI",
+      "year": "2012",
+      "location": "Moscow, Russia",
+      "date": "2-3 February 2012"
+    },
+    "authors": "L. Begrambekov, V. Barsuk, M. Dubrov, A. Zhitlukhin, A. Kaplevsky, N. Klimov, B. Klyus, D. Kovalenko, A. Kuzmin, A. Mishchenko, V. Podkovyrov, P. Shigin",
+    "presentation": "oral presentation",
+    "scope": "domestic"
   }
 ]

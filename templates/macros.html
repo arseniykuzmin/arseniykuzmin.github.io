@@ -60,7 +60,9 @@
                     <span>{{ conf.conference.name | e }}</span>
                     <span>📍 {{ conf.conference.location | e }}</span>
                     <span>{{ conf.conference.date | e }}</span>
+{% if conf.presentation %}
                     <span>{% if "oral" in conf.presentation %}🎤{% else %}📌{% endif %} {{ conf.presentation | e }}</span>
+{% endif %}
                 </div>
             </article>
 {% endmacro %}

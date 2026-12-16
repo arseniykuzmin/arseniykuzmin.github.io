@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from cvsite.builder import load_json, papers_beyond
+from cvsite.builder import initial_conferences_sorted, load_json, papers_beyond
 
 
 def paper(anchor: str, venue: str, year: str) -> dict:
@@ -35,6 +35,12 @@ class PaperSetsTest(unittest.TestCase):
     def test_conference_authors_are_separated(self) -> None:
         for conf in load_json("conferences.json"):
             self.assertNotRegex(conf["authors"], r",\S|  ", conf["title"])
+
+    def test_conferences_go_newest_first_within_a_year(self) -> None:
+        dates = ["2018", "17-22 June 2018", "29 November - 2 December 2018", "3-6 December 2018", "28-29 June 2018"]
+        conferences = [{"conference": {"year": "2018", "date": text}} for text in dates]
+        ordered = [item["conference"]["date"] for item in initial_conferences_sorted(conferences)]
+        self.assertEqual(ordered, [dates[3], dates[2], dates[4], dates[1], dates[0]])
 
     def test_conference_scope_is_one_the_page_can_show(self) -> None:
         for conf in load_json("conferences.json"):

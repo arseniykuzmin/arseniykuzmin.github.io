@@ -9,6 +9,7 @@ import json
 import re
 import shutil
 import time
+from calendar import month_name
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -99,6 +100,9 @@ def anchor_token(text: str, fallback: str = "item") -> str:
 def publication_anchor_base(pub: dict) -> str:
     key = str(pub.get("doi") or pub.get("title") or "").strip()
     return "paper-" + anchor_token(key, fallback="publication")
+
+
+MONTHS = list(month_name)
 
 
 def conference_code(conference: dict) -> str:
@@ -630,8 +634,16 @@ def initial_publications_sorted(data: list) -> list:
     return sorted(data, key=lambda x: int(x["year"]), reverse=True)
 
 
+def conference_start(conference: dict) -> tuple[int, int, int]:
+    """Year, month and first day; a date without a month sorts last in its year."""
+    text = str(conference.get("date") or "")
+    months = [MONTHS.index(word) for word in re.findall(r"[A-Z][a-z]+", text) if word in MONTHS]
+    day = re.match(r"\d{1,2}\b", text)
+    return int(conference["year"]), months[0] if months else 0, int(day.group()) if day else 0
+
+
 def initial_conferences_sorted(data: list) -> list:
-    return sorted(data, key=lambda x: int(x["conference"]["year"]), reverse=True)
+    return sorted(data, key=lambda x: conference_start(x["conference"]), reverse=True)
 
 
 def parse_front_matter(text: str) -> tuple[dict, str]:
