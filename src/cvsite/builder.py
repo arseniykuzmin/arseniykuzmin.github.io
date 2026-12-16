@@ -699,8 +699,7 @@ def build_project_container_html(
     gallery = fm.get("gallery")
     if isinstance(gallery, list) and gallery:
         parts.append('<h2 class="project-section-title">Gallery</h2>')
-        single = len(gallery) == 1
-        parts.append(f'<div class="gallery{" single" if single else ""}">')
+        parts.append('<div class="gallery">')
         for item in gallery:
             if not isinstance(item, dict):
                 continue

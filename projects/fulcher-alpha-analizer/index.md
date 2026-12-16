@@ -11,9 +11,18 @@ links:
   - label: Zenodo DOI
     url: https://doi.org/10.5281/zenodo.21372075
 gallery:
-  - src: /img/fulcheranalizer.png
+  - src: /projects/fulcher-alpha-analizer/fulcher-spectra-lhd.png
     caption: >
-      A notebook session: the two-temperature fit and the coronal model.
+      Fulcher-α spectra of hydrogen and deuterium plasmas in LHD. The marks
+      show the lines used in the analysis. Data of Fig. 5, JQSRT 2021.
+  - src: /projects/fulcher-alpha-analizer/boltzmann-h2-lhd.png
+    caption: >
+      H₂ populations from these lines, with the published two-temperature fit
+      (2022 corrigendum). These are temperatures of the excited state; for
+      molecules in the ground state they are about twice as high.
+  - src: /projects/fulcher-alpha-analizer/boltzmann-d2-lhd.png
+    caption: >
+      The same for D₂, with lines from four vibration levels.
 ---
 A Python package for molecular hydrogen Fulcher-α emission. It builds
 Boltzmann plots of Q-branch line intensities, fits one- and two-temperature

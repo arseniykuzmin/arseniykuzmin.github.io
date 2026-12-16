@@ -579,7 +579,8 @@ body.project-drawer-open {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  /* auto-fill, not auto-fit: a single picture keeps the size of a normal thumbnail. */
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 16px;
   margin-top: clamp(28px, 5vw, 48px);
 }
@@ -618,34 +619,6 @@ body.project-drawer-open {
   margin-top: 0.5rem;
   font-size: 0.88rem;
   line-height: 1.35;
-}
-
-.gallery.single {
-  display: block;
-  margin: clamp(28px, 5vw, 48px) auto;
-}
-
-.gallery.single figure {
-  max-width: clamp(520px, 75vw, 960px);
-  margin: 0 auto;
-}
-
-.gallery.single .thumb {
-  aspect-ratio: auto;
-  overflow: visible;
-}
-
-.gallery.single .thumb img {
-  position: static;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  max-height: clamp(280px, 60vh, 720px);
-  border-radius: 8px;
-}
-
-.gallery.single figcaption {
-  text-align: center;
 }
 
 #imgLightbox{

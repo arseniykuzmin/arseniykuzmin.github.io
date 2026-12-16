@@ -79,6 +79,9 @@
 {% if pub.doi %}
                         <a class="paper-link" href="https://doi.org/{{ pub.doi | e }}" target="_blank" rel="noopener noreferrer">open DOI</a>
 {% endif %}
+{% if pub.html_url %}
+                        <a class="paper-link" href="{{ pub.html_url | e }}" target="_blank" rel="noopener noreferrer">read online</a>
+{% endif %}
                         <a class="paper-link" href="publications.html#{{ pub.anchor_id | e }}">in the list</a>
 {% if h.project_title %}
                         <a class="paper-link" href="projects/{{ h.project | e }}/">project: {{ h.project_title | e }}</a>

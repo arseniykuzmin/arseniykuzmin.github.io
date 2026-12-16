@@ -118,7 +118,8 @@ brings in the bellows stage with a transfer probe.
   calibrated in PIHTI and published in *Fusion Engineering and Design*
   (2023).
 - **A preprint on B-N-O films on nickel**
-  ([arXiv:2612.23638](https://arxiv.org/abs/2612.23638), December 2026). The
+  ([arXiv:2612.23638](https://arxiv.org/abs/2612.23638), or
+  [read it online](https://arxiv.org/html/2612.23638), December 2026). The
   film does not reduce hydrogen permeation from the gas, but 390 s after
   ignition it lowers the plasma-driven part 56–75 times.
 - **Two manuscripts in preparation:** the oxygen effect on permeation through

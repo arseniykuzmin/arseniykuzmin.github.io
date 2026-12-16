@@ -1,8 +1,10 @@
 ---
 hero_caption: >
-  Tiles from the inner wall of Tore Supra were cut into 1 mm slices and heated
-  to drive the trapped gas out. About 95% of the deuterium, the fusion fuel,
-  sat at the surface and 5% in the bulk. The machine is a drawing.
+  Slices cut from different depths of the wall tiles were heated to drive the
+  trapped gas out. Most of the deuterium, the fusion fuel, sat at the surface,
+  but about 5% was in the bulk, and even the slice from 7.5–9 mm deep held
+  some. The plasma ions themselves, at about 100 eV, stop within nanometres.
+  Depth is to scale; the atoms are a sketch.
 period: 2007–2009
 gallery:
   - src: /projects/hydrogen-retention-tore-supra/ToreSupra.png
@@ -15,7 +17,7 @@ gallery:
     caption: H/D retention summary
 ---
 
-We investigated hydrogen retention in Tore-Supra tokamak tiles after several plasma campaigns (tiles **#14** and **#20** from the inboard bumper, 1995–1999). It was found that most hydrogen is retained in deposited and top surface layers; moreover, hydrogen diffuses into the graphite bulk. <!--more-->
+We investigated hydrogen retention in Tore-Supra tokamak tiles after several plasma campaigns (tiles **#14** and **#20** from the inboard bumper, 1995–1999). It was found that most hydrogen is retained in deposited and top surface layers; moreover, hydrogen diffuses into the graphite bulk, millimetres deep: the deepest slices, cut 7.5–9 mm below the surface, still held deuterium. <!--more-->
 
 For the view from the plasma side, see [Tsitrone et al., J. Nucl. Mater. 337–339 (2005) 539](https://doi.org/10.1016/j.jnucmat.2004.10.160): in discharges of up to six minutes, the wall kept taking in deuterium, with no sign of filling up.
 

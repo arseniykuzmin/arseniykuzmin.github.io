@@ -1,6 +1,6 @@
 ---
 hero_caption: >
-  An electromagnet shakes the dish, a microscope films the cells, and software
+  A solenoid shakes the dish, a microscope films the cells, and software
   tracks how far each one moves. The microscope view is real, with the
   tracking marks redrawn.
 period: 2021–2022

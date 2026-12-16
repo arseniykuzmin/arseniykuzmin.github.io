@@ -17,13 +17,16 @@
             <div class="paper-meta">
                 <span class="paper-venue">{{ pub.venue | e }}{% if pub.year %} {{ pub.year | e }}{% endif %}{% if pub.volume %}, {{ pub.volume | e }}{% endif %}{% if pub.pages %}, {{ pub.pages | e }}{% endif %}</span>
             </div>
-{% if pub.doi or pub.patent_url or pub.pdf_url %}
+{% if pub.doi or pub.patent_url or pub.pdf_url or pub.html_url %}
             <div class="paper-actions">
 {% if pub.doi %}
                 <a class="paper-link" href="https://doi.org/{{ pub.doi | e }}" target="_blank" rel="noopener noreferrer">open DOI</a>
 {% endif %}
 {% if pub.patent_url %}
                 <a class="paper-link" href="{{ pub.patent_url | e }}" target="_blank" rel="noopener noreferrer">patent</a>
+{% endif %}
+{% if pub.html_url %}
+                <a class="paper-link" href="{{ pub.html_url | e }}" target="_blank" rel="noopener noreferrer">read online</a>
 {% endif %}
 {% if pub.pdf_url %}
                 <a class="paper-link" href="{{ pub.pdf_url | e }}" target="_blank" rel="noopener noreferrer">PDF</a>

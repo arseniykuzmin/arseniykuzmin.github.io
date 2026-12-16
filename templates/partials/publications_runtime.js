@@ -279,7 +279,7 @@ function renderPublications() {
         card.appendChild(meta);
 
         var patentUrl = publication.patent_url || (publication.venue === 'Russian Patent' ? publication.url : '');
-        if (publication.doi || publication.corrigendum_doi || patentUrl || publication.pdf_url) {
+        if (publication.doi || publication.corrigendum_doi || patentUrl || publication.pdf_url || publication.html_url) {
             var actions = document.createElement('div');
             actions.className = 'paper-actions';
             if (publication.doi) {
@@ -299,6 +299,15 @@ function renderPublications() {
                 patent.rel = 'noopener noreferrer';
                 patent.textContent = 'patent';
                 actions.appendChild(patent);
+            }
+            if (publication.html_url) {
+                var html = document.createElement('a');
+                html.className = 'paper-link';
+                html.href = publication.html_url;
+                html.target = '_blank';
+                html.rel = 'noopener noreferrer';
+                html.textContent = 'read online';
+                actions.appendChild(html);
             }
             if (publication.pdf_url) {
                 var pdf = document.createElement('a');
