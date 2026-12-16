@@ -13,17 +13,21 @@
 
     function setInAddress() {
         var view = new URLSearchParams(window.location.search).get('view');
-        return view === 'international' || view === 'domestic' ? view : 'all';
+        return ['international', 'domestic', 'students'].indexOf(view) > -1 ? view : 'all';
+    }
+
+    // "All" is everything but the students' presentations.
+    function inSet(card, set) {
+        return set === 'all' ? card.scope !== 'students' : card.scope === set;
     }
 
     function refresh() {
         var text = input.value.trim().toLowerCase();
-        var set = text ? 'all' : currentSet;
         var shown = cards.filter(function (card) {
-            card.element.hidden = card.words.indexOf(text) === -1 || (set !== 'all' && card.scope !== set);
+            card.element.hidden = text ? card.words.indexOf(text) === -1 : !inSet(card, currentSet);
             return !card.element.hidden;
         }).length;
-        PageRail.markSet(set);
+        PageRail.markSet(text ? '' : currentSet);
         PageRail.status(shown, cards.length, text !== '');
         YearBar.draw();
     }

@@ -490,5 +490,195 @@
     "authors": "L. Begrambekov, V. Barsuk, M. Dubrov, A. Zhitlukhin, A. Kaplevsky, N. Klimov, B. Klyus, D. Kovalenko, A. Kuzmin, A. Mishchenko, V. Podkovyrov, P. Shigin",
     "presentation": "oral presentation",
     "scope": "domestic"
+  },
+
+  {
+    "title": "Ro-vibrational density distribution of the ground state hydrogen molecules in LHD peripheral plasmas deduced from Fulcher-α band spectroscopy",
+    "conference": {
+      "name": "36th Annual Meeting of the Japan Society of Plasma Science and Nuclear Fusion Research",
+      "conf": "JSPF-36",
+      "year": "2019",
+      "location": "Kasugai, Japan",
+      "date": "29 November - 2 December 2019"
+    },
+    "authors": "H. Ishihara, A. Kuzmin, M. Kobayashi, K. Sawada, T. Shikama, M. Hasuo, S. Saito, H. Nakamura, S. Kado",
+    "presentation": "poster presentation",
+    "scope": "domestic",
+    "student": true
+  },
+
+  {
+    "title": "Development of a calibration method for PdCu permeation probes for in-situ measurement of hydrogen atom flux",
+    "conference": {
+      "name": "2020 Autumn Meeting of the Physical Society of Japan",
+      "conf": "JPS autumn",
+      "year": "2020",
+      "location": "Japan (online)",
+      "date": "8-11 September 2020"
+    },
+    "authors": "H. Yun, A. Kuzmin, M. Kobayashi, K. Hanada, S. Masuzaki, H. Idei, T. Onchi, T. Ido, Y. Nagashima, R. Ikezoe, S. Kado, K. Fujii, T. Shikama, M. Hasuo",
+    "presentation": "oral presentation",
+    "scope": "domestic",
+    "student": true
+  },
+
+  {
+    "title": "Absolute calibration method for hydrogen permeation probe using emission spectroscopy",
+    "conference": {
+      "name": "5th International Summer School on the Physics of Plasma-Surface Interactions (V. Kurnaev Summer School)",
+      "conf": "PSI school",
+      "year": "2021",
+      "location": "Moscow, Russia (online)",
+      "date": "5-9 July 2021"
+    },
+    "authors": "K. Miura, A. Kuzmin, H. Yun, M. Kobayashi, K. Hanada, S. Masuzaki, H. Idei, T. Onchi, T. Ido, Y. Nagashima, R. Ikezoe, S. Kado, K. Fujii, T. Shikama, M. Hasuo",
+    "presentation": "oral presentation",
+    "student": true
+  },
+
+  {
+    "title": "Development of an absolute calibration method for hydrogen permeation probes by evaluating the incident hydrogen atom flux with emission spectroscopy",
+    "conference": {
+      "name": "2021 Autumn Meeting of the Physical Society of Japan",
+      "conf": "JPS autumn",
+      "year": "2021",
+      "location": "Japan (online)",
+      "date": "20-23 September 2021"
+    },
+    "authors": "K. Miura, H. Yun, A. Kuzmin, M. Kobayashi, K. Hanada, S. Masuzaki, H. Idei, T. Onchi, T. Ido, Y. Nagashima, R. Ikezoe, S. Kado, K. Fujii, T. Shikama, M. Hasuo",
+    "presentation": "oral presentation",
+    "scope": "domestic",
+    "student": true
+  },
+
+  {
+    "title": "Oxygen effect on hydrogen permeation through PdCu membrane under hydrogen-oxygen plasma exposure",
+    "conference": {
+      "name": "2022 Autumn Meeting of the Physical Society of Japan",
+      "conf": "JPS autumn",
+      "year": "2022",
+      "location": "Tokyo, Japan",
+      "date": "12-15 September 2022"
+    },
+    "authors": "S. Kurokawa, K. Miura, A. Kuzmin, M. Kobayashi, K. Hanada, K. Fujii, T. Shikama, M. Hasuo",
+    "presentation": "oral presentation",
+    "scope": "domestic",
+    "student": true
+  },
+
+  {
+    "title": "Broadband high-resolution plasma spectroscopy of sugar crystal triboluminescence in hydrogen gas",
+    "conference": {
+      "name": "70th Spring Meeting of the Japan Society of Applied Physics",
+      "conf": "JSAP-70",
+      "year": "2023",
+      "location": "Tokyo, Japan",
+      "date": "15-18 March 2023"
+    },
+    "authors": "T. Taniguchi, Y. Kitagawa, M. Hisatomi, A. Kuzmin, T. Shikama, M. Hasuo",
+    "scope": "domestic",
+    "student": true
+  },
+
+  {
+    "title": "Development of CARS spectroscopy for measuring the rotational population distribution of ground state hydrogen molecules in plasma",
+    "conference": {
+      "name": "2023 Spring Meeting of the Physical Society of Japan",
+      "conf": "JPS spring",
+      "year": "2023",
+      "location": "Japan (online)",
+      "date": "22-25 March 2023"
+    },
+    "authors": "T. Oshioka, M. Furuhara, A. Niihama, A. Kuzmin, T. Shikama, M. Hasuo",
+    "scope": "domestic",
+    "student": true
+  },
+
+  {
+    "title": "Measurement of oxygen concentration dependence of hydrogen permeation flux through Ni membrane under hydrogen-oxygen plasma irradiation",
+    "conference": {
+      "name": "78th Annual Meeting of the Physical Society of Japan",
+      "conf": "JPS-78",
+      "year": "2023",
+      "location": "Sendai, Japan",
+      "date": "16-19 September 2023"
+    },
+    "authors": "T. Hashizuka, S. Kurokawa, K. Miura, A. Kuzmin, T. Shikama, M. Hasuo",
+    "scope": "domestic",
+    "student": true
+  },
+
+  {
+    "title": "Oxygen concentration dependence of the rotational temperature of hydrogen molecules in hydrogen-oxygen plasma measured by emission spectroscopy",
+    "conference": {
+      "name": "79th Annual Meeting of the Physical Society of Japan",
+      "conf": "JPS-79",
+      "year": "2024",
+      "location": "Sapporo, Japan",
+      "date": "16-19 September 2024"
+    },
+    "authors": "T. Hashizuka, A. Kuzmin, T. Shikama, M. Hasuo",
+    "scope": "domestic",
+    "student": true
+  },
+
+  {
+    "title": "Time evolution analysis of hydrogen atom flux permeation probe measurements in short QUEST discharges",
+    "conference": {
+      "name": "80th Annual Meeting of the Physical Society of Japan",
+      "conf": "JPS-80",
+      "year": "2025",
+      "location": "Higashihiroshima, Japan",
+      "date": "16-19 September 2025"
+    },
+    "authors": "S. Takahashi, A. Kuzmin, K. Hanada, T. Shikama, M. Hasuo, QUEST team",
+    "presentation": "oral presentation",
+    "scope": "domestic",
+    "student": true
+  },
+
+  {
+    "title": "In-situ laser diagnostics of boron films after hydrogen-oxygen plasma irradiation",
+    "conference": {
+      "name": "80th Annual Meeting of the Physical Society of Japan",
+      "conf": "JPS-80",
+      "year": "2025",
+      "location": "Higashihiroshima, Japan",
+      "date": "16-19 September 2025"
+    },
+    "authors": "J. Hayashi, A. Kuzmin, N. Mizuno, T. Shikama, M. Hasuo",
+    "presentation": "oral presentation",
+    "scope": "domestic",
+    "student": true
+  },
+
+  {
+    "title": "Oxygen concentration dependence of hydrogen permeation flux through Ni membrane with a surface free of metal impurities under hydrogen-oxygen plasma irradiation",
+    "conference": {
+      "name": "81st Annual Meeting of the Physical Society of Japan",
+      "conf": "JPS-81",
+      "year": "2026",
+      "location": "Tokyo, Japan",
+      "date": "14-17 September 2026"
+    },
+    "authors": "R. Kawabata, A. Kuzmin, T. Shikama, M. Hasuo",
+    "presentation": "oral presentation",
+    "scope": "domestic",
+    "student": true
+  },
+
+  {
+    "title": "Development of an integrated platform for in-situ fabrication, plasma exposure and evaluation of boron films",
+    "conference": {
+      "name": "81st Annual Meeting of the Physical Society of Japan",
+      "conf": "JPS-81",
+      "year": "2026",
+      "location": "Tokyo, Japan",
+      "date": "14-17 September 2026"
+    },
+    "authors": "N. Mizuno, A. Kuzmin, J. Hayashi, T. Shikama, M. Hasuo",
+    "presentation": "oral presentation",
+    "scope": "domestic",
+    "student": true
   }
 ]

@@ -209,6 +209,7 @@ def enrich_conferences(conferences: list[dict]) -> list[dict]:
         c["badge_hue"] = badge_hue(code)
         item["conference"] = c
         item.setdefault("scope", "international")
+        item.setdefault("student", False)
         out.append(item)
     return out
 
@@ -944,7 +945,8 @@ def main() -> None:
 
     pubs_sorted = initial_publications_sorted(publications)
     conf_sorted = initial_conferences_sorted(conferences)
-    abroad = sum(conf["scope"] == "international" for conf in conferences)
+    own = [conf for conf in conferences if not conf["student"]]
+    abroad = sum(conf["scope"] == "international" for conf in own)
 
     name = about["name"]
     portrait = portrait_share_image()
@@ -1001,9 +1003,9 @@ def main() -> None:
             conferences_sorted=conf_sorted,
             share=share_meta(
                 f"{name}: Conferences",
-                f"{abroad} international and {len(conferences) - abroad} domestic conference contributions on "
+                f"{abroad} international and {len(own) - abroad} domestic conference contributions on "
                 "plasma–surface interaction, "
-                "hydrogen and spectroscopy.",
+                f"hydrogen and spectroscopy, and {len(conferences) - len(own)} presentations by students.",
                 portrait,
                 portrait_alt,
             ),

@@ -42,6 +42,12 @@ class PaperSetsTest(unittest.TestCase):
         ordered = [item["conference"]["date"] for item in initial_conferences_sorted(conferences)]
         self.assertEqual(ordered, [dates[3], dates[2], dates[4], dates[1], dates[0]])
 
+    def test_student_presentations_name_the_student_first(self) -> None:
+        for conf in load_json("conferences.json"):
+            if conf.get("student"):
+                names = conf["authors"].split(", ")
+                self.assertIn("A. Kuzmin", names[1:], conf["title"])
+
     def test_conference_scope_is_one_the_page_can_show(self) -> None:
         for conf in load_json("conferences.json"):
             self.assertIn(conf.get("scope", "international"), ("international", "domestic"), conf["title"])

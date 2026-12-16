@@ -44,11 +44,13 @@
 {% endmacro %}
 
 {% macro conference_item(conf) %}
-            <article class="paper-card conference-card" data-scope="{{ conf.scope | e }}" data-years="{{ conf.conference.year | e }}" style="--badge-hue: {{ conf.conference.badge_hue }}">
+            <article class="paper-card conference-card" data-scope="{{ "students" if conf.student else conf.scope }}" data-years="{{ conf.conference.year | e }}" style="--badge-hue: {{ conf.conference.badge_hue }}">
                 <div class="paper-card-top">
                     <div class="paper-card-badges">
                         <span class="venue-badge">{{ conf.conference.abbr | e }}</span>
-{% if conf.scope == "domestic" %}
+{% if conf.student %}
+                        <span class="paper-role-pill">By a student</span>
+{% elif conf.scope == "domestic" %}
                         <span class="paper-role-pill">Domestic</span>
 {% endif %}
                     </div>

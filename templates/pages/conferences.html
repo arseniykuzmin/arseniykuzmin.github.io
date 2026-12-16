@@ -20,6 +20,7 @@
 {% endblock %}
 
 {% block content %}
+{% set own = conferences_sorted | rejectattr("student") | list %}
         <div class="rail-page">
             <h1 class="visually-hidden">Conferences</h1>
             <aside class="page-rail" id="page-rail" aria-label="Find conferences" data-noun="conferences" data-rest="in all {{ conferences_sorted | length }} conferences">
@@ -35,13 +36,14 @@
                     <p class="rail-label" id="rail-sets">Show</p>
                     <ul class="rail-sets">
                         <li>
-                            <a data-set="all" href="conferences.html" aria-current="true">All conferences <span>{{ conferences_sorted | length }}</span></a>
+                            <a data-set="all" href="conferences.html" aria-current="true">My contributions <span>{{ own | length }}</span></a>
                             <ul>
 {% for scope in ("international", "domestic") %}
-                                <li><a data-set="{{ scope }}" href="conferences.html?view={{ scope }}">{{ scope | capitalize }} <span>{{ conferences_sorted | selectattr("scope", "equalto", scope) | list | length }}</span></a></li>
+                                <li><a data-set="{{ scope }}" href="conferences.html?view={{ scope }}">{{ scope | capitalize }} <span>{{ own | selectattr("scope", "equalto", scope) | list | length }}</span></a></li>
 {% endfor %}
                             </ul>
                         </li>
+                        <li><a data-set="students" href="conferences.html?view=students">Presented by students <span>{{ (conferences_sorted | length) - (own | length) }}</span></a></li>
                     </ul>
                 </nav>
 {% include "partials/rail_years.html" %}
