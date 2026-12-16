@@ -111,7 +111,7 @@ function setupHeaderScrollTitle() {
     const update = () => {
         const scrolled = window.scrollY > 96;
         header.classList.toggle('is-scrolled', scrolled);
-        sectionTitle.hidden = !scrolled;
+        sectionTitle.hidden = !scrolled && !sectionTitle.hasAttribute('data-always');
         window.requestAnimationFrame(updateHeaderHeight);
     };
 

@@ -4,14 +4,14 @@
 {% block head_title %}Arseniy Kuzmin: Conferences{% endblock %}
 
 {% block head_extra %}
-    <link rel="stylesheet" href="{{ asset_url('styles/conferences.css') }}">
-    <link rel="stylesheet" href="{{ asset_url('styles/sortbuttons.css') }}">
+    <link rel="stylesheet" href="{{ asset_url('styles/rail.css') }}">
     <link rel="stylesheet" href="{{ asset_url('styles/citations.css') }}">
     <meta name="keywords" content="physics, fusion, hydrogen, oxygen, tokamak">
     <meta name="viewport" content="width=device-width">
 {% endblock %}
 
 {% block navbar %}
+{% set section_always = true %}
 {% include "partials/navbar.html" %}
 {% endblock %}
 
@@ -20,21 +20,36 @@
 {% endblock %}
 
 {% block content %}
-        <div class="citations">
-            <div class="citations-heading">
-                <h1 class="page-title">International Conferences</h1>
-            </div>
-            <div class="button-container">
-                <input type="search" id="conferenceFilter" class="filter-box" placeholder="Filter conferences…" aria-label="Filter conferences" autocomplete="off">
-                <button id="sortButton" class="sort-button">Year<span class="arrow"></span></button>
-                <p id="conferenceCount" class="count-label">{{ conferences_sorted | length }}</p>
-            </div>
-        </div>
+        <div class="rail-page">
+            <h1 class="visually-hidden">International Conferences</h1>
+            <aside class="page-rail" id="page-rail" aria-label="Find and order" data-noun="conferences">
+                <div class="rail-box">
+                    <label class="rail-label" for="conferenceFilter">Find</label>
+                    <input type="search" id="conferenceFilter" class="rail-find" placeholder="Title, meeting, city…" autocomplete="off">
+                    <div class="rail-state">
+                        <p class="rail-count" role="status" data-rail-count>{{ conferences_sorted | length }} conferences</p>
+                        <button class="rail-clear is-idle" type="button" data-rail-clear>Clear</button>
+                    </div>
+                </div>
+                <div class="rail-box">
+                    <p class="rail-label" id="rail-order">Order</p>
+                    <div class="rail-switch" role="group" aria-labelledby="rail-order">
+                        <button type="button" data-order="newest" aria-pressed="true">Newest</button>
+                        <button type="button" data-order="oldest" aria-pressed="false">Oldest</button>
+                    </div>
+                </div>
+            </aside>
+{% set pill_text = "Find" %}
+{% include "partials/rail_controls.html" %}
+            <div class="rail-main">
+        <p class="rail-empty" data-rail-empty hidden>No conferences match this search.</p>
 
         <div class="citations paper-grid" id="conference-list">
 {% for conf in conferences_sorted %}
 {{ conference_item(conf) }}
 {% endfor %}
+        </div>
+            </div>
         </div>
 {% endblock %}
 
@@ -42,6 +57,7 @@
     <script type="application/json" id="embed-conferences">{{ conferences | tojson }}</script>
     <script>
 window.__CONFERENCES_DATA__ = JSON.parse(document.getElementById('embed-conferences').textContent);
+{% include "partials/rail_runtime.js" %}
 {% include "partials/conferences_runtime.js" %}
     </script>
 {% endblock %}

@@ -1,5 +1,4 @@
 var conferencesData = [];
-var sortButton;
 var filterInput;
 var sortAscending = false;
 var filterText = '';
@@ -118,27 +117,33 @@ function renderConferences() {
         conferenceList.appendChild(card);
     }
 
-    document.getElementById('conferenceCount').textContent = list.length;
-}
-
-function sortConferences() {
-    sortAscending = !sortAscending;
-    sortButton.classList.toggle('active', sortAscending);
-    renderConferences();
+    PageRail.status(list.length, conferencesData.length, filterText.trim() !== '');
 }
 
 conferencesData = window.__CONFERENCES_DATA__ || [];
-sortButton = document.getElementById('sortButton');
 filterInput = document.getElementById('conferenceFilter');
 
-if (sortButton) {
-    sortButton.addEventListener('click', sortConferences);
-}
-if (filterInput) {
-    filterInput.addEventListener('input', function () {
-        filterText = filterInput.value;
+document.querySelectorAll('button[data-order]').forEach(function (button) {
+    button.addEventListener('click', function () {
+        sortAscending = button.getAttribute('data-order') === 'oldest';
+        document.querySelectorAll('button[data-order]').forEach(function (other) {
+            PageRail.press(other, other === button);
+        });
         renderConferences();
+        PageRail.toTop();
     });
-}
+});
+
+filterInput.addEventListener('input', function () {
+    filterText = filterInput.value;
+    renderConferences();
+    PageRail.toTop();
+});
+
+PageRail.onClear(function () {
+    filterInput.value = filterText = '';
+    renderConferences();
+    PageRail.toTop();
+});
 
 renderConferences();

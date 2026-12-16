@@ -17,6 +17,7 @@
 
 {% block content %}
     <section class="project-detail-page">
+        <button class="project-details-button" type="button" data-project-drawer-open aria-controls="projectDetailsDrawer" aria-expanded="false">Details</button>
         <div class="project-shell">
             <aside class="project-rail project-rail--left">
                 <a class="rail-back" href="projects.html#{{ current_slug }}">&larr; All projects</a>
@@ -32,9 +33,6 @@
             <main class="project-main">
                 <div class="project-mobile-actions">
                     <a href="projects.html#{{ current_slug }}" class="back-link back-link--mobile">&larr; Projects</a>
-                    <button class="project-details-button" type="button" data-project-drawer-open aria-controls="projectDetailsDrawer" aria-expanded="false">
-                        Details
-                    </button>
                 </div>
                 <div id="projectContainer" class="project-content">{{ project_body }}</div>
             </main>

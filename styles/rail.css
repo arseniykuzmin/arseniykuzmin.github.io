@@ -1,0 +1,456 @@
+/* The rail of the list pages (Publications, Conferences, Projects): the cards
+   on the right are for reading, everything you press to change them is here.
+   One DOM: a fixed column from 1120px up, a bottom sheet behind the pill below. */
+
+.rail-page {
+    --rail-ink: #2d2923;
+    --rail-muted: #6f665b;
+    --rail-line: #ded8cf;
+    --rail-panel: #fbfaf7;
+    --rail-field: #ffffff;
+    --rail-press: #f2eee7;
+    --rail-press-hover: #e8dfd2;
+    --rail-on: #7f352f;
+    --rail-on-ink: #fff8f4;
+    --rail-accent: #8c0c0c;
+    --rail-count: #8c0c0c;
+}
+
+html.dark-mode .rail-page {
+    --rail-ink: #f0ece3;
+    --rail-muted: #b3ab9d;
+    --rail-line: #3d3a34;
+    --rail-panel: #23221f;
+    --rail-field: #1b1a18;
+    --rail-press: #2d2923;
+    --rail-press-hover: #383228;
+    --rail-on: #70312d;
+    --rail-on-ink: #fff3ed;
+    --rail-accent: #ff9a9a;
+    --rail-count: #e8c66e;
+}
+
+/* The page's name is in the menu; the heading stays for screen readers. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.rail-main {
+    min-width: 0;
+}
+
+.page-rail {
+    box-sizing: border-box;
+    color: var(--rail-ink);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.rail-box {
+    padding: 12px 14px 14px;
+    background: var(--rail-panel);
+    border: 1px solid var(--rail-line);
+    border-radius: 8px;
+}
+
+.rail-box + .rail-box {
+    margin-top: 12px;
+}
+
+.rail-label {
+    display: block;
+    margin: 0 0 7px;
+    color: var(--rail-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.rail-label:not(:first-child) {
+    margin-top: 16px;
+}
+
+.rail-find {
+    display: block;
+    width: 100%;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 0 10px;
+    color: var(--rail-ink);
+    background: var(--rail-field);
+    border: 1px solid var(--rail-line);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 15px;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.rail-find::placeholder {
+    color: var(--rail-muted);
+    opacity: 0.8;
+}
+
+/* Always there, so that a filter never moves the buttons below it. */
+.rail-state {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 26px;
+    margin-top: 8px;
+}
+
+.rail-count {
+    margin: 0;
+    color: var(--rail-count);
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.rail-button,
+.rail-clear {
+    box-sizing: border-box;
+    color: var(--rail-ink);
+    background: var(--rail-press);
+    border: 1px solid var(--rail-line);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.rail-clear {
+    min-height: 26px;
+    padding: 0 10px;
+    font-size: 12.5px;
+}
+
+.rail-clear.is-idle {
+    visibility: hidden;
+}
+
+.rail-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 34px;
+    padding: 4px 11px;
+    text-align: left;
+}
+
+.rail-button + .rail-button {
+    margin-top: 6px;
+}
+
+.rail-button-count {
+    color: var(--rail-muted);
+    font-size: 12.5px;
+}
+
+.rail-button:hover,
+.rail-clear:hover {
+    background: var(--rail-press-hover);
+}
+
+.rail-button[aria-pressed="true"],
+.rail-switch button[aria-pressed="true"] {
+    color: var(--rail-on-ink);
+    background: var(--rail-on);
+    border-color: var(--rail-on);
+}
+
+.rail-button[aria-pressed="true"] .rail-button-count {
+    color: inherit;
+}
+
+/* Two choices, one of them always on. */
+.rail-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    padding: 2px;
+    background: var(--rail-press);
+    border: 1px solid var(--rail-line);
+    border-radius: 8px;
+}
+
+.rail-switch button {
+    min-height: 30px;
+    padding: 0 6px;
+    color: var(--rail-ink);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.rail-switch button[aria-pressed="false"]:hover {
+    background: var(--rail-press-hover);
+}
+
+.rail-download {
+    display: inline-block;
+    margin: 14px 0 0 2px;
+    color: var(--rail-accent);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+html.dark-mode .rail-download {
+    color: var(--rail-accent);
+}
+
+.rail-download:hover {
+    text-decoration: underline;
+}
+
+.rail-places {
+    margin: -4px 0 -6px;
+    padding: 0;
+    list-style: none;
+}
+
+.rail-places li + li {
+    border-top: 1px solid var(--rail-line);
+}
+
+.rail-places a,
+html.dark-mode .rail-places a {
+    display: block;
+    margin: 0 -8px;
+    padding: 8px;
+    color: var(--rail-ink);
+    border-radius: 6px;
+    font-size: 13.5px;
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+.rail-places small {
+    display: block;
+    margin-top: 2px;
+    color: var(--rail-muted);
+    font-size: 12px;
+}
+
+.rail-places a:hover {
+    background: var(--rail-press-hover);
+}
+
+.rail-places a[aria-current],
+html.dark-mode .rail-places a[aria-current] {
+    color: var(--rail-accent);
+    font-weight: 700;
+}
+
+.rail-places a[aria-current] small {
+    font-weight: 400;
+}
+
+.rail-places li[hidden] {
+    display: none;
+}
+
+.rail-page :is(button, input, .rail-download, .rail-places a):focus-visible,
+.rail-pill:focus-visible {
+    outline: 2px solid var(--rail-accent, #8c0c0c);
+    outline-offset: 2px;
+}
+
+.rail-empty {
+    margin: 0;
+    padding: 34px 16px;
+    color: var(--rail-muted);
+    border: 1px dashed var(--rail-line);
+    border-radius: 8px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.rail-empty[hidden] {
+    display: none;
+}
+
+.rail-pill,
+.rail-scrim {
+    display: none;
+}
+
+/* MARK: Column */
+@media (min-width: 1120px) {
+    /* Wider than the 1040px text column, so that the rail takes nothing from
+       the cards. The same frame on all three pages keeps the rail in place. */
+    .rail-page {
+        --rail-frame: min(1560px, 100vw - 56px);
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        column-gap: 28px;
+        margin-inline: calc(50% - var(--rail-frame) / 2);
+    }
+
+    /* `top` is where the rail rests: the body's padding plus .main-content's
+       margin, 20px + (header - 8px). Any other number makes it jump. */
+    .page-rail {
+        position: sticky;
+        top: calc(var(--header-height) + 12px);
+        align-self: start;
+        max-height: calc(100vh - var(--header-height) - 24px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+}
+
+/* MARK: Sheet */
+@media (max-width: 1119px) {
+    .rail-main {
+        padding-bottom: 72px;
+    }
+
+    .page-rail {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 9995;
+        max-width: 460px;
+        max-height: min(78vh, 640px);
+        margin-left: auto;
+        padding: 14px 14px calc(76px + env(safe-area-inset-bottom));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--rail-field);
+        border: 1px solid var(--rail-line);
+        border-width: 1px 0 0;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.28);
+        transform: translateY(102%);
+        visibility: hidden;
+        transition: transform 0.2s ease, visibility 0s linear 0.2s;
+    }
+
+    html.rail-open .page-rail {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.2s ease;
+    }
+
+    html.rail-open .rail-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 9990;
+        display: block;
+        background: rgba(0, 0, 0, 0.48);
+        touch-action: none;
+    }
+
+    /* The pill stays above its own sheet: one place to open and to close. */
+    .rail-pill {
+        position: fixed;
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        z-index: 9996;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 0 18px 0 15px;
+        color: #fff8f4;
+        background: #7f352f;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 999px;
+        box-shadow: 0 6px 18px rgba(36, 33, 29, 0.3);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .rail-pill svg {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+    }
+
+    html.rail-open .rail-pill svg {
+        display: none;
+    }
+
+    html.rail-open .rail-pill {
+        padding: 0 20px;
+    }
+
+    /* Thumbs, and no zoom on focus: iOS zooms into fields below 16px. */
+    .rail-find {
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .rail-button,
+    .rail-switch button {
+        min-height: 42px;
+        font-size: 15px;
+    }
+
+    .rail-clear {
+        min-height: 34px;
+        padding: 0 14px;
+        font-size: 14px;
+    }
+
+    .rail-state {
+        min-height: 34px;
+    }
+
+    .rail-places a,
+    html.dark-mode .rail-places a {
+        padding-block: 11px;
+        font-size: 15px;
+    }
+}
+
+@media (min-width: 520px) and (max-width: 1119px) {
+    .page-rail {
+        right: 14px;
+        border-width: 1px 1px 0;
+    }
+
+    .rail-pill {
+        right: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-rail {
+        transition: none !important;
+    }
+}
+
+@media print {
+    .page-rail,
+    .rail-pill,
+    .rail-scrim {
+        display: none !important;
+    }
+
+    .rail-page {
+        display: block;
+        margin-inline: 0;
+    }
+}

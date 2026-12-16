@@ -4,12 +4,13 @@
 {% block head_title %}Arseniy Kuzmin: Publications{% endblock %}
 
 {% block head_extra %}
-    <link rel="stylesheet" href="{{ asset_url('styles/sortbuttons.css') }}">
+    <link rel="stylesheet" href="{{ asset_url('styles/rail.css') }}">
     <link rel="stylesheet" href="{{ asset_url('styles/citations.css') }}">
     <meta name="viewport" content="width=device-width">
 {% endblock %}
 
 {% block navbar %}
+{% set section_always = true %}
 {% include "partials/navbar.html" %}
 {% endblock %}
 
@@ -18,26 +19,40 @@
 {% endblock %}
 
 {% block content %}
-        <div class="citations">
-            <div class="citations-heading">
-                <h1 class="page-title">Publication List</h1>
-{% if paper_highlights %}
-                <div class="view-switch" role="group" aria-label="View">
-                    <button class="view-switch-button active" type="button" data-view="list" aria-pressed="true">List</button>
-                    <button class="view-switch-button" type="button" data-view="highlights" aria-pressed="false">Highlights</button>
+        <div class="rail-page">
+            <h1 class="visually-hidden">Publications</h1>
+            <aside class="page-rail" id="page-rail" aria-label="Find and view" data-noun="papers">
+                <div class="rail-box">
+                    <label class="rail-label" for="publicationFilter">Find</label>
+                    <input type="search" id="publicationFilter" class="rail-find" placeholder="Title, author, venue…" autocomplete="off">
+                    <div class="rail-state">
+                        <p class="rail-count" role="status" data-rail-count>{{ publications_sorted | length }} papers</p>
+                        <button class="rail-clear is-idle" type="button" data-rail-clear>Clear</button>
+                    </div>
                 </div>
+                <div class="rail-box">
+{% if paper_highlights %}
+                    <p class="rail-label" id="rail-view">View</p>
+                    <div class="rail-switch" role="group" aria-labelledby="rail-view">
+                        <button type="button" data-view="list" aria-pressed="true">List</button>
+                        <button type="button" data-view="highlights" aria-pressed="false">Highlights</button>
+                    </div>
 {% endif %}
-                <a class="bibtex-link" href="data/ArseniyKuzmin.bib" download="ArseniyKuzmin.bib">BibTeX</a>
-            </div>
-            <div class="button-container" data-view-panel="list">
-                <input type="search" id="publicationFilter" class="filter-box" placeholder="Filter publications…" aria-label="Filter publications" autocomplete="off">
-                <button id="sortButton" class="sort-button">Year<span class="arrow"></span></button>
-                <button id="filterButton" class="toggle-button" type="button" aria-pressed="false">Featured</button>
-                <button id="correspondingButton" class="toggle-button corresponding-toggle" type="button" aria-pressed="false">Corresponding</button>
-                <p id="publicationCount" class="count-label">{{ publications_sorted | length }}</p>
-            </div>
-        </div>
-
+                    <p class="rail-label" id="rail-order">Order</p>
+                    <div class="rail-switch" role="group" aria-labelledby="rail-order">
+                        <button type="button" data-order="newest" aria-pressed="true">Newest</button>
+                        <button type="button" data-order="oldest" aria-pressed="false">Oldest</button>
+                    </div>
+                    <p class="rail-label">Show only</p>
+                    <button id="filterButton" class="rail-button" type="button" aria-pressed="false">Featured <span class="rail-button-count" data-count></span></button>
+                    <button id="correspondingButton" class="rail-button" type="button" aria-pressed="false">Corresponding author <span class="rail-button-count" data-count></span></button>
+                </div>
+                <a class="rail-download" href="data/ArseniyKuzmin.bib" download="ArseniyKuzmin.bib">BibTeX file &darr;</a>
+            </aside>
+{% set pill_text = "Find & view" %}
+{% include "partials/rail_controls.html" %}
+            <div class="rail-main">
+        <p class="rail-empty" data-rail-empty hidden>No papers match this search.</p>
         <div id="citations" class="citations paper-grid" data-view-panel="list">
 {% for pub in publications_sorted %}
 {{ citation_item(pub) }}
@@ -48,7 +63,7 @@
         <section id="highlights" class="citations highlight-grid" data-view-panel="highlights" aria-label="Highlighted papers" hidden>
 {% for h in paper_highlights %}
 {% set pub = h.pub %}
-            <article class="paper-card highlight-card" style="--badge-hue: {{ pub.badge_hue }}">
+            <article class="paper-card highlight-card" data-paper="{{ pub.anchor_id | e }}" style="--badge-hue: {{ pub.badge_hue }}">
                 <a class="highlight-media{% if h.dark_media %} has-dark{% endif %}" href="{{ (h.full.url or h.image) | e }}"{% if h.tall_full %} data-figure-tall="{{ h.tall_full.url | e }}"{% endif %}{% if h.dark_full %} data-figure-dark="{{ h.dark_full.url | e }}"{% endif %}{% if h.dark_tall_full %} data-figure-dark-tall="{{ h.dark_tall_full.url | e }}"{% endif %} data-figure aria-label="Enlarge the figures: {{ pub.title | clean_publication_title | e }}">
 {% if h.media %}
                     <picture{% if h.dark_media %} class="theme-light"{% endif %}>
@@ -100,12 +115,15 @@
 {% endfor %}
         </section>
 {% endif %}
+            </div>
+        </div>
 {% endblock %}
 
 {% block body_scripts_bottom %}
     <script type="application/json" id="embed-publications">{{ publications | tojson }}</script>
     <script>
 window.__PUBLICATIONS_DATA__ = JSON.parse(document.getElementById('embed-publications').textContent);
+{% include "partials/rail_runtime.js" %}
 {% include "partials/publications_runtime.js" %}
     </script>
 {% endblock %}

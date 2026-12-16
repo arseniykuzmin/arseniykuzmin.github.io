@@ -5,20 +5,12 @@
     --project-line: #d8d5ce;
     --project-panel: #ffffff;
     --project-surface: #f5f6f3;
-    padding: clamp(6px, 1.5vw, 14px) 0 48px;
+    padding: 0 0 48px;
 }
 
-/* Wider than the 1040px text column on large screens, like the project pages,
-   so that the words in the pictures stay readable. */
-@media (min-width: 1400px) {
-    .projects-page {
-        margin-inline: calc(50% - 660px);
-    }
-}
-
-.projects-header {
-    max-width: 760px;
-    margin: 0 0 clamp(20px, 4vw, 34px);
+.project-group[hidden],
+.grid-item[hidden] {
+    display: none;
 }
 
 .projects-kicker,
@@ -32,17 +24,6 @@
     text-transform: uppercase;
 }
 
-.projects-header .page-title {
-    color: var(--project-ink);
-}
-
-.projects-header p:last-child {
-    color: var(--project-muted);
-    font-size: clamp(1.02rem, 1.8vw, 1.2rem);
-    line-height: 1.55;
-    margin: 0;
-}
-
 .project-group + .project-group {
     margin-top: clamp(30px, 5vw, 48px);
 }
@@ -54,6 +35,7 @@
     gap: 4px 12px;
     margin: 0 0 clamp(12px, 2vw, 18px);
     padding-bottom: 8px;
+    scroll-margin-top: calc(var(--header-height) + 12px);
     color: var(--project-ink);
     font-size: clamp(1.12rem, 2vw, 1.3rem);
     font-weight: 650;
@@ -72,7 +54,7 @@
 .grid-container {
     display: grid;
     /* auto-fill, not auto-fit: a group with one project keeps a normal card. */
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
     gap: clamp(16px, 2.4vw, 26px);
     align-items: stretch;
 }
@@ -282,10 +264,6 @@ html.dark-mode .project-patent-link:focus-visible {
 }
 
 @media (max-width: 720px) {
-    .projects-page {
-        padding-top: 8px;
-    }
-
     .grid-container {
         grid-template-columns: 1fr;
         gap: 16px;

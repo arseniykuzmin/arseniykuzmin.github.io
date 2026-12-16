@@ -1,5 +1,4 @@
 var publicationsData = [];
-var sortButton;
 var filterButton;
 var correspondingButton;
 var filterInput;
@@ -129,6 +128,10 @@ function isCorresponding(publication) {
     return markers.indexOf('corresponding') !== -1 || Boolean(publication.is_corresponding);
 }
 
+function filtersActive() {
+    return Boolean(filterText.trim() || filterFeatured || filterCorresponding);
+}
+
 function currentPublications() {
     var text = filterText.trim().toLowerCase();
     var list = publicationsData.filter(function (publication) {
@@ -170,11 +173,10 @@ function setView(view, updateUrl) {
     document.querySelectorAll('[data-view-panel]').forEach(function (panel) {
         panel.hidden = panel.getAttribute('data-view-panel') !== view;
     });
-    document.querySelectorAll('.view-switch-button').forEach(function (button) {
-        var isOn = button.getAttribute('data-view') === view;
-        button.classList.toggle('active', isOn);
-        button.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    document.querySelectorAll('button[data-view]').forEach(function (button) {
+        PageRail.press(button, button.getAttribute('data-view') === view);
     });
+    updateStatus();
     if (updateUrl && window.history && window.history.replaceState) {
         window.history.replaceState(null, '', window.location.pathname + (view === 'highlights' ? '?view=highlights' : ''));
     }
@@ -229,6 +231,52 @@ function applyLinkedPaperHighlight() {
 
         linkedPaperHighlightTimer = setTimeout(clearLinkedPaperHighlight, 9000);
     });
+}
+
+// The Highlights follow the same search, filters and order as the list.
+function updateHighlights() {
+    var grid = document.getElementById('highlights');
+    if (!grid) return;
+    var place = {};
+    var text = filterText.trim().toLowerCase();
+    publicationsData.forEach(function (publication) {
+        place[publicationAnchorId(publication)] = publication;
+    });
+    Array.prototype.slice.call(highlightCards).sort(function (a, b) {
+        return (sortAscending ? -1 : 1) * (highlightCards.indexOf(a) - highlightCards.indexOf(b));
+    }).forEach(function (card) {
+        var publication = place[card.getAttribute('data-paper')];
+        var takeaway = card.querySelector('.highlight-takeaway').textContent.toLowerCase();
+        card.hidden = !(
+            (publicationMatches(publication, text) || takeaway.indexOf(text) !== -1) &&
+            (!filterFeatured || isFeatured(publication)) &&
+            (!filterCorresponding || isCorresponding(publication))
+        );
+        grid.appendChild(card);
+    });
+}
+
+function updateStatus() {
+    var inView = currentView === 'highlights' ? publicationsData.filter(function (publication) {
+        return highlightCards.some(function (card) {
+            return card.getAttribute('data-paper') === publicationAnchorId(publication);
+        });
+    }) : publicationsData;
+    filterButton.querySelector('[data-count]').textContent = inView.filter(isFeatured).length;
+    correspondingButton.querySelector('[data-count]').textContent = inView.filter(isCorresponding).length;
+    if (currentView === 'highlights') {
+        var shown = highlightCards.filter(function (card) { return !card.hidden; }).length;
+        PageRail.status(shown, highlightCards.length, filtersActive());
+    } else {
+        PageRail.status(currentPublications().length, publicationsData.length, filtersActive());
+    }
+}
+
+function refresh() {
+    renderPublications();
+    updateHighlights();
+    updateStatus();
+    PageRail.toTop();
 }
 
 function renderPublications() {
@@ -335,48 +383,51 @@ function renderPublications() {
         citations.appendChild(card);
     }
 
-    document.getElementById('publicationCount').textContent = list.length;
     applyLinkedPaperHighlight();
 }
 
 publicationsData = window.__PUBLICATIONS_DATA__ || [];
-sortButton = document.getElementById('sortButton');
+var highlightCards = Array.prototype.slice.call(document.querySelectorAll('.highlight-card'));
 filterButton = document.getElementById('filterButton');
 correspondingButton = document.getElementById('correspondingButton');
 filterInput = document.getElementById('publicationFilter');
 
-if (sortButton) {
-    sortButton.addEventListener('click', function () {
-        sortAscending = !sortAscending;
-        sortButton.classList.toggle('active', sortAscending);
-        renderPublications();
+document.querySelectorAll('button[data-order]').forEach(function (button) {
+    button.addEventListener('click', function () {
+        sortAscending = button.getAttribute('data-order') === 'oldest';
+        document.querySelectorAll('button[data-order]').forEach(function (other) {
+            PageRail.press(other, other === button);
+        });
+        refresh();
     });
+});
+
+filterButton.addEventListener('click', function () {
+    filterFeatured = !filterFeatured;
+    PageRail.press(filterButton, filterFeatured);
+    refresh();
+});
+
+correspondingButton.addEventListener('click', function () {
+    filterCorresponding = !filterCorresponding;
+    PageRail.press(correspondingButton, filterCorresponding);
+    refresh();
+});
+
+filterInput.addEventListener('input', function () {
+    filterText = filterInput.value;
+    refresh();
+});
+
+function clearFilters() {
+    filterInput.value = filterText = '';
+    filterFeatured = filterCorresponding = false;
+    PageRail.press(filterButton, false);
+    PageRail.press(correspondingButton, false);
+    refresh();
 }
 
-if (filterButton) {
-    filterButton.addEventListener('click', function () {
-        filterFeatured = !filterFeatured;
-        filterButton.classList.toggle('active', filterFeatured);
-        filterButton.setAttribute('aria-pressed', filterFeatured ? 'true' : 'false');
-        renderPublications();
-    });
-}
-
-if (correspondingButton) {
-    correspondingButton.addEventListener('click', function () {
-        filterCorresponding = !filterCorresponding;
-        correspondingButton.classList.toggle('active', filterCorresponding);
-        correspondingButton.setAttribute('aria-pressed', filterCorresponding ? 'true' : 'false');
-        renderPublications();
-    });
-}
-
-if (filterInput) {
-    filterInput.addEventListener('input', function () {
-        filterText = filterInput.value;
-        renderPublications();
-    });
-}
+PageRail.onClear(clearFilters);
 
 document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
@@ -385,13 +436,11 @@ document.addEventListener('keydown', function (event) {
     }
 });
 
-document.querySelectorAll('.view-switch-button').forEach(function (button) {
+document.querySelectorAll('button[data-view]').forEach(function (button) {
     button.addEventListener('click', function () {
         setView(button.getAttribute('data-view'), true);
-        var heading = document.querySelector('.citations-heading');
-        if (heading && heading.getBoundingClientRect().top < 0) {
-            heading.scrollIntoView({ block: 'start' });
-        }
+        PageRail.close();
+        PageRail.toTop();
     });
 });
 
@@ -402,7 +451,11 @@ document.addEventListener('click', function (event) {
     openFigure(link);
 });
 
-window.addEventListener('hashchange', applyLinkedPaperHighlight);
+// "in the list" must find its paper even while a filter hides it.
+window.addEventListener('hashchange', function () {
+    if (window.location.hash && filtersActive()) clearFilters();
+    else applyLinkedPaperHighlight();
+});
 
 setView(
     new URLSearchParams(window.location.search).get('view') === 'highlights' && !window.location.hash ? 'highlights' : 'list',

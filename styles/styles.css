@@ -585,11 +585,6 @@ html.dark-mode .citations .journal {
     color: #ccc;
 }
 
-html.dark-mode #conferenceCount,
-html.dark-mode #publicationCount {
-    color: #ffc857; /* soft yellow or pick your preferred highlight color */
-}
-
 /* Dark mode toggle — subtle, at the end of the nav menu */
 #darkModeToggle {
     font-size: 1.05rem;

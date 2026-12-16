@@ -10,12 +10,14 @@
 {% block head_title %}Arseniy Kuzmin: Projects{% endblock %}
 
 {% block head_extra %}
-    <link rel="stylesheet" href="styles/projects.css">
+    <link rel="stylesheet" href="{{ asset_url('styles/rail.css') }}">
+    <link rel="stylesheet" href="{{ asset_url('styles/projects.css') }}">
     <meta name="keywords" content="physics, fusion, hydrogen, oxygen, tokamak">
     <meta name="viewport" content="width=device-width">
 {% endblock %}
 
 {% block navbar %}
+{% set section_always = true %}
 {% include "partials/navbar.html" %}
 {% endblock %}
 
@@ -24,10 +26,31 @@
 {% endblock %}
 
 {% block content %}
+        <div class="rail-page">
+            <h1 class="visually-hidden">Projects</h1>
+            <aside class="page-rail" id="page-rail" aria-label="Find and places" data-noun="projects">
+                <div class="rail-box">
+                    <label class="rail-label" for="projectFilter">Find</label>
+                    <input type="search" id="projectFilter" class="rail-find" placeholder="Device, method…" autocomplete="off">
+                    <div class="rail-state">
+                        <p class="rail-count" role="status" data-rail-count>{{ project_groups | map(attribute='projects') | map('length') | sum }} projects</p>
+                        <button class="rail-clear is-idle" type="button" data-rail-clear>Clear</button>
+                    </div>
+                </div>
+                <nav class="rail-box" aria-labelledby="rail-places">
+                    <p class="rail-label" id="rail-places">Places</p>
+                    <ul class="rail-places">
+{% for group in project_groups %}
+                        <li><a href="projects.html#place-{{ group.key }}">{{ group.label | e }}{% if group.years %}<small>{{ group.years | e }}</small>{% endif %}</a></li>
+{% endfor %}
+                    </ul>
+                </nav>
+            </aside>
+{% set pill_text = "Find & places" %}
+{% include "partials/rail_controls.html" %}
+            <div class="rail-main">
         <section class="projects-page">
-            <header class="projects-header">
-                <h1 class="page-title">Projects</h1>
-            </header>
+            <p class="rail-empty" data-rail-empty hidden>No projects match this search.</p>
 
 {% set counter = namespace(n=0) %}
 {% for group in project_groups %}
@@ -75,4 +98,13 @@
             </section>
 {% endfor %}
         </section>
+            </div>
+        </div>
+{% endblock %}
+
+{% block body_scripts_bottom %}
+    <script>
+{% include "partials/rail_runtime.js" %}
+{% include "partials/projects_runtime.js" %}
+    </script>
 {% endblock %}

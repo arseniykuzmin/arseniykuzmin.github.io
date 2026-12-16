@@ -7,7 +7,7 @@
             'publications': 'Papers',
             'projects': 'Projects'
         } %}
-        <button class="site-section-title" type="button" data-scroll-top hidden>
+        <button class="site-section-title" type="button" data-scroll-top{% if section_always %} data-always{% else %} hidden{% endif %}>
             {{ section_titles.get(nav_active, '') }}
         </button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Menu">

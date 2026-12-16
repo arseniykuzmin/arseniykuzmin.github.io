@@ -42,21 +42,44 @@
   margin: 0;
 }
 
+/* The same pill in the same corner as on the list pages (rail.css). It stands
+   outside .project-main, whose container-type would pin it to the column. */
 .project-details-button {
+  position: fixed;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 9996;
   display: inline-flex;
   align-items: center;
-  min-height: 30px;
-  padding: 0 12px;
-  color: var(--project-accent);
-  background: var(--project-surface);
-  border: 1px solid var(--project-line);
+  min-height: 46px;
+  padding: 0 20px;
+  color: #fff8f4;
+  background: #7f352f;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(36, 33, 29, 0.3);
   cursor: pointer;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.78rem;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+}
+
+@media (min-width: 1120px) {
+  .project-details-button {
+    display: none;
+  }
+}
+
+@media (min-width: 520px) and (max-width: 1119px) {
+  .project-details-button {
+    right: 28px;
+  }
+}
+
+@media print {
+  .project-details-button {
+    display: none;
+  }
 }
 
 .project-details-button:focus-visible,
