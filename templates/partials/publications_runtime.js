@@ -61,7 +61,8 @@ function cleanPublicationTitle(title) {
         .replaceAll('$', '')
         .replace(/\bH2\b/g, 'H₂')
         .replace(/\bD2\b/g, 'D₂')
-        .replaceAll('Q-shu university experiment', 'Q-shu University Experiment');
+        .replaceAll('Q-shu university experiment', 'Q-shu University Experiment')
+        .replaceAll('B-N-O', 'B-\u2060N-\u2060O');
 }
 
 function normalizeAuthorText(author) {

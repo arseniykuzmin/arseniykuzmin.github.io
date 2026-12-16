@@ -158,7 +158,7 @@
     "type": "misc",
     "authors": "Keisuke Fujii and Jun Imano and Arseniy Kuzmin and Taiichi Shikama and Masahiro Hasuo",
     "title": "Stable Energy Distribution of Weakly Dissipative Gasses under Collisional Energy Cascades",
-    "venue": "arXive",
+    "venue": "arXiv",
     "year": "2021",
     "note": "",
     "issn": "",
@@ -801,6 +801,23 @@
     "language": "english",
     "aknotes": "",
     "keywords": ""
+  },
+  {
+    "type": "misc",
+    "authors": "Kuzmin, A. A. and Dochi, S. and Yamamoto, H. and Kawabata, R. and Hayashi, J. and Shikama, T. and Kawate, T. and Onchi, T. and Hasuo, M. and Hanada, K. and Masuzaki, S.",
+    "title": "Plasma-driven hydrogen permeation through pulsed-laser-deposited B-N-O films on nickel",
+    "venue": "arXiv",
+    "year": "2026",
+    "note": "",
+    "issn": "",
+    "doi": "10.48550/arXiv.2612.23638",
+    "url": "",
+    "volume": "",
+    "pages": "2612.23638",
+    "abstract": "Boronization and boron or boron nitride powder injection leave boron-containing layers on plasma-facing surfaces, and hydrogen transport through them bears on recycling, retention and tritium permeation. We measured hydrogen permeation through 50 μm Ni membranes at 500 °C, bare and coated with a micrometre-thick, boron-rich B-N-O film deposited by pulsed laser deposition from a hexagonal BN target; the films consist of plate-like grains with 15–23 at.% oxygen and crystalline h-BN domains. The upstream face was exposed to hydrogen at 2.0×10⁻² Torr (2.7 Pa), first alone and then with a hot-cathode discharge. Through bare Ni the plasma-driven flux, the increase above the gas-driven level, reached (2.0–2.3)×10¹⁸ H m⁻² s⁻¹. At 390 s after ignition an intact film lowered this flux 56–75-fold and a damaged film 28–43-fold, and at their maxima the films lowered it 13–22-fold, while the gas-driven flux was not reduced. Through the intact film the plasma-driven flux built up over the 27-min discharge; through the damaged film part of it arrived within a minute. On bare Ni the gas-driven flux, set by dissociative uptake, is 1/100–1/180 of the diffusion-limited flux, and the plasma, which bypasses this step, raises the dissolved hydrogen concentration about tenfold. The film does not hinder the uptake of molecular hydrogen but impedes or returns plasma-supplied hydrogen, as overlapping grains would, with gas passing between them and plasma particles landing on them. The slow build-up points to hydrogen storage or transport in the film. On a plasma-facing wall such a layer would lower and delay plasma-driven hydrogen uptake by the metal.",
+    "language": "english",
+    "aknotes": "featured",
+    "keywords": "first, corresponding, noreview"
   },
   {
     "type": "article",

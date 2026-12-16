@@ -434,6 +434,8 @@ def clean_publication_title(title: str | None) -> str:
     text = re.sub(r"\bH2\b", "H₂", text)
     text = re.sub(r"\bD2\b", "D₂", text)
     text = text.replace("Q-shu university experiment", "Q-shu University Experiment")
+    # Word joiners keep the film's formula on one line.
+    text = text.replace("B-N-O", "B-\u2060N-\u2060O")
     return text
 
 

@@ -73,7 +73,7 @@
                         <span class="paper-year">{{ pub.year | e }}</span>
                     </div>
                     <h2 class="paper-title">{{ pub.title | clean_publication_title | e }}</h2>
-                    <p class="highlight-takeaway">{{ h.takeaway | e }}</p>
+                    <p class="highlight-takeaway">{{ h.takeaway | clean_publication_title | e }}</p>
                     <div class="authors">{{ pub.authors | transform_authors }}</div>
                     <div class="paper-actions">
 {% if pub.doi %}

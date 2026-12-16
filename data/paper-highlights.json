@@ -1,5 +1,13 @@
 [
   {
+    "doi": "10.48550/arXiv.2612.23638",
+    "image": "/img/papers/arxiv2026-bno-films.jpg",
+    "alt": "Graphical abstract. Hydrogen gas and a hydrogen plasma meet nickel membranes, bare and coated with a B-N-O film of overlapping grains. Arrows on a logarithmic axis show that the film does not reduce the permeation flux from the gas, while the flux added by the plasma is 56-75 times lower 390 s after ignition.",
+    "era": "Kyoto",
+    "project": "pihti-setup",
+    "takeaway": "A micrometre-thick B-N-O film on nickel lets hydrogen gas permeate as before, yet cuts the flux added by a plasma 56–75 times, 390 s after ignition. Overlapping grains would do this: gas passes between them, plasma particles land on them."
+  },
+  {
     "doi": "10.1016/j.fusengdes.2023.113462",
     "image": "/img/papers/fed2023-flux-probe.png",
     "alt": "Side view and sensor of the combined permeation and Langmuir probe beside a tokamak, and a QUEST discharge in which the permeation probe, the Langmuir probe and H-alpha follow each other over 600 s.",
