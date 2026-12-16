@@ -26,10 +26,10 @@
   {
     "doi": "10.1016/j.nme.2018.11.009",
     "image": "/img/papers/nme2018-lhd-impurity-flow.jpg",
-    "alt": "Drawing of the twisted ring of LHD plasma and two lanes, to scale: in its divertor legs the spectrometer sees carbon ions move at 27 km/s. The same view of the simulation gives 2.8 km/s, because opposite flows cancel.",
+    "alt": "Twisted LHD plasma, cut open where a spectrometer's straight line of sight enters its edge. Simulated carbon flows away in one divertor leg and toward the spectrometer in the other, leaving 2.8 km/s; the measurement gives 27 km/s.",
     "era": "LHD",
     "project": "carbon-impurity-flow-lhd",
-    "takeaway": "Carbon impurities flow at tens of km/s in the divertor legs of LHD, three times faster in the thick stochastic layer. EMC3-EIRENE reproduces the trends, but its Doppler shift is about ten times too small: seen from the spectrometer, the simulated flows in the two legs cancel."
+    "takeaway": "Carbon impurities flow at tens of km/s in the divertor legs of LHD, three times faster in the thick stochastic layer. EMC3-EIRENE reproduces the trends, but its Doppler shift is about ten times too small: seen from the spectrometer, the simulated flows in the two legs nearly cancel."
   },
   {
     "doi": "10.1016/j.nme.2017.03.027",

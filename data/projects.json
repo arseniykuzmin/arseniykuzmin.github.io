@@ -132,7 +132,7 @@
     "place": "nifs",
     "summary": "Doppler-shift measurements of carbon ion flows in the stochastic edge and divertor legs of LHD.",
     "imageUrl": "/img/projects/carbon-impurity-flow-lhd.jpg",
-    "imageAlt": "Carbon ions stream away from the viewer through the twisted LHD vessel, and their spectral line shifts to the red, which gives a speed of 27 km/s.",
+    "imageAlt": "A carbon ion in the edge of the twisted LHD plasma runs away from a spectrometer. Its blue light arrives slightly redder, and the shift gives 27 km/s.",
     "relatedPublicationDois": [
       "10.1585/pfr.13.3402058",
       "10.1016/j.nme.2018.11.009",

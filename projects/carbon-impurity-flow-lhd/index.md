@@ -3,8 +3,8 @@ subtitle: Doppler-shift measurements of carbon ion flows in the stochastic edge 
 hero_caption: >
   Carbon ions stream away from the observer toward the divertor, so their
   light shifts to the red. The shift of a C²⁺ line, 0.04 nm, gives about 27
-  km/s; line width and shift are drawn to scale. The plasma and the ions are
-  drawn over a photo of the twisted vessel shape, taken at NIFS in 2017.
+  km/s; line width and shift are drawn to scale. The plasma shape and the
+  line of sight are computed for LHD.
 period: 2017–2018
 lab: National Institute for Fusion Science — Large Helical Device
 gallery:
