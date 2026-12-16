@@ -166,7 +166,7 @@
     "doi": "10.48550/arXiv.2103.04463",
     "url": "",
     "volume": "",
-    "pages": "",
+    "pages": "2103.04463",
     "abstract": "Collisional thermalization of a particle ensemble under the energy dissipation can be seen in variety of systems, such as heated granular gasses and particles in plasmas. Despite its universal existence, analytical descriptions of the steady-state distribution have been missing. Here, we show that the steady-state energy distribution of the wide class of collisional energy cascades can be well approximated by the generalized Mittag-Leffler distribution, which is one of stable distributions. This distribution has a power-law tail, as similar to Levy's stable distribution, the index of which is related to the energy dissipation rate. We demonstrate its universality by comparing Mont-Carlo simulations of dissipative gasses as well as the spectroscopic observation of the atom velocity distribution in a low-temperature plasma.",
     "language": "",
     "aknotes": "",
