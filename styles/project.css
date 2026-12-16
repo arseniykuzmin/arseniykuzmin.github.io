@@ -177,7 +177,7 @@
 
 .rail-project-list a {
   display: block;
-  padding: 7px 0;
+  padding: 7px 0 7px 10px;
   border-bottom: 1px solid var(--project-line);
   color: var(--project-muted);
   font-size: 0.84rem;
@@ -190,9 +190,10 @@
   color: var(--project-accent);
 }
 
+/* Colour and a line, never bold: a wider name wraps and moves the rest. */
 .rail-project-list a.is-active {
   color: var(--project-accent);
-  font-weight: 700;
+  box-shadow: inset 2px 0 0 var(--project-accent);
 }
 
 .rail-card {
