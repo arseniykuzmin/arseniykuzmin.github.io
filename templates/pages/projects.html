@@ -43,10 +43,13 @@
                     <figure class="project-card-media">
 {% set card_media = project_card_media.get(p.slug) if project_card_media else none %}
 {% if card_media %}
-                        <picture>
+                        <picture{% if card_media.dark %} class="theme-light"{% endif %}>
                             <source srcset="{{ card_media.url }}" type="image/webp">
-                            <img src="{{ p.imageUrl }}" alt="{{ (p.imageAlt or p.title) | e }}" loading="{{ image_loading }}" fetchpriority="{{ image_priority }}" decoding="async" width="{{ card_media.width }}" height="{{ card_media.height }}">
+                            <img src="{{ p.imageUrl }}" alt="{{ (p.imageAlt or p.title) | e }}" loading="{{ 'lazy' if card_media.dark else image_loading }}" fetchpriority="{{ image_priority }}" decoding="async" width="{{ card_media.width }}" height="{{ card_media.height }}">
                         </picture>
+{% if card_media.dark %}
+                        <img class="theme-dark" src="{{ card_media.dark.url }}" alt="{{ (p.imageAlt or p.title) | e }}" loading="lazy" fetchpriority="{{ image_priority }}" decoding="async" width="{{ card_media.dark.width }}" height="{{ card_media.dark.height }}">
+{% endif %}
 {% else %}
                         <img src="{{ p.imageUrl }}" alt="{{ p.title }}" loading="{{ image_loading }}" fetchpriority="{{ image_priority }}" decoding="async"{{ project_img_size_attrs(p.imageUrl) }}>
 {% endif %}

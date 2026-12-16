@@ -193,8 +193,10 @@ function openFigure(link) {
     }
     var thumb = link.querySelector('img');
     var image = figureOverlay.querySelector('img');
-    var tall = link.getAttribute('data-figure-tall');
-    image.src = tall && window.matchMedia('(max-width: 680px)').matches ? tall : link.href;
+    var theme = document.documentElement.classList.contains('dark-mode') && link.hasAttribute('data-figure-dark') ? '-dark' : '';
+    var tall = link.getAttribute('data-figure' + theme + '-tall');
+    var wide = theme ? link.getAttribute('data-figure-dark') : link.href;
+    image.src = tall && window.matchMedia('(max-width: 680px)').matches ? tall : wide;
     image.alt = thumb ? thumb.alt : '';
     figureTrigger = link;
     figureOverlay.classList.add('show');

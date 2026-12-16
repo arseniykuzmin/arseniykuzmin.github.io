@@ -623,6 +623,19 @@ html.dark-mode #publicationCount {
     }
 }
 
+/* MARK: Light and dark pictures */
+/* A picture with a "-dark" twin comes as a pair; the theme shows one of them. */
+html:not(.dark-mode) .theme-dark,
+html.dark-mode .theme-light {
+    display: none !important;
+}
+
+/* Drawn for the dark theme, so it needs no dimming. */
+html.dark-mode img.theme-dark,
+html.dark-mode .theme-dark img {
+    filter: none !important;
+}
+
 /* MARK: Print */
 @media print {
     /* A fixed header repeats on every printed page and covers its first

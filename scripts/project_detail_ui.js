@@ -76,9 +76,18 @@
     if (index >= galleryItems.length) index = 0;
     currentIndex = index;
     const item = galleryItems[currentIndex];
-    lightbox.querySelector("img").src = item.src;
+    lightbox.querySelector("img").src = shownImage(item.images).src;
     lightbox.querySelector("figcaption").textContent = item.caption || "";
     lightbox.classList.add("show");
+  }
+
+  // A picture with a dark twin comes as two images, one of them hidden by the theme.
+  function shownImage(images) {
+    return (
+      images.find(function (img) {
+        return img.getClientRects().length > 0;
+      }) || images[0]
+    );
   }
 
   function initGallery() {
@@ -86,16 +95,18 @@
     if (!g) return;
     let idx = 0;
     g.querySelectorAll("figure").forEach(function (fig) {
-      const img = fig.querySelector(".thumb img") || fig.querySelector("img");
-      if (!img) return;
+      const images = Array.from(fig.querySelectorAll("img"));
+      if (!images.length) return;
       const capEl = fig.querySelector("figcaption");
       const i = idx;
       galleryItems.push({
-        src: img.src,
+        images: images,
         caption: capEl ? capEl.textContent.trim() : "",
       });
-      img.addEventListener("click", function () {
-        showLightbox(i);
+      images.forEach(function (img) {
+        img.addEventListener("click", function () {
+          showLightbox(i);
+        });
       });
       idx += 1;
     });

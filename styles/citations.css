@@ -560,6 +560,10 @@ html.dark-mode .highlight-media {
     border-bottom-color: rgba(255, 255, 255, 0.12);
 }
 
+html.dark-mode .highlight-media.has-dark {
+    background: #262624;
+}
+
 html.dark-mode .highlight-media img {
     filter: brightness(0.93);
 }

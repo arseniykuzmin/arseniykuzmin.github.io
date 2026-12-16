@@ -49,15 +49,23 @@
 {% for h in paper_highlights %}
 {% set pub = h.pub %}
             <article class="paper-card highlight-card" style="--badge-hue: {{ pub.badge_hue }}">
-                <a class="highlight-media" href="{{ (h.full.url or h.image) | e }}"{% if h.tall_full %} data-figure-tall="{{ h.tall_full.url | e }}"{% endif %} data-figure aria-label="Enlarge the figures: {{ pub.title | clean_publication_title | e }}">
+                <a class="highlight-media{% if h.dark_media %} has-dark{% endif %}" href="{{ (h.full.url or h.image) | e }}"{% if h.tall_full %} data-figure-tall="{{ h.tall_full.url | e }}"{% endif %}{% if h.dark_full %} data-figure-dark="{{ h.dark_full.url | e }}"{% endif %}{% if h.dark_tall_full %} data-figure-dark-tall="{{ h.dark_tall_full.url | e }}"{% endif %} data-figure aria-label="Enlarge the figures: {{ pub.title | clean_publication_title | e }}">
 {% if h.media %}
-                    <picture>
+                    <picture{% if h.dark_media %} class="theme-light"{% endif %}>
 {% if h.tall_media %}
                         <source media="(max-width: 680px)" srcset="{{ h.tall_media.url }}" type="image/webp" width="{{ h.tall_media.width }}" height="{{ h.tall_media.height }}">
 {% endif %}
                         <source srcset="{{ h.media.url }}" type="image/webp">
                         <img src="{{ h.image | e }}" alt="{{ h.alt | e }}" loading="lazy" decoding="async" width="{{ h.media.width }}" height="{{ h.media.height }}">
                     </picture>
+{% if h.dark_media %}
+                    <picture class="theme-dark">
+{% if h.dark_tall_media %}
+                        <source media="(max-width: 680px)" srcset="{{ h.dark_tall_media.url }}" type="image/webp" width="{{ h.dark_tall_media.width }}" height="{{ h.dark_tall_media.height }}">
+{% endif %}
+                        <img src="{{ h.dark_media.url }}" alt="{{ h.alt | e }}" loading="lazy" decoding="async" width="{{ h.dark_media.width }}" height="{{ h.dark_media.height }}">
+                    </picture>
+{% endif %}
 {% else %}
                     <img src="{{ h.image | e }}" alt="{{ h.alt | e }}" loading="lazy" decoding="async">
 {% endif %}

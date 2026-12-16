@@ -275,6 +275,24 @@ def source_path_for_site_asset(src: str) -> Path | None:
     return path
 
 
+def dark_twin(src: Path) -> Path | None:
+    """The picture for the dark theme, if one was drawn: x.jpg -> x-dark.jpg, x-tall.jpg -> x-dark-tall.jpg."""
+    stem = src.stem.removesuffix("-tall")
+    twin = src.with_name(f"{stem}-dark{src.stem[len(stem):]}{src.suffix}")
+    return twin if twin.is_file() else None
+
+
+def themed_img(light: str, dark: str | None, attrs: str, loading: str = "") -> str:
+    """One <img>, or a light and a dark one. The stylesheet hides the one that does not fit the theme, and
+    a hidden lazy image is never fetched, so a pair is always lazy."""
+    if not dark:
+        return f'<img src="{esc_attr(light)}" {attrs}{loading}>'
+    return "".join(
+        f'<img class="theme-{theme}" src="{esc_attr(src)}" {attrs} loading="lazy">'
+        for theme, src in (("light", light), ("dark", dark))
+    )
+
+
 def fit_size(width: int, height: int, max_width: int, max_height: int | None = None) -> tuple[int, int]:
     max_height = max_height or max_width
     scale = min(max_width / width, max_height / height, 1)
@@ -328,6 +346,11 @@ def build_project_card_media(projects: list[dict]) -> dict[str, dict]:
             continue
         optimized = save_optimized_image(src, f"project-cards/{slug}.webp", max_width=960, quality=84)
         if optimized:
+            twin = dark_twin(src)
+            if twin:
+                optimized["dark"] = save_optimized_image(
+                    twin, f"project-cards/{slug}-dark.webp", max_width=960, quality=84
+                )
             out[str(slug)] = optimized
     return out
 
@@ -401,6 +424,10 @@ def build_paper_highlights(highlights: list[dict], publications: list[dict], pro
             rel = f"paper-highlights/{src.stem}"
             item["media"] = save_optimized_image(src, f"{rel}.webp", max_width=960, quality=82) or {}
             item["full"] = save_optimized_image(src, f"{rel}-full.webp", max_width=1600, quality=86) or {}
+            twin = dark_twin(src)
+            if twin:
+                item["dark_media"] = save_optimized_image(twin, f"{rel}-dark.webp", max_width=960, quality=82)
+                item["dark_full"] = save_optimized_image(twin, f"{rel}-dark-full.webp", max_width=1600, quality=86)
             tall = src.with_name(f"{src.stem}-tall{src.suffix}")
             if tall.is_file():
                 item["tall_media"] = (
@@ -410,6 +437,14 @@ def build_paper_highlights(highlights: list[dict], publications: list[dict], pro
                     save_optimized_image(tall, f"{rel}-tall-full.webp", max_width=1000, max_height=1500, quality=86)
                     or {}
                 )
+                twin = dark_twin(tall)
+                if twin:
+                    item["dark_tall_media"] = save_optimized_image(
+                        twin, f"{rel}-dark-tall.webp", max_width=720, max_height=1100, quality=82
+                    )
+                    item["dark_tall_full"] = save_optimized_image(
+                        twin, f"{rel}-dark-tall-full.webp", max_width=1000, max_height=1500, quality=86
+                    )
         out.append(item)
     return out
 
@@ -682,9 +717,11 @@ def build_project_container_html(
         w_h = ""
         if wh:
             w_h = f' width="{esc_attr(wh["width"])}" height="{esc_attr(wh["height"])}"'
-        fig_inner = (
-            f'<img src="{esc_attr(hero_src)}" alt="{esc_attr(hero_alt)}" '
-            f'decoding="async" fetchpriority="high"{w_h}>'
+        hero_dark = hero_media.get("dark") if use_optimized_hero else None
+        fig_inner = themed_img(
+            hero_src,
+            hero_dark["url"] if hero_dark else None,
+            f'alt="{esc_attr(hero_alt)}" decoding="async" fetchpriority="high"{w_h}',
         )
         cap = fm.get("hero_caption")
         if cap:
@@ -710,10 +747,11 @@ def build_project_container_html(
                 w_h = f' width="{esc_attr(wh["width"])}" height="{esc_attr(wh["height"])}"'
             cap = item.get("caption")
             cap_h = f"<figcaption>{esc_text(cap)}</figcaption>" if cap else ""
-            parts.append(
-                f'<figure><div class="thumb"><img src="{esc_attr(src)}" alt="" '
-                f'loading="lazy" decoding="async"{w_h}></div>{cap_h}</figure>'
-            )
+            src_path = source_path_for_site_asset(item.get("src", ""))
+            twin = dark_twin(src_path) if src_path else None
+            dark = site_asset_url(twin.relative_to(ROOT).as_posix()) if twin else None
+            img = themed_img(src, dark, f'alt="" decoding="async"{w_h}', ' loading="lazy"')
+            parts.append(f'<figure><div class="thumb">{img}</div>{cap_h}</figure>')
         parts.append("</div>")
 
     body_html = "".join(parts)
