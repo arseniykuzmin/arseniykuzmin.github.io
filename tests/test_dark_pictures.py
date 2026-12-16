@@ -7,7 +7,7 @@ import unittest
 
 from PIL import Image
 
-from cvsite.builder import ROOT, dark_twin, themed_img
+from cvsite.builder import ROOT, dark_twin, md_to_html_fragment, themed_img
 
 
 class DarkPicturesTest(unittest.TestCase):
@@ -44,6 +44,14 @@ class DarkPicturesTest(unittest.TestCase):
         pair = themed_img("a.jpg", "a-dark.jpg", 'alt=""')
         self.assertEqual(pair.count('loading="lazy"'), 2)
         self.assertIn('class="theme-dark" src="a-dark.jpg"', pair)
+
+    def test_a_picture_in_the_text_brings_its_twin(self) -> None:
+        src = "/projects/carbon-impurity-flow-lhd/line-of-sight.jpg"
+        html = md_to_html_fragment(f'![alt]({src} "Caption")', {})
+        self.assertEqual(html.count("<img"), 2)
+        self.assertEqual(html.count('class="theme-light"'), 1)
+        self.assertIn("line-of-sight-dark.jpg", html)
+        self.assertEqual(html.count("<figcaption>"), 1)
 
 
 if __name__ == "__main__":

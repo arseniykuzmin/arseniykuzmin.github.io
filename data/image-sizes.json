@@ -214,5 +214,9 @@
   "projects/fulcher-alpha-analizer/boltzmann-d2-lhd.png": {
     "width": 1600,
     "height": 1200
+  },
+  "projects/carbon-impurity-flow-lhd/line-of-sight.jpg": {
+    "width": 1600,
+    "height": 1000
   }
 }

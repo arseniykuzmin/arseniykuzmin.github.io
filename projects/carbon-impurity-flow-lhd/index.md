@@ -49,6 +49,15 @@ deuterium and faster flow in the thick stochastic layer, but only
 qualitatively. Synthetic spectra from the simulation give Doppler shifts about
 an order of magnitude smaller than the measured ones.
 
+Where the spectrometer looks matters here. Its straight line of sight enters
+the plasma edge through the left divertor leg and leaves through the right
+one. In the simulation carbon runs away from the spectrometer in the left leg
+and toward it in the right leg, so the two Doppler shifts nearly cancel. That
+is only part of the answer: the left leg alone would give 6 km/s, against the
+measured 27.
+
+![Left: three cuts of the twisted LHD plasma, crossed by the spectrometer's straight line of sight at points 1, 2 and 3. Right: with the cuts turned upright, the same points lie on a curve from the left divertor leg to the right one.](/projects/carbon-impurity-flow-lhd/line-of-sight.jpg "The plasma turns by 5° for every degree around the machine. With all cuts turned upright, as in the 2018 paper, the straight line becomes a curve. Right: the lower end of the plasma, enlarged. In the simulation carbon runs away from the spectrometer at 1 and toward it at 3.")
+
 ## Seeing the edge in 3D
 
 In parallel, colleagues at NIFS built a multi-channel fiber-array

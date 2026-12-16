@@ -4,6 +4,7 @@ Static site generator: render dist/* from Jinja2 templates + JSON/Markdown data.
 """
 from __future__ import annotations
 
+import copy
 import html
 import json
 import re
@@ -704,6 +705,13 @@ def md_to_html_fragment(md: str, sizes: dict) -> str:
             new_img["width"] = wh["width"]
             new_img["height"] = wh["height"]
         fig.append(new_img)
+        src_path = source_path_for_site_asset(raw_src)
+        twin = dark_twin(src_path) if src_path else None
+        if twin:
+            dark_img = copy.copy(new_img)
+            dark_img["src"] = site_asset_url(twin.relative_to(ROOT).as_posix())
+            new_img["class"], dark_img["class"] = "theme-light", "theme-dark"
+            fig.append(dark_img)
         title = img.get("title")
         if title:
             fc = soup.new_tag("figcaption")
