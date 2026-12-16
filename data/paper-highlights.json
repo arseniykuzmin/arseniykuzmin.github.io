@@ -2,15 +2,15 @@
   {
     "doi": "10.48550/arXiv.2612.23638",
     "image": "/img/papers/arxiv2026-bno-films.jpg",
-    "alt": "Drawing of a nickel plate, half bare and half coated with a thin film. Hydrogen gas gets through the coated half no worse than through bare nickel, but 56–75 times less of the hydrogen that a plasma drives in comes out behind the film.",
+    "alt": "Drawing of a nickel plate, half bare and half coated with a thin film. Hydrogen gas gets through the coated half no worse than through bare nickel, but a plasma adds 56–75 times less behind the film.",
     "era": "Kyoto",
     "project": "pihti-setup",
-    "takeaway": "A micrometre-thick B-N-O film on nickel lets hydrogen gas permeate as before, yet cuts the flux added by a plasma 56–75 times, 390 s after ignition. Overlapping grains would do this: gas passes between them, plasma particles land on them."
+    "takeaway": "A micrometre-thick B-N-O film on nickel lets hydrogen gas permeate as before, yet cuts the flux added by a plasma 56–75 times after 390 s, and 17–22 times at its peak. Overlapping grains would do this: gas passes between them, plasma particles land on them."
   },
   {
     "doi": "10.1016/j.fusengdes.2023.113462",
     "image": "/img/papers/fed2023-flux-probe.jpg",
-    "alt": "Drawing of a proposed probe head with a hot metal foil that takes hydrogen atoms and ions, and a pin that takes only ions. Subtracting one from the other leaves the atoms.",
+    "alt": "Drawing of a proposed probe head with a hot metal foil, through which hydrogen from both atoms and ions passes, and a pin that takes only ions.",
     "era": "Kyoto",
     "project": "pihti-setup",
     "takeaway": "A proposed probe head joins a membrane probe and a Langmuir probe to measure both atomic and ionic hydrogen flux, from 10¹⁶ to beyond 10²⁰ H m⁻² s⁻¹. Cleaning the membrane with argon plasma and calibrating it by spectroscopy were tested in the laboratory."
@@ -18,7 +18,7 @@
   {
     "doi": "10.1016/j.nme.2020.100872",
     "image": "/img/papers/nme2021-radial-atomic-flux.jpg",
-    "alt": "Drawing: ions and atoms hit the radiation shield from the plasma side. Behind it no ions are found, but neutral atoms still reach a probe, at 6% of the hydrogen flux in front.",
+    "alt": "Drawing: ions and atoms hit the radiation shield from the plasma side. Behind it no ions are found, but neutral atoms still reach a probe, at 6% of the atomic flux in front.",
     "era": "QUEST",
     "project": "quest-permeation-experiments",
     "takeaway": "Behind the plasma-facing components of QUEST, hydrogen arrives as atoms while the ion flux is negligible. The atomic flux there is about 6% of that just in front."
@@ -26,18 +26,18 @@
   {
     "doi": "10.1016/j.nme.2018.11.009",
     "image": "/img/papers/nme2018-lhd-impurity-flow.jpg",
-    "alt": "Drawing of the twisted ring of LHD plasma and two lanes, to scale: carbon ions at its edge were measured at 27 km/s, the simulation gives 2.8 km/s, ten times too slow.",
+    "alt": "Drawing of the twisted ring of LHD plasma and two lanes, to scale: in its divertor legs the spectrometer sees carbon ions move at 27 km/s. The same view of the simulation gives 2.8 km/s, because opposite flows cancel.",
     "era": "LHD",
     "project": "carbon-impurity-flow-lhd",
-    "takeaway": "Carbon impurities flow at tens of km/s in the divertor legs of LHD, three times faster in the thick stochastic layer. EMC3-EIRENE reproduces the trends, but the measured flow is ten times faster."
+    "takeaway": "Carbon impurities flow at tens of km/s in the divertor legs of LHD, three times faster in the thick stochastic layer. EMC3-EIRENE reproduces the trends, but its Doppler shift is about ten times too small: seen from the spectrometer, the simulated flows in the two legs cancel."
   },
   {
     "doi": "10.1016/j.nme.2017.03.027",
     "image": "/img/papers/nme2017-atomic-ion-flux.jpg",
-    "alt": "Drawing of an unconfined plasma column and a confined plasma ring in the same vessel. With the ring, the top gets 12 times less hydrogen and the bottom 4 times less, while the side wall gets a similar amount.",
+    "alt": "Drawing of an unconfined plasma column and a confined plasma ring in the same vessel. The column hits the top and bottom plates. The ring mostly hits the centre column, and the top plate gets about 10 times less hydrogen, the bottom plate 4 times less.",
     "era": "QUEST",
     "project": "quest-permeation-experiments",
-    "takeaway": "A confined plasma sends the top and bottom plates of QUEST 4–12 times less hydrogen than an unconfined one, and the side wall a similar amount. Behind the plasma-facing components the flux stays nearly constant, about 2 × 10¹⁸ H s⁻¹ m⁻²."
+    "takeaway": "An unconfined plasma in QUEST hits the top and bottom plates. A confined one mostly hits the centre column and sends the plates about 10 and 4 times less hydrogen. In the unconfined plasma, the flux behind the plasma-facing components stays nearly constant, about 2 × 10¹⁸ H s⁻¹ m⁻²."
   },
   {
     "doi": "10.1016/j.vacuum.2016.04.025",
@@ -50,10 +50,10 @@
   {
     "doi": "10.1016/j.jnucmat.2014.12.092",
     "image": "/img/papers/jnm2015-quest-balance.jpg",
-    "alt": "Drawing: while the plasma runs, the metal wall keeps 70–80% of the injected hydrogen and the pump takes the rest. When the plasma stops, a burst of hydrogen comes back out.",
+    "alt": "Drawing: while the plasma runs, the metal wall keeps up to 80% of the injected hydrogen and the pump takes the rest. When the plasma stops, a burst of hydrogen comes back out.",
     "era": "QUEST",
     "project": "quest-permeation-experiments",
-    "takeaway": "In discharges up to 820 s long, the all-metal wall of QUEST retains 70–80% of the injected hydrogen. Permeation probes measure the retention flux directly, to check the global balance."
+    "takeaway": "In discharges up to 820 s long, the all-metal wall of QUEST can keep 70–80% of the injected hydrogen, until a burst comes back when the plasma stops. Permeation probes count about four times more going in: most of it leaves again during the discharge."
   },
   {
     "doi": "10.1016/j.jnucmat.2013.01.211",
@@ -61,7 +61,7 @@
     "alt": "Drawing of two carbon films. The one grown three times more slowly holds 33 hydrogen atoms per 100 carbon atoms instead of 5. Nearly half of them come from gas left in the vacuum, not from the plasma.",
     "era": "MEPhI",
     "project": "deposition-device",
-    "takeaway": "Carbon films grown in four devices, from laboratory stands to Tore Supra, trap more hydrogen the slower they grow. Half or more of that hydrogen comes from the residual gas."
+    "takeaway": "Carbon films from four devices, from laboratory stands to Tore Supra, trap more hydrogen the slower they grow in each device. In a plasma accelerator, three times slower growth took 5 hydrogen atoms per 100 carbon atoms to 33. About half or more of the hydrogen comes from the residual gas."
   },
   {
     "doi": "10.1016/j.jnucmat.2010.10.054",
@@ -69,7 +69,7 @@
     "alt": "Drawing of two competing processes: deuterium ions strip a carbon wall and the oxygen leaves with it, while other ions knock oxygen deeper. 100 eV ions push it in a little, and stripping 500 nm cleans the wall in 200 minutes. 400 eV ions push it deep, and cleaning strips 1000 nm in 90 minutes.",
     "era": "MEPhI · PhD",
     "project": "oxygen-removal-graphite-wall",
-    "takeaway": "Glow discharge cleaning removes oxygen from graphite once about 2 nm is sputtered. Carbon fibre composite needs 500–1000 nm, because fast deuterium ions drive the oxygen into the bulk."
+    "takeaway": "Glow discharge cleaning removes oxygen from pyrolytic graphite once about 2 nm is sputtered. Carbon fibre composite, shown here, needs 500–1000 nm, because fast deuterium ions drive the oxygen into the bulk."
   },
   {
     "doi": "10.1016/j.jnucmat.2009.01.118",
@@ -77,7 +77,7 @@
     "alt": "Drawing: fast 1000 eV ions break carbon sheets and hydrogen is trapped in the damage. Slow 10 eV ions break nothing, yet a tenth as much hydrogen still gets in and stays.",
     "era": "MEPhI · PhD",
     "project": "hydrogen-retention-tore-supra",
-    "takeaway": "Carbon fibre composite and graphite trap deuterium even under 10 eV ions and electrons. At equal fluence, a lower ion flux traps more deuterium and forms more CD₄."
+    "takeaway": "Carbon fibre composite traps deuterium even under ions too slow to break it: at 10 eV, a tenth as much as at 1000 eV. The paper proposes that slow ions activate surface sites, which split gas molecules and let them in. At equal dose, a lower ion flux traps more."
   },
   {
     "doi": "10.21517/0202-3822-2009-32-3-30-34",
@@ -85,6 +85,6 @@
     "alt": "Drawing of the Tore Supra tokamak and one of its wall tiles cut open, with a depth scale. 95% of the fusion fuel sits in the skin, and 5% went deep: slices from as far as 9 mm all hold some.",
     "era": "MEPhI · Master's",
     "project": "hydrogen-retention-tore-supra",
-    "takeaway": "In Tore Supra tiles after several campaigns, most hydrogen sits in the deposits and the top surface layer, but some diffuses millimetres deep into the graphite."
+    "takeaway": "In Tore Supra tiles after several campaigns, most deuterium sits in the deposits and the top surface layer, but about 5% diffused millimetres deep into the graphite."
   }
 ]
