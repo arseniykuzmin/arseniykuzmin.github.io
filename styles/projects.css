@@ -24,6 +24,10 @@
     text-transform: uppercase;
 }
 
+.project-group {
+    scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
 .project-group + .project-group {
     margin-top: clamp(30px, 5vw, 48px);
 }
@@ -64,7 +68,6 @@
     display: grid;
     grid-template-rows: auto 1fr;
     min-height: 100%;
-    scroll-margin-top: 96px;
     overflow: hidden;
     color: inherit;
     text-decoration: none;

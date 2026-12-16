@@ -20,7 +20,7 @@
 {% endblock %}
 
 {% block content %}
-        <div class="rail-page has-years">
+        <div class="rail-page">
             <h1 class="visually-hidden">Publications</h1>
             <aside class="page-rail" id="page-rail" aria-label="Find papers" data-noun="papers" data-rest="in all {{ publications | length }} papers">
                 <div class="rail-box">
@@ -45,11 +45,7 @@
                         </li>
                     </ul>
                 </nav>
-                <nav class="rail-box rail-years" aria-labelledby="rail-years">
-                    <p class="rail-label" id="rail-years">Go to a year</p>
-                    <div class="rail-years-grid" data-year-bar></div>
-                </nav>
-                <a class="rail-download" href="data/ArseniyKuzmin.bib" download="ArseniyKuzmin.bib">BibTeX file &darr;</a>
+{% include "partials/rail_years.html" %}
             </aside>
 {% set pill_text = "Find papers" %}
 {% include "partials/rail_controls.html" %}
@@ -67,7 +63,7 @@ if (/^#paper-/.test(location.hash) || /[?&]view=(all|corresponding)\b/.test(loca
         <section class="citations highlight-grid" aria-label="Highlighted papers">
 {% for h in paper_highlights %}
 {% set pub = h.pub %}
-            <article class="paper-card highlight-card" data-paper="{{ pub.anchor_id | e }}" style="--badge-hue: {{ pub.badge_hue }}">
+            <article class="paper-card highlight-card" data-years="{{ pub.year | e }}" data-paper="{{ pub.anchor_id | e }}" style="--badge-hue: {{ pub.badge_hue }}">
                 <a class="highlight-media{% if h.dark_media %} has-dark{% endif %}" href="{{ (h.full.url or h.image) | e }}"{% if h.tall_full %} data-figure-tall="{{ h.tall_full.url | e }}"{% endif %}{% if h.dark_full %} data-figure-dark="{{ h.dark_full.url | e }}"{% endif %}{% if h.dark_tall_full %} data-figure-dark-tall="{{ h.dark_tall_full.url | e }}"{% endif %} data-figure aria-label="Enlarge the figures: {{ pub.title | clean_publication_title | e }}">
 {% if h.media %}
                     <picture{% if h.dark_media %} class="theme-light"{% endif %}>
@@ -140,6 +136,7 @@ if (/^#paper-/.test(location.hash) || /[?&]view=(all|corresponding)\b/.test(loca
 {{ citation_item(pub) }}
 {% endfor %}
         </div>
+        <p class="list-end"><a href="data/ArseniyKuzmin.bib" download="ArseniyKuzmin.bib">All {{ publications | length }} papers as a BibTeX file</a></p>
             </div>
             <nav class="year-bar" aria-label="Go to a year" data-year-bar></nav>
         </div>

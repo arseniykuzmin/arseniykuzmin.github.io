@@ -7,7 +7,7 @@
 .paper-grid {
     display: grid;
     /* auto-fill: a search with one hit keeps a card-sized card. */
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
     gap: 14px;
     padding-top: 0;
 }
@@ -26,7 +26,6 @@
     border: 1px solid #ded8cf;
     border-radius: 8px;
     box-shadow: 0 8px 18px rgba(60, 47, 38, 0.1);
-    scroll-margin-top: calc(var(--header-height) + 12px);
     transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
@@ -39,16 +38,6 @@
     outline: 3px solid rgba(140, 12, 12, 0.28);
     outline-offset: 3px;
     box-shadow: 0 18px 42px rgba(140, 12, 12, 0.24);
-}
-
-.paper-card.is-year-target {
-    border-color: rgba(140, 12, 12, 0.75);
-    box-shadow: 0 0 0 2px rgba(140, 12, 12, 0.35);
-}
-
-html.dark-mode .citations .paper-card.is-year-target {
-    border-color: #ff9a9a;
-    box-shadow: 0 0 0 2px rgba(255, 154, 154, 0.4);
 }
 
 .paper-card-top {
@@ -270,16 +259,27 @@ html.dark-mode .citations .paper-link:hover {
     background: #403b33;
 }
 
-/* A little narrower than on Conferences, to keep the columns beside the years. */
-.has-years .paper-grid,
-.has-years .highlight-grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
-}
-
 /* The Highlights or the list: html[data-papers] is set before the cards are drawn. */
 html[data-papers="list"] #highlights,
-html:not([data-papers="list"]) #highlights ~ #citations {
+html:not([data-papers="list"]) #highlights ~ :is(#citations, .list-end),
+.paper-card[hidden] {
     display: none;
+}
+
+.list-end {
+    margin: 22px 2px 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13.5px;
+}
+
+.list-end a,
+html.dark-mode .list-end a {
+    color: #6f665b;
+    text-underline-offset: 3px;
+}
+
+html.dark-mode .list-end a {
+    color: #b3ab9d;
 }
 
 #citations:focus {
@@ -324,7 +324,7 @@ html.dark-mode .set-line a {
 
 .highlight-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
     gap: 16px;
 }
 

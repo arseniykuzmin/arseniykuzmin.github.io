@@ -232,6 +232,7 @@ function renderPublications() {
         var card = document.createElement('article');
         card.className = 'paper-card publication-card';
         card.id = publicationAnchorId(publication);
+        card.setAttribute('data-years', publication.year);
         card.style.setProperty('--badge-hue', publication.badge_hue || badgeHue(code));
 
         var top = document.createElement('div');

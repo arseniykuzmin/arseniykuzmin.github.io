@@ -71,9 +71,6 @@ var PageRail = (function () {
         onClear: function (reset) {
             clear.addEventListener('click', reset);
         },
-        press: function (button, on) {
-            button.setAttribute('aria-pressed', on ? 'true' : 'false');
-        },
         // A changed list starts at its top, not at the old scroll depth.
         toTop: function () {
             if (window.scrollY > 0) window.scrollTo(0, 0);

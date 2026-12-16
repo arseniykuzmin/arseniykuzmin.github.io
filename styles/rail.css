@@ -13,6 +13,7 @@
     --rail-on: #7f352f;
     --rail-on-ink: #fff8f4;
     --rail-accent: #8c0c0c;
+    --rail-ring: rgba(140, 12, 12, 0.35);
     --rail-count: #8c0c0c;
 }
 
@@ -27,6 +28,7 @@ html.dark-mode .rail-page {
     --rail-on: #70312d;
     --rail-on-ink: #fff3ed;
     --rail-accent: #ff9a9a;
+    --rail-ring: rgba(255, 154, 154, 0.4);
     --rail-count: #e8c66e;
 }
 
@@ -122,7 +124,6 @@ html.dark-mode .rail-page {
     font-weight: 400;
 }
 
-.rail-button,
 .rail-clear {
     box-sizing: border-box;
     color: var(--rail-ink);
@@ -145,85 +146,8 @@ html.dark-mode .rail-page {
     visibility: hidden;
 }
 
-.rail-button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-    min-height: 34px;
-    padding: 4px 11px;
-    text-align: left;
-}
-
-.rail-button + .rail-button {
-    margin-top: 6px;
-}
-
-.rail-button-count {
-    color: var(--rail-muted);
-    font-size: 12.5px;
-}
-
-.rail-button:hover,
 .rail-clear:hover {
     background: var(--rail-press-hover);
-}
-
-.rail-button[aria-pressed="true"],
-.rail-switch button[aria-pressed="true"] {
-    color: var(--rail-on-ink);
-    background: var(--rail-on);
-    border-color: var(--rail-on);
-}
-
-.rail-button[aria-pressed="true"] .rail-button-count {
-    color: inherit;
-}
-
-/* Two choices, one of them always on. */
-.rail-switch {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
-    padding: 2px;
-    background: var(--rail-press);
-    border: 1px solid var(--rail-line);
-    border-radius: 8px;
-}
-
-.rail-switch button {
-    min-height: 30px;
-    padding: 0 6px;
-    color: var(--rail-ink);
-    background: transparent;
-    border: 0;
-    border-radius: 6px;
-    font: inherit;
-    font-size: 13.5px;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.rail-switch button[aria-pressed="false"]:hover {
-    background: var(--rail-press-hover);
-}
-
-.rail-download {
-    display: inline-block;
-    margin: 14px 0 0 2px;
-    color: var(--rail-accent);
-    font-size: 13.5px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-html.dark-mode .rail-download {
-    color: var(--rail-accent);
-}
-
-.rail-download:hover {
-    text-decoration: underline;
 }
 
 /* One list with one choice in it; a narrower set stands under the wider one. */
@@ -336,7 +260,7 @@ html.dark-mode .rail-places a[aria-current] {
     display: none;
 }
 
-.rail-page :is(button, input, .rail-download, .rail-places a, .rail-sets a):focus-visible,
+.rail-page :is(button, input, .rail-places a, .rail-sets a):focus-visible,
 .rail-pill:focus-visible {
     outline: 2px solid var(--rail-accent, #8c0c0c);
     outline-offset: 2px;
@@ -374,7 +298,7 @@ html.dark-mode .rail-places a[aria-current] {
 
 .rail-years-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(7, 1fr);
     gap: 4px;
     margin: 0 -6px -4px;
 }
@@ -384,6 +308,16 @@ html.dark-mode .rail-places a[aria-current] {
     padding: 0;
     border-radius: 6px;
     font-size: 15px;
+}
+
+/* The cards of the year just chosen, for a few seconds. */
+.rail-main [data-years] {
+    scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+.rail-main [data-years].is-year-target {
+    border-color: var(--rail-accent);
+    box-shadow: 0 0 0 2px var(--rail-ring);
 }
 
 .rail-years.is-idle,
@@ -417,7 +351,7 @@ html.dark-mode .rail-places a[aria-current] {
     .rail-page {
         --rail-frame: min(1560px, 100vw - 56px);
         display: grid;
-        grid-template-columns: 220px minmax(0, 1fr);
+        grid-template-columns: 220px minmax(0, 1fr) 48px;
         column-gap: 28px;
         margin-inline: calc(50% - var(--rail-frame) / 2);
     }
@@ -431,10 +365,6 @@ html.dark-mode .rail-places a[aria-current] {
         max-height: calc(100vh - var(--header-height) - 24px);
         overflow-y: auto;
         scrollbar-width: thin;
-    }
-
-    .rail-page.has-years {
-        grid-template-columns: 220px minmax(0, 1fr) 48px;
     }
 
     .rail-years {
@@ -549,12 +479,6 @@ html.dark-mode .rail-places a[aria-current] {
     .rail-find {
         height: 44px;
         font-size: 16px;
-    }
-
-    .rail-button,
-    .rail-switch button {
-        min-height: 42px;
-        font-size: 15px;
     }
 
     .rail-clear {

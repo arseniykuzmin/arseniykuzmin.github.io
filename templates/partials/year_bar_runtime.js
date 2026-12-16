@@ -1,6 +1,7 @@
 // The year bar: a map of the cards on the page, beside them on wide screens and
 // in the sheet below 1120px. It never moves or folds; scrolling only lights the
-// years on screen. Call YearBar.draw() whenever other cards are shown.
+// years on screen. A card says its years in data-years: "2018" or "2019 2026".
+// Call YearBar.draw() whenever other cards are shown.
 var YearBar = (function () {
     var bars = document.querySelectorAll('[data-year-bar]');
     var header = document.querySelector('.site-header');
@@ -15,28 +16,38 @@ var YearBar = (function () {
         });
     }
 
+    // The first card of a section brings the section's heading with it.
+    function landing(element) {
+        var section = element.closest('[data-year-section]');
+        if (!section) return element;
+        var first = cards.filter(function (card) { return section.contains(card.element); })[0].element;
+        return first.offsetTop === element.offsetTop ? section : element;
+    }
+
     function goTo(year) {
-        var ofYear = cards.filter(function (card) { return card.year === year; });
+        var ofYear = cards.filter(function (card) { return card.from <= year && year <= card.to; });
         var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         unmark();
         ofYear.forEach(function (card) {
             card.element.classList.add('is-year-target');
         });
         markTimer = setTimeout(unmark, 3500);
-        ofYear[0].element.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+        landing(ofYear[0].element).scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
     }
 
     function light() {
         var top = header.getBoundingClientRect().bottom;
-        var seen = {};
         waiting = false;
-        cards.forEach(function (card) {
+        var seen = cards.filter(function (card) {
             var box = card.element.getBoundingClientRect();
-            if (box.bottom - 60 > top && box.top + 60 < window.innerHeight) seen[card.year] = true;
+            return box.bottom - 60 > top && box.top + 60 < window.innerHeight;
         });
         bars.forEach(function (bar) {
             bar.querySelectorAll('button').forEach(function (button) {
-                button.toggleAttribute('data-on-screen', Boolean(seen[button.textContent]));
+                var year = Number(button.textContent);
+                button.toggleAttribute('data-on-screen', seen.some(function (card) {
+                    return card.from <= year && year <= card.to;
+                }));
             });
         });
     }
@@ -52,7 +63,7 @@ var YearBar = (function () {
             var button = event.target.closest('button');
             if (!button) return;
             PageRail.close();
-            goTo(button.textContent);
+            goTo(Number(button.textContent));
         });
     });
     window.addEventListener('scroll', lightSoon, { passive: true });
@@ -63,12 +74,16 @@ var YearBar = (function () {
             var years = [];
             unmark();
             cards = [];
-            document.querySelectorAll('.rail-main .paper-card').forEach(function (element) {
-                var year = element.querySelector('.paper-year');
-                if (!year || !element.getClientRects().length) return;
-                cards.push({ element: element, year: year.textContent.trim() });
-                if (years.indexOf(cards[cards.length - 1].year) === -1) years.push(cards[cards.length - 1].year);
+            document.querySelectorAll('.rail-main [data-years]').forEach(function (element) {
+                if (!element.getClientRects().length) return;
+                var span = element.getAttribute('data-years').split(' ').map(Number);
+                var card = { element: element, from: span[0], to: span[span.length - 1] };
+                cards.push(card);
+                for (var year = card.from; year <= card.to; year++) {
+                    if (years.indexOf(year) === -1) years.push(year);
+                }
             });
+            years.sort(function (a, b) { return b - a; });
             bars.forEach(function (bar) {
                 bar.textContent = '';
                 bar.style.setProperty('--years', years.length);

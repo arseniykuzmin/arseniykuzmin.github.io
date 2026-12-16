@@ -391,6 +391,7 @@ def group_projects(projects: list[dict], places: list[dict]) -> list[dict]:
         if period:
             start, end = period
             item["period_short"] = f"{start}–present" if end is None else (f"{start}" if end == start else f"{start}–{end}")
+            item["first_year"], item["last_year"] = start, end or date.today().year
             item["_sort"] = (0 if end is None else 1, -(end or start), -start, index)
         else:
             item["period_short"] = ""
@@ -580,6 +581,12 @@ def transform_authors_py(authors: str | None) -> Markup:
         name_parts = [x.strip() for x in normalized.split(", ")]
         out.append(author_name_span(initials_name(name_parts), "kuzmin" in author.lower()))
     return Markup(", ".join(out))
+
+
+def list_authors(authors: str | None) -> Markup:
+    """Names written as "A. Kuzmin, M. Hasuo": the site owner's marked, none broken across lines."""
+    names = [name.strip() for name in str(authors or "").split(",") if name.strip()]
+    return Markup(", ".join(author_name_span(name, "kuzmin" in name.lower()) for name in names))
 
 
 def parse_month_year(value: str | None) -> tuple[int, int] | None:
@@ -809,6 +816,7 @@ def make_env() -> Environment:
         autoescape=select_autoescape(["html", "xml"]),
     )
     env.filters["transform_authors"] = transform_authors_py
+    env.filters["list_authors"] = list_authors
     env.filters["clean_publication_title"] = clean_publication_title
     env.filters["experience_duration"] = experience_duration
     env.globals["asset_url"] = asset_url
@@ -827,6 +835,39 @@ def copy_file(src: Path, dst: Path) -> None:
     shutil.copy2(src, dst)
 
 
+BIB_PRIVATE_FIELDS = {"aknotes", "abstracttex", "hyphenation", "opturl", "peerreview"}
+BIB_PRIVATE_KEYWORDS = {"featured", "first", "japanese", "noreview"}
+
+
+def public_bibtex(text: str) -> str:
+    """The BibTeX file offered for download: the working copy without its private tags, newest first.
+
+    Its header counts the papers and carries no date, so it cannot go out of date.
+    """
+    entries = []
+    for kind, key, body in re.findall(r"(?ms)^@(\w+)\{([^,]+),\n(.*?)^\}", text):
+        fields: list[list[str]] = []
+        depth = 0
+        for line in body.splitlines():
+            start = re.match(r"\s*([\w-]+)\s*=\s*", line) if depth == 0 else None
+            if start:
+                fields.append([start.group(1).lower(), line[start.end() :]])
+            elif fields:
+                fields[-1][1] += " " + line.strip()
+            depth += line.count("{") - line.count("}")
+        values = {name: value.strip().rstrip(",") for name, value in fields if name not in BIB_PRIVATE_FIELDS}
+        words = [word.strip() for word in values.pop("keywords", "").strip("{}").split(",")]
+        words = [word for word in words if word and word.lower() not in BIB_PRIVATE_KEYWORDS]
+        if words:
+            values["keywords"] = "{" + ", ".join(words) + "}"
+        lines = "".join(f"  {name} = {value},\n" for name, value in values.items())
+        entries.append((int(values["year"].strip("{}")), f"@{kind}{{{key},\n{lines}}}\n"))
+    entries.sort(key=lambda entry: -entry[0])
+    years = f"{entries[-1][0]}-{entries[0][0]}"
+    head = f"% Arseniy Kuzmin: {len(entries)} publications, {years}\n% {SITE_URL}/publications.html\n\n"
+    return head + "\n".join(entry for _, entry in entries)
+
+
 def copy_static_assets() -> None:
     for dirname in STATIC_DIRS:
         shutil.copytree(ROOT / dirname, DIST / dirname)
@@ -834,7 +875,10 @@ def copy_static_assets() -> None:
     for filename in ROOT_STATIC_FILES:
         copy_file(ROOT / filename, DIST / filename)
 
-    copy_file(DATA / "mypapers.bib", DIST / "data" / "ArseniyKuzmin.bib")
+    write(
+        DIST / "data" / "ArseniyKuzmin.bib",
+        public_bibtex((DATA / "mypapers.bib").read_text(encoding="utf-8")),
+    )
 
     for filename in SCRIPT_FILES:
         copy_file(ROOT / "scripts" / filename, DIST / "scripts" / filename)
@@ -940,7 +984,6 @@ def main() -> None:
         DIST / "conferences.html",
         env.get_template("pages/conferences.html").render(
             **render_ctx("conferences.html", nav_active="conferences"),
-            conferences=conferences,
             conferences_sorted=conf_sorted,
             share=share_meta(
                 f"{name}: Conferences",

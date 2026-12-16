@@ -1,6 +1,6 @@
 [
 {
-        "authors": "A. Kuzmin,A.  Ajrapetov, L. Begrambekov, P. Shigin",
+        "authors": "A. Kuzmin, A. Ajrapetov, L. Begrambekov, P. Shigin",
         "title": "Investigation of hydrogen isotope trapping and retention in Tore Supra tiles",
         "conference": {
             "name": "International Conference “Interaction between hydrogen isotopes and structural materials” (IHISM 2008)",
@@ -111,7 +111,7 @@
         "presentation": "poster presentation"
     },
     {
-        "authors": "A. Kuzmin, M. Kobayashi, T. Nakano, G. Kawamura, M. Hasuob, K. Fujiib, T. Morisaki",
+        "authors": "A. Kuzmin, M. Kobayashi, T. Nakano, G. Kawamura, M. Hasuo, K. Fujii, T. Morisaki",
         "title": "Measurements of the impurity flow velocity and temperature in a wide plasma parameter range for Deuterium and Hydrogen plasmas in the divertor legs of the stochastic layer in LHD",
         "conference": {
             "name": "23rd International Conference on Plasma Surface Interactions in Controlled Fusion Devices (PSI-23)",
@@ -122,7 +122,7 @@
         "presentation": "poster presentation"
     },
     {
-        "authors": "A. Kuzmin, M. Kobayashi, T. Nakanoa, G. Kawamura, M. Hasuob, K. Fujiib, T. Morisaki",
+        "authors": "A. Kuzmin, M. Kobayashi, T. Nakano, G. Kawamura, M. Hasuo, K. Fujii, T. Morisaki",
         "title": "Helium and carbon collisional-radiative model for evaluation of plasma parameters in stochastic layer of LHD",
         "conference": {
             "name": "27th international Toki conference & 13th Asia Pacific Plasma Theory Conference (ITC-27 & APPTC2018)",
@@ -133,7 +133,7 @@
         "presentation": "poster presentation"
     },
     {
-        "authors": "A. Kuzmin, M. Kobayashi, T. Nakanoa, G. Kawamura, M. Hasuob, K. Fujiib, T. Morisaki",
+        "authors": "A. Kuzmin, M. Kobayashi, T. Nakano, G. Kawamura, M. Hasuo, K. Fujii, T. Morisaki",
         "title": "Ro-vibrational population distribution in the ground state of hydrogen and deuterium molecules in LHD peripheral plasma deduced from emission spectroscopy",
         "conference": {
             "name": "29th international Toki conference (ITC-29)",
@@ -199,7 +199,7 @@
         "date": "22-24 November 2024"
     },
     "presentation": "oral presentation",
-    "authors":  "A. Kuzmin,J. Hayashi, T. Hashizuka, T. Shikama,M. Hasuo"
+    "authors":  "A. Kuzmin, J. Hayashi, T. Hashizuka, T. Shikama, M. Hasuo"
   },
 
    {

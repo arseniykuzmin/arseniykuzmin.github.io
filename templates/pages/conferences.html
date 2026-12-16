@@ -22,7 +22,7 @@
 {% block content %}
         <div class="rail-page">
             <h1 class="visually-hidden">International Conferences</h1>
-            <aside class="page-rail" id="page-rail" aria-label="Find and order" data-noun="conferences">
+            <aside class="page-rail" id="page-rail" aria-label="Find conferences" data-noun="conferences">
                 <div class="rail-box">
                     <label class="rail-label" for="conferenceFilter">Find</label>
                     <input type="search" id="conferenceFilter" class="rail-find" placeholder="Title, meeting, city…" autocomplete="off">
@@ -31,13 +31,7 @@
                         <button class="rail-clear is-idle" type="button" data-rail-clear>Clear</button>
                     </div>
                 </div>
-                <div class="rail-box">
-                    <p class="rail-label" id="rail-order">Order</p>
-                    <div class="rail-switch" role="group" aria-labelledby="rail-order">
-                        <button type="button" data-order="newest" aria-pressed="true">Newest</button>
-                        <button type="button" data-order="oldest" aria-pressed="false">Oldest</button>
-                    </div>
-                </div>
+{% include "partials/rail_years.html" %}
             </aside>
 {% set pill_text = "Find" %}
 {% include "partials/rail_controls.html" %}
@@ -50,14 +44,14 @@
 {% endfor %}
         </div>
             </div>
+            <nav class="year-bar" aria-label="Go to a year" data-year-bar></nav>
         </div>
 {% endblock %}
 
 {% block body_scripts_bottom %}
-    <script type="application/json" id="embed-conferences">{{ conferences | tojson }}</script>
     <script>
-window.__CONFERENCES_DATA__ = JSON.parse(document.getElementById('embed-conferences').textContent);
 {% include "partials/rail_runtime.js" %}
+{% include "partials/year_bar_runtime.js" %}
 {% include "partials/conferences_runtime.js" %}
     </script>
 {% endblock %}

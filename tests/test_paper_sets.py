@@ -32,6 +32,10 @@ class PaperSetsTest(unittest.TestCase):
         for pub in load_json("publications.json"):
             self.assertNotRegex(pub["authors"], r"[\\{}]", pub["title"])
 
+    def test_conference_authors_are_separated(self) -> None:
+        for conf in load_json("conferences.json"):
+            self.assertNotRegex(conf["authors"], r",\S|  ", conf["title"])
+
 
 if __name__ == "__main__":
     unittest.main()

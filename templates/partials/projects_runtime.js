@@ -33,6 +33,7 @@
             shown += here;
         });
         PageRail.status(shown, total, text !== '');
+        YearBar.draw();
         markPlace();
     }
 

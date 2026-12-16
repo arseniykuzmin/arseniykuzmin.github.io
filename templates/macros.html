@@ -44,13 +44,13 @@
 {% endmacro %}
 
 {% macro conference_item(conf) %}
-            <article class="paper-card conference-card" style="--badge-hue: {{ conf.conference.badge_hue }}">
+            <article class="paper-card conference-card" data-years="{{ conf.conference.year | e }}" style="--badge-hue: {{ conf.conference.badge_hue }}">
                 <div class="paper-card-top">
                     <span class="venue-badge">{{ conf.conference.abbr | e }}</span>
                     <span class="paper-year">{{ conf.conference.year | e }}</span>
                 </div>
                 <h2 class="paper-title">{{ conf.title | e }}</h2>
-                <div class="authors">{{ conf.authors | e }}</div>
+                <div class="authors">{{ conf.authors | list_authors }}</div>
                 <div class="paper-meta">
                     <span>{{ conf.conference.name | e }}</span>
                     <span>📍 {{ conf.conference.location | e }}</span>

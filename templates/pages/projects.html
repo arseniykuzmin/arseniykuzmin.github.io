@@ -28,7 +28,7 @@
 {% block content %}
         <div class="rail-page">
             <h1 class="visually-hidden">Projects</h1>
-            <aside class="page-rail" id="page-rail" aria-label="Find and places" data-noun="projects">
+            <aside class="page-rail" id="page-rail" aria-label="Find projects" data-noun="projects">
                 <div class="rail-box">
                     <label class="rail-label" for="projectFilter">Find</label>
                     <input type="search" id="projectFilter" class="rail-find" placeholder="Device, method…" autocomplete="off">
@@ -45,6 +45,7 @@
 {% endfor %}
                     </ul>
                 </nav>
+{% include "partials/rail_years.html" %}
             </aside>
 {% set pill_text = "Find & places" %}
 {% include "partials/rail_controls.html" %}
@@ -54,14 +55,14 @@
 
 {% set counter = namespace(n=0) %}
 {% for group in project_groups %}
-            <section class="project-group" aria-labelledby="place-{{ group.key }}">
+            <section class="project-group" data-year-section aria-labelledby="place-{{ group.key }}">
                 <h2 class="project-group-title" id="place-{{ group.key }}">{{ group.label | e }}{% if group.years %} <span class="project-group-years">{{ group.years | e }}</span>{% endif %}</h2>
                 <div class="grid-container">
 {% for p in group.projects %}
 {% set counter.n = counter.n + 1 %}
 {% set image_loading = "eager" if counter.n <= 4 else "lazy" %}
 {% set image_priority = "high" if counter.n <= 4 else "auto" %}
-                <article class="grid-item" id="{{ p.slug }}">
+                <article class="grid-item" id="{{ p.slug }}"{% if p.first_year %} data-years="{{ p.first_year }} {{ p.last_year }}"{% endif %}>
                     <a class="project-card-cover" href="projects/{{ p.slug }}/" aria-label="Open project: {{ p.title | e }}"></a>
                     <figure class="project-card-media">
 {% set card_media = project_card_media.get(p.slug) if project_card_media else none %}
@@ -99,12 +100,14 @@
 {% endfor %}
         </section>
             </div>
+            <nav class="year-bar" aria-label="Go to a year" data-year-bar></nav>
         </div>
 {% endblock %}
 
 {% block body_scripts_bottom %}
     <script>
 {% include "partials/rail_runtime.js" %}
+{% include "partials/year_bar_runtime.js" %}
 {% include "partials/projects_runtime.js" %}
     </script>
 {% endblock %}
