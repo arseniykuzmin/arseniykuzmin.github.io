@@ -74,7 +74,7 @@
 
 {% if newest %}
         <section class="home-section" aria-labelledby="newest-title">
-            <h2 id="newest-title">Papers, each in one picture <a class="home-more" href="publications.html">See all {{ drawn_count }}</a></h2>
+            <h2 id="newest-title">Selected papers in pictures <a class="home-more" href="publications.html?view=all">All {{ paper_count }} papers</a></h2>
             <a class="home-paper" href="publications.html">
                 <span class="home-card-picture is-wide">{{ themed({"url": newest.media.url, "width": newest.media.width, "height": newest.media.height, "dark": newest.dark_media}, newest.alt) }}</span>
                 <span class="home-card-picture is-tall">{{ themed({"url": newest.tall_media.url, "width": newest.tall_media.width, "height": newest.tall_media.height, "dark": newest.dark_tall_media}, newest.alt) }}</span>
