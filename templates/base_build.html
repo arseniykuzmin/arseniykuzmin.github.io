@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 
 <head>
     <script>
@@ -18,16 +18,25 @@
         })();
     </script>
     <style>html{background-color:#fff}html.dark-mode{background-color:#1c1c1c}</style>
+    <script>window.UI_TEXT = {{ ui_js | tojson }};</script>
     {% if base_href %}<base href="{{ base_href }}">{% endif %}
     <meta charset="UTF-8">
     <title>{% block head_title %}{% endblock %}</title>
     {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
     {% if alternate_url %}<link rel="alternate" href="{{ alternate_url }}">{% endif %}
+{% for language in languages %}
+    <link rel="alternate" hreflang="{{ language.code }}" href="{{ language.url }}">
+{%- endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ languages[0].url }}">
 {% if share %}
     {# No og:url: the canonical link names the page, and og:url would drop ?view=all from shared links. #}
     <meta name="description" content="{{ share.description | e }}">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Arseniy Kuzmin">
+    <meta property="og:site_name" content="{{ owner.name | e }}">
+    <meta property="og:locale" content="{{ locale }}">
+{% for language in languages if not language.current %}
+    <meta property="og:locale:alternate" content="{{ language.locale }}">
+{%- endfor %}
     <meta property="og:title" content="{{ share.title | e }}">
     <meta property="og:description" content="{{ share.description | e }}">
     <meta property="og:image" content="{{ share.image.url | e }}">
@@ -45,7 +54,7 @@
 </head>
 
 <body>
-<a class="skip-link" href="{{ page_path }}#content">Skip to content</a>
+<a class="skip-link" href="{{ page_path }}#content">{{ t('skip_link') }}</a>
 {% block body_scripts_top %}{% endblock %}
 {% block navbar %}{% endblock %}
 {% block chrome %}

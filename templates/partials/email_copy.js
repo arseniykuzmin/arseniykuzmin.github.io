@@ -11,7 +11,7 @@
             var note = document.getElementById(button.getAttribute('data-copy-note') || '');
 
             function markCopied() {
-                if (note) note.textContent = 'Copied: ' + text;
+                if (note) note.textContent = ((window.UI_TEXT && window.UI_TEXT.copied) || 'Copied: {text}').replace('{text}', text);
                 button.dataset.copied = 'true';
                 window.setTimeout(function () {
                     delete button.dataset.copied;

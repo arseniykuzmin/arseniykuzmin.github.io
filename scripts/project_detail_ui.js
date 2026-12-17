@@ -1,4 +1,15 @@
 (function () {
+  // A word in the page's language, from window.UI_TEXT (base_build.html), or the English one.
+  function uiWord(key, english) {
+    return (window.UI_TEXT && window.UI_TEXT[key]) || english;
+  }
+
+  function attrWord(key, english) {
+    return String(uiWord(key, english)).replace(/[&<>"]/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+    });
+  }
+
   const galleryItems = [];
   let currentIndex = 0;
   let opener = null;
@@ -7,15 +18,15 @@
   lightbox.id = "imgLightbox";
   lightbox.setAttribute("role", "dialog");
   lightbox.setAttribute("aria-modal", "true");
-  lightbox.setAttribute("aria-label", "Enlarged picture");
+  lightbox.setAttribute("aria-label", uiWord("lightbox_label", "Enlarged picture"));
   lightbox.innerHTML =
-    '<button class="nav prev" type="button" aria-label="Previous image">&#10094;</button>' +
+    '<button class="nav prev" type="button" aria-label="' + attrWord("lightbox_prev", "Previous image") + '">&#10094;</button>' +
     "<figure>" +
     '<img alt="">' +
     "<figcaption></figcaption>" +
     "</figure>" +
-    '<button class="nav next" type="button" aria-label="Next image">&#10095;</button>' +
-    '<button class="close" type="button" aria-label="Close">&times;</button>';
+    '<button class="nav next" type="button" aria-label="' + attrWord("lightbox_next", "Next image") + '">&#10095;</button>' +
+    '<button class="close" type="button" aria-label="' + attrWord("close", "Close") + '">&times;</button>';
   let isSwiping = false;
   let touchStartX = 0;
 
@@ -172,13 +183,13 @@
         window.clearInterval(timer);
         timer = 0;
         row.classList.remove("is-playing");
-        button.setAttribute("aria-label", "Play");
+        button.setAttribute("aria-label", uiWord("play", "Play"));
       }
 
       function play() {
         if (Number(slider.value) === last) show(1);
         row.classList.add("is-playing");
-        button.setAttribute("aria-label", "Pause");
+        button.setAttribute("aria-label", uiWord("pause", "Pause"));
         timer = window.setInterval(function () {
           show(Number(slider.value) + 1);
           if (Number(slider.value) === last) stop();

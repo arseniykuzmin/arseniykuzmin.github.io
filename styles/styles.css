@@ -151,6 +151,115 @@ html.dark-mode .skip-link:focus {
     align-items: center;
 }
 
+/* MARK: Language: one button with the current language; its list opens below it. */
+.nav-lang {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.lang-menu > summary {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 8px;
+    color: #615b54;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    list-style: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.lang-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.lang-menu > summary::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    margin-left: 2px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    opacity: 0.6;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.lang-menu[open] > summary::after {
+    transform: translateY(1px) rotate(-135deg);
+}
+
+.lang-menu > summary:hover,
+.lang-menu[open] > summary {
+    color: var(--accent);
+}
+
+.lang-globe {
+    flex: none;
+    width: 17px;
+    height: 17px;
+}
+
+.lang-current-name {
+    display: none;
+}
+
+.lang-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 2;
+    min-width: 150px;
+    margin: 0;
+    padding: 6px 0;
+    list-style: none;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.nav-menu .lang-list a {
+    display: block;
+    padding: 8px 16px;
+    font-size: 15px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 0;
+}
+
+.nav-menu .lang-list a[aria-current] {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* The page's name is in the menu or on the picture; the words stay for screen readers. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* MARK: Japanese: Georgia and Arial have no kana or kanji, so those come from the reader's system,
+   a Mincho beside the serif and a Gothic beside the sans. Headings break between phrases. */
+html:lang(ja) body {
+    font-family: Georgia, "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif;
+    line-break: strict;
+}
+
+html:lang(ja) :is(h1, h2, h3, strong) {
+    word-break: auto-phrase;
+}
+
 /* Hamburger toggle — hidden on desktop */
 .nav-toggle {
     display: none;
@@ -274,7 +383,76 @@ html.dark-mode .skip-link:focus {
     }
 
     .nav-menu.is-open {
-        max-height: 70vh;
+        max-height: 80vh;
+    }
+
+    /* In the phone menu the language is one more row, and its list opens in place. */
+    .nav-lang {
+        display: block;
+    }
+
+    .lang-menu > summary {
+        position: relative;
+        gap: 14px;
+        padding: 14px 44px 14px 23px;
+        color: var(--nav-ink);
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-size: 18px;
+        letter-spacing: 0;
+        border-radius: 0;
+    }
+
+    .lang-menu > summary::after {
+        position: absolute;
+        top: 50%;
+        right: 22px;
+        width: 7px;
+        height: 7px;
+        margin: 0;
+        border-width: 2px;
+        opacity: 0.45;
+        transform: translateY(-75%) rotate(45deg);
+    }
+
+    .lang-menu[open] > summary::after {
+        transform: translateY(-25%) rotate(-135deg);
+    }
+
+    .lang-globe {
+        width: 24px;
+        height: 24px;
+        opacity: 0.85;
+    }
+
+    .lang-current-short {
+        display: none;
+    }
+
+    .lang-current-name {
+        display: inline;
+    }
+
+    .lang-list {
+        position: static;
+        min-width: 0;
+        padding: 0 0 6px;
+        background: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .nav-menu .lang-list li {
+        border-top: 0;
+    }
+
+    .nav-menu .lang-list a {
+        padding: 10px 20px 10px 58px;
+        font-size: 17px;
+    }
+
+    .nav-menu .lang-list a::after {
+        content: none;
     }
 
     /* Icon, then word: all the words stand in one column, the theme button's too. */
@@ -660,6 +838,33 @@ html.dark-mode .nav-menu a.is-active {
 
 html.dark-mode .nav-menu a.is-active {
     border-left-color: #ff9a9a;
+}
+
+html.dark-mode .lang-menu > summary {
+    color: #cfc8bd;
+}
+
+html.dark-mode .lang-menu > summary:hover,
+html.dark-mode .lang-menu[open] > summary,
+html.dark-mode .nav-menu .lang-list a[aria-current] {
+    color: #ff9a9a;
+}
+
+html.dark-mode .lang-list {
+    background-color: #2a2a2a;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 760px) {
+    html.dark-mode .lang-menu > summary {
+        color: #e0e0e0;
+    }
+
+    html.dark-mode .lang-list {
+        background: none;
+        box-shadow: none;
+    }
 }
 
 @media (max-width: 760px) {

@@ -1,7 +1,7 @@
 {% extends "base_build.html" %}
 {# The landing page: who, what, proof, then doors to the rest. Words live in data/about.json under "landing". #}
 
-{% block head_title %}Arseniy Kuzmin: experimental physicist, Kyoto University{% endblock %}
+{% block head_title %}{{ t('title_home', name=about.name) }}{% endblock %}
 
 {% block head_extra %}
     <link rel="stylesheet" href="{{ asset_url('styles/home.css') }}">
@@ -29,12 +29,12 @@
         <main class="home">
         <section class="home-hero" aria-labelledby="home-title">
             <div class="home-words">
-                <p class="home-kicker"><span class="home-name"><b>{{ about.name | e }}</b>, </span>{{ about.landing.role | e }}</p>
+                <p class="home-kicker"><span class="home-name"><b>{{ about.name | e }}</b>{{ t('name_sep') }}</span>{{ about.landing.role | e }}</p>
                 <h1 id="home-title">{{ about.landing.headline | e }}</h1>
                 <p class="home-lead">{{ about.landing.lead | e }}</p>
                 <p class="home-actions">
-                    <a class="home-button is-main" href="#work">See the work</a>
-                    <a class="home-button" href="cv.html">CV</a>
+                    <a class="home-button is-main" href="{{ page_path }}#work">{{ t('home_see_work') }}</a>
+                    <a class="home-button" href="cv.html">{{ t('nav_cv') }}</a>
                     <a class="home-button has-icon" href="https://github.com/queezz" title="GitHub" target="_blank" rel="noopener noreferrer"><img src="img/github.svg" alt="" width="24" height="24"><span>GitHub</span></a>
                     <a class="home-button has-icon" title="Google Scholar" href="https://scholar.google.co.jp/citations?user=pGPepnYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><img src="img/google-scholar.svg" alt="" width="24" height="24"><span>Google Scholar</span></a>
                 </p>
@@ -43,7 +43,7 @@
         </section>
 
         <section class="home-section" id="work" aria-labelledby="work-title">
-            <h2 id="work-title">What I do <a class="home-more" href="projects.html">All {{ project_count }} projects</a></h2>
+            <h2 id="work-title">{{ t('home_what_i_do') }} <a class="home-more" href="projects.html">{{ t('home_all_projects', n=project_count) }}</a></h2>
             <a class="home-card home-feature" href="{{ feature.href }}">
                 <span class="home-feature-pictures">
                     <img class="home-feature-photo" src="{{ feature.photo.url }}" alt="{{ feature.photo_alt | e }}" width="{{ feature.photo.width }}" height="{{ feature.photo.height }}" decoding="async">
@@ -57,10 +57,11 @@
             <div class="home-cards">
 {% for card in landing_cards %}
 {% if card.linked_text %}
-                {# Several projects in one card: the picture leads to the first, each name to its own. #}
+                {# Several projects in one card: no link covers it. The picture leads to the project it shows,
+                   each name in the words to its own; the picture's link repeats the first, so it is skipped by
+                   keyboard and screen reader. #}
                 <div class="home-card has-links">
-                    <a class="home-card-cover" href="{{ card.href }}" aria-label="{{ card.title | e }}"></a>
-                    <span class="home-card-picture">{{ themed(card.media, card.alt) }}</span>
+                    <a class="home-card-picture" href="{{ card.href }}" tabindex="-1" aria-hidden="true">{{ themed(card.media, card.alt) }}</a>
                     <span class="home-card-words">
                         <strong>{{ card.title | e }}</strong>
                         <span>{{ card.linked_text }}</span>
@@ -77,21 +78,21 @@
 {% endif %}
 {% endfor %}
             </div>
-            <p class="home-tools"><img src="img/github.svg" alt="" width="24" height="24"><span>Open on GitHub:
+            <p class="home-tools"><img src="img/github.svg" alt="" width="24" height="24"><span>{{ t('home_open_on_github') }}
 {% for tool in about.landing.tools %}
-                <a href="projects/{{ tool.project }}/">{{ tool.name | e }}</a>{{ "," if not loop.last else "." }}
+                <a href="projects/{{ tool.project }}/">{{ tool.name | e }}</a>{{ t('list_sep') if not loop.last else t('list_end') }}
 {% endfor %}
             </span></p>
         </section>
 
 {% if newest %}
         <section class="home-section" aria-labelledby="newest-title">
-            <h2 id="newest-title">Selected papers in pictures <span class="home-mores"><a class="home-more" href="publications.html">Highlights</a><a class="home-more" href="publications.html?view=all">All {{ paper_count }} papers</a></span></h2>
+            <h2 id="newest-title">{{ t('home_selected_papers') }} <span class="home-mores"><a class="home-more" href="publications.html">{{ t('home_highlights') }}</a><a class="home-more" href="publications.html?view=all">{{ t('home_all_papers', n=paper_count) }}</a></span></h2>
             <a class="home-paper" href="publications.html">
                 <span class="home-card-picture is-wide">{{ themed({"url": newest.media.url, "width": newest.media.width, "height": newest.media.height, "dark": newest.dark_media}, newest.alt) }}</span>
                 <span class="home-card-picture is-tall">{{ themed({"url": newest.tall_media.url, "width": newest.tall_media.width, "height": newest.tall_media.height, "dark": newest.dark_tall_media}, newest.alt) }}</span>
                 <span class="home-card-words">
-                    <span class="home-paper-venue"><b>Newest:</b> {{ newest.pub.venue_abbr | e }} {{ newest.pub.year }}{% if newest.project == feature.project %}, measured with PIHTI{% endif %}</span>
+                    <span class="home-paper-venue"><b>{{ t('home_newest') }}</b> {{ newest.pub.venue_abbr | e }} {{ newest.pub.year }}{% if newest.project == feature.project %}{{ t('list_sep') }}{{ '' if lang == 'ja' else ' ' }}{{ t('home_measured_with_pihti') }}{% endif %}</span>
                     <strong>{{ newest.pub.title | clean_publication_title | e }}</strong>
                     <span>{{ newest.takeaway | e }}</span>
                 </span>
@@ -100,21 +101,21 @@
 {% for h in landing_papers %}
                 <a class="home-card" href="publications.html#card-{{ h.pub.anchor_id }}">
                     <span class="home-card-picture">{{ themed({"url": h.tall_media.url, "width": h.tall_media.width, "height": h.tall_media.height, "dark": h.dark_tall_media}, h.alt) }}</span>
-                    <span class="home-card-words"><strong>{{ h.era | e }}, {{ h.pub.year }}</strong></span>
+                    <span class="home-card-words"><strong>{{ h.era | e }}{{ t('name_sep') }}{{ h.pub.year }}</strong></span>
                 </a>
 {% endfor %}
             </div>
         </section>
 {% endif %}
 
-        <nav class="home-section home-doors" aria-label="All the work">
+        <nav class="home-section home-doors" aria-label="{{ t('home_all_the_work') }}">
 {% for door in doors %}
             <a class="home-door" href="{{ door.href }}"><strong>{{ door.count }}</strong> <span>{{ door.label | e }}</span><small>{{ door.note | e }}</small></a>
 {% endfor %}
         </nav>
 
         <section class="home-section" aria-labelledby="path-title">
-            <h2 id="path-title">Where I have worked <a class="home-more" href="cv.html">Full CV</a></h2>
+            <h2 id="path-title">{{ t('home_where_worked') }} <a class="home-more" href="cv.html">{{ t('home_full_cv') }}</a></h2>
             <ol class="home-path">
 {% for stop in career_path %}
                 <li{% if loop.last %} class="is-now"{% endif %}><span class="home-path-years">{{ stop.years }}</span><strong>{{ stop.name | e }}</strong><span>{{ stop.city | e }}</span></li>
@@ -125,7 +126,7 @@
         <section class="home-section home-contact" aria-labelledby="contact-title">
             <h2 id="contact-title">{{ about.landing.contact_title | e }}</h2>
             <p>{{ about.landing.contact | e }}
-                <span class="email-hint"><button class="email-user-copy" type="button" data-copy-text="{{ about.email_user | e }}" aria-label="Copy email username">{{ about.email_user | e }}</button> {{ about.email_domain_hint | e }}</span></p>
+                <span class="email-hint"><button class="email-user-copy" type="button" data-copy-text="{{ about.email_user | e }}" aria-label="{{ t('copy_email_user') }}">{{ about.email_user | e }}</button> {{ about.email_domain_hint | e }}</span></p>
         </section>
         </main>
 {% endblock %}

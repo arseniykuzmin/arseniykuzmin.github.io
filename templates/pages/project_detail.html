@@ -1,6 +1,6 @@
 {% extends "base_build.html" %}
 
-{% block head_title %}{{ project.title | e }} | Arseniy Kuzmin{% endblock %}
+{% block head_title %}{{ t('title_project', title=project.title, name=owner.name) }}{% endblock %}
 
 {% block head_extra %}
     <meta name="viewport" content="width=device-width" />
@@ -17,11 +17,11 @@
 
 {% block content %}
     <section class="project-detail-page">
-        <button class="project-details-button" type="button" data-project-drawer-open aria-controls="projectDetailsDrawer" aria-expanded="false">Details</button>
+        <button class="project-details-button" type="button" data-project-drawer-open aria-controls="projectDetailsDrawer" aria-expanded="false">{{ t('project_details_button') }}</button>
         <div class="project-shell">
             <aside class="project-rail project-rail--left">
-                <a class="rail-back" href="projects.html#{{ current_slug }}">&larr; All projects</a>
-                <nav aria-label="Projects">
+                <a class="rail-back" href="projects.html#{{ current_slug }}">{{ t('project_all_back') }}</a>
+                <nav aria-label="{{ t('project_nav_label') }}">
                     <ul class="rail-project-list">
 {% for p in projects_nav %}
                         <li><a href="projects/{{ p.slug }}/"{% if p.slug == current_slug %} class="is-active" aria-current="page"{% endif %}>{{ p.title | e }}</a></li>
@@ -32,19 +32,19 @@
 
             <main class="project-main">
                 <div class="project-mobile-actions">
-                    <a href="projects.html#{{ current_slug }}" class="back-link back-link--mobile">&larr; Projects</a>
+                    <a href="projects.html#{{ current_slug }}" class="back-link back-link--mobile">{{ t('project_back') }}</a>
                 </div>
                 <div id="projectContainer" class="project-content">{{ project_body }}</div>
 {% if project.related_papers or project.patents or project_meta.links %}
                 {# The desktop rail shows the same; below 1120px it is hidden in the Details sheet. #}
                 <section class="project-end" aria-labelledby="project-end-title">
-                    <h2 class="project-section-title" id="project-end-title">Papers and links</h2>
+                    <h2 class="project-section-title" id="project-end-title">{{ t('project_papers_links') }}</h2>
                     <ul>
 {% for paper in project.related_papers %}
                         <li><a href="{{ paper.href | e }}">{{ paper.title | clean_publication_title | e }}</a> <small>{{ paper.short_label | e }}</small></li>
 {% endfor %}
 {% for patent in project.patents %}
-                        <li><a href="{{ patent.url | e }}" target="_blank" rel="noopener noreferrer">Patent {{ patent.label | e }} &#8599;</a></li>
+                        <li><a href="{{ patent.url | e }}" target="_blank" rel="noopener noreferrer">{{ t('patent_short', label=patent.label) }} &#8599;</a></li>
 {% endfor %}
 {% for link in project_meta.links %}
                         <li><a href="{{ link.url | e }}" target="_blank" rel="noopener noreferrer">{{ link.label | e }} &#8599;</a></li>
@@ -52,7 +52,7 @@
                     </ul>
                 </section>
 {% endif %}
-                <nav class="project-next" aria-label="More projects">
+                <nav class="project-next" aria-label="{{ t('project_more') }}">
                     <a class="project-next-card" href="projects/{{ next_project.slug }}/">
                         <span class="project-next-picture">
 {% for theme, media in (("light", next_project.media), ("dark", next_project.media.dark)) if media %}
@@ -60,29 +60,29 @@
 {% endfor %}
                         </span>
                         <span class="project-next-words">
-                            <small>Next project</small>
+                            <small>{{ t('project_next') }}</small>
                             <strong>{{ next_project.title | e }}</strong>
                             <span>{{ next_project.summary | e }}</span>
                         </span>
                     </a>
-                    <a class="project-next-all" href="projects.html#{{ current_slug }}">All {{ projects_nav | length }} projects</a>
+                    <a class="project-next-all" href="projects.html#{{ current_slug }}">{{ t('project_all', n=projects_nav | length) }}</a>
                 </nav>
             </main>
 
             <aside class="project-rail project-rail--right">
                 <div class="rail-card">
-                    <p class="rail-card-label">Category</p>
-                    <p class="rail-card-value">{{ project.category | default("Selected work") | e }}</p>
+                    <p class="rail-card-label">{{ t('project_category') }}</p>
+                    <p class="rail-card-value">{{ project.category or t('selected_work') }}</p>
                 </div>
 {% if project_meta.period or project_meta.lab or project_meta.links %}
                 <div class="rail-card rail-card--meta">
-                    <p class="rail-card-label">Details</p>
+                    <p class="rail-card-label">{{ t('project_details') }}</p>
 {% if project_meta.period %}
-                    <p class="rail-card-label">Period</p>
+                    <p class="rail-card-label">{{ t('project_period') }}</p>
                     <p class="rail-card-value">{{ project_meta.period | e }}</p>
 {% endif %}
 {% if project_meta.lab %}
-                    <p class="rail-card-label">Lab</p>
+                    <p class="rail-card-label">{{ t('project_lab') }}</p>
                     <p class="rail-card-value">{{ project_meta.lab | e }}</p>
 {% endif %}
 {% if project_meta.links %}
@@ -96,11 +96,11 @@
 {% endif %}
 {% if project.patents %}
                 <div class="rail-card rail-card--patents">
-                    <p class="rail-card-label">Patent</p>
+                    <p class="rail-card-label">{{ t('project_patent') }}</p>
                     <div class="rail-paper-list">
 {% for patent in project.patents %}
                         <div class="rail-paper-item">
-                            <a href="{{ patent.url | e }}" target="_blank" rel="noopener noreferrer" title="Patent: {{ patent.label | e }}">{{ patent.label | e }} &#8599;</a>
+                            <a href="{{ patent.url | e }}" target="_blank" rel="noopener noreferrer" title="{{ t('patent_named', label=patent.label) }}">{{ patent.label | e }} &#8599;</a>
                         </div>
 {% endfor %}
                     </div>
@@ -108,7 +108,7 @@
 {% endif %}
 {% if project.related_papers %}
                 <div class="rail-card rail-card--papers">
-                    <p class="rail-card-label">Published work</p>
+                    <p class="rail-card-label">{{ t('project_published') }}</p>
                     <div class="rail-paper-list">
 {% for paper in project.related_papers %}
                         <div class="rail-paper-item">
@@ -122,8 +122,8 @@
                 </div>
 {% endif %}
 {% if outline %}
-                <nav class="rail-outline" aria-label="On this page">
-                    <p class="rail-outline-title">On this page</p>
+                <nav class="rail-outline" aria-label="{{ t('project_on_page') }}">
+                    <p class="rail-outline-title">{{ t('project_on_page') }}</p>
                     <ul>
 {% for h in outline %}
                         <li class="lvl-{{ h.level }}"><a href="projects/{{ current_slug }}/#{{ h.id }}">{{ h.text | e }}</a></li>
@@ -135,25 +135,25 @@
         </div>
 
         <div class="project-drawer" id="projectDetailsDrawer" aria-hidden="true">
-            <button class="project-drawer-backdrop" type="button" data-project-drawer-close aria-label="Close project details"></button>
+            <button class="project-drawer-backdrop" type="button" data-project-drawer-close aria-label="{{ t('project_details_close') }}"></button>
             <aside class="project-drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="projectDetailsTitle" tabindex="-1">
                 <div class="project-drawer-header">
-                    <h2 id="projectDetailsTitle">Project Details</h2>
-                    <button class="project-drawer-close" type="button" data-project-drawer-close aria-label="Close project details">&times;</button>
+                    <h2 id="projectDetailsTitle">{{ t('project_details_title') }}</h2>
+                    <button class="project-drawer-close" type="button" data-project-drawer-close aria-label="{{ t('project_details_close') }}">&times;</button>
                 </div>
                 <div class="rail-card">
-                    <p class="rail-card-label">Category</p>
-                    <p class="rail-card-value">{{ project.category | default("Selected work") | e }}</p>
+                    <p class="rail-card-label">{{ t('project_category') }}</p>
+                    <p class="rail-card-value">{{ project.category or t('selected_work') }}</p>
                 </div>
 {% if project_meta.period or project_meta.lab or project_meta.links %}
                 <div class="rail-card rail-card--meta">
-                    <p class="rail-card-label">Details</p>
+                    <p class="rail-card-label">{{ t('project_details') }}</p>
 {% if project_meta.period %}
-                    <p class="rail-card-label">Period</p>
+                    <p class="rail-card-label">{{ t('project_period') }}</p>
                     <p class="rail-card-value">{{ project_meta.period | e }}</p>
 {% endif %}
 {% if project_meta.lab %}
-                    <p class="rail-card-label">Lab</p>
+                    <p class="rail-card-label">{{ t('project_lab') }}</p>
                     <p class="rail-card-value">{{ project_meta.lab | e }}</p>
 {% endif %}
 {% if project_meta.links %}
@@ -167,11 +167,11 @@
 {% endif %}
 {% if project.patents %}
                 <div class="rail-card rail-card--patents">
-                    <p class="rail-card-label">Patent</p>
+                    <p class="rail-card-label">{{ t('project_patent') }}</p>
                     <div class="rail-paper-list">
 {% for patent in project.patents %}
                         <div class="rail-paper-item">
-                            <a href="{{ patent.url | e }}" target="_blank" rel="noopener noreferrer" title="Patent: {{ patent.label | e }}">{{ patent.label | e }} &#8599;</a>
+                            <a href="{{ patent.url | e }}" target="_blank" rel="noopener noreferrer" title="{{ t('patent_named', label=patent.label) }}">{{ patent.label | e }} &#8599;</a>
                         </div>
 {% endfor %}
                     </div>
@@ -179,7 +179,7 @@
 {% endif %}
 {% if project.related_papers %}
                 <div class="rail-card rail-card--papers">
-                    <p class="rail-card-label">Published work</p>
+                    <p class="rail-card-label">{{ t('project_published') }}</p>
                     <div class="rail-paper-list">
 {% for paper in project.related_papers %}
                         <div class="rail-paper-item">
@@ -193,8 +193,8 @@
                 </div>
 {% endif %}
 {% if outline %}
-                <nav class="rail-outline project-drawer-outline" aria-label="On this page">
-                    <p class="rail-outline-title">On this page</p>
+                <nav class="rail-outline project-drawer-outline" aria-label="{{ t('project_on_page') }}">
+                    <p class="rail-outline-title">{{ t('project_on_page') }}</p>
                     <ul>
 {% for h in outline %}
                         <li class="lvl-{{ h.level }}"><a href="projects/{{ current_slug }}/#{{ h.id }}">{{ h.text | e }}</a></li>

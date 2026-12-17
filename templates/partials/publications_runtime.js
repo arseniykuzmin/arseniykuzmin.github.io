@@ -5,6 +5,11 @@ var takeaways = {};
 var filterText = '';
 var linkedPaperHighlightTimer;
 
+// A word in the page's language, from window.UI_TEXT (base_build.html), or the English one.
+function uiWord(key, english) {
+    return (window.UI_TEXT && window.UI_TEXT[key]) || english;
+}
+
 function escapeHTML(value) {
     return String(value || '').replace(/[&<>"']/g, function (ch) {
         return {
@@ -169,8 +174,8 @@ function openFigure(link) {
         figureOverlay.className = 'figure-lightbox';
         figureOverlay.setAttribute('role', 'dialog');
         figureOverlay.setAttribute('aria-modal', 'true');
-        figureOverlay.setAttribute('aria-label', 'Enlarged figure');
-        figureOverlay.innerHTML = '<img alt=""><button class="figure-lightbox-close" type="button" aria-label="Close">&times;</button>';
+        figureOverlay.setAttribute('aria-label', uiWord('pubs_enlarged_figure', 'Enlarged figure'));
+        figureOverlay.innerHTML = '<img alt=""><button class="figure-lightbox-close" type="button" aria-label="' + escapeHTML(uiWord('close', 'Close')) + '">&times;</button>';
         figureOverlay.addEventListener('click', closeFigure);
         // One button in it: the Tab key has nowhere else to go while the page is covered.
         figureOverlay.addEventListener('keydown', function (e) {
@@ -241,7 +246,7 @@ function renderPublications() {
         top.className = 'paper-card-top';
         var badgeHTML = '<div class="paper-card-badges"><span class="venue-badge">' + escapeHTML(code) + '</span>';
         if (publication.is_corresponding) {
-            badgeHTML += '<span class="paper-role-pill">Corresponding</span>';
+            badgeHTML += '<span class="paper-role-pill">' + escapeHTML(uiWord('pubs_corresponding', 'Corresponding')) + '</span>';
         }
         badgeHTML += '</div>';
         top.innerHTML = badgeHTML + '<span class="paper-year">' + escapeHTML(publication.year) + '</span>';
@@ -283,7 +288,7 @@ function renderPublications() {
                 doi.href = 'https://doi.org/' + publication.doi;
                 doi.target = '_blank';
                 doi.rel = 'noopener noreferrer';
-                doi.textContent = 'open DOI';
+                doi.textContent = uiWord('pubs_open_doi', 'open DOI');
                 actions.appendChild(doi);
             }
             if (patentUrl) {
@@ -292,7 +297,7 @@ function renderPublications() {
                 patent.href = patentUrl;
                 patent.target = '_blank';
                 patent.rel = 'noopener noreferrer';
-                patent.textContent = 'patent';
+                patent.textContent = uiWord('pubs_patent', 'patent');
                 actions.appendChild(patent);
             }
             if (publication.arxiv) {
@@ -310,7 +315,7 @@ function renderPublications() {
                 html.href = publication.html_url;
                 html.target = '_blank';
                 html.rel = 'noopener noreferrer';
-                html.textContent = 'read online';
+                html.textContent = uiWord('pubs_read_online', 'read online');
                 actions.appendChild(html);
             }
             if (publication.pdf_url) {
@@ -328,7 +333,7 @@ function renderPublications() {
                 correction.href = 'https://doi.org/' + publication.corrigendum_doi;
                 correction.target = '_blank';
                 correction.rel = 'noopener noreferrer';
-                correction.textContent = 'corrigendum';
+                correction.textContent = uiWord('pubs_corrigendum', 'corrigendum');
                 actions.appendChild(correction);
             }
             card.appendChild(actions);

@@ -1,4 +1,5 @@
-"""A project page names its picture rows in the text as [[name]]; a missing row or picture breaks the build."""
+"""A project page names its picture rows in the text as [[name]]; a missing row or picture breaks the build.
+Its translations (index.ru.md, index.ja.md) are checked the same way."""
 
 import re
 import unittest
@@ -11,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class PictureRows(unittest.TestCase):
     def test_every_named_row_exists_and_its_pictures_too(self):
-        for page in (ROOT / "projects").glob("*/index.md"):
+        for page in (ROOT / "projects").glob("*/index*.md"):
             meta, body = parse_front_matter(page.read_text(encoding="utf-8"))
             rows = meta.get("rows") or {}
             named = re.findall(r"^\[\[([a-z0-9-]+)\]\]$", body, re.M)

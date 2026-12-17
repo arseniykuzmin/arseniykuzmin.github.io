@@ -1,7 +1,7 @@
 <footer class="site-footer">
-    <p><a class="site-footer-name" href="/index.html">{{ owner.name | e }}</a>, experimental physicist</p>
+    <p><a class="site-footer-name" href="/index.html">{{ owner.name | e }}</a>{{ t('name_sep') }}{{ t('footer_role') }}</p>
     <p class="site-footer-links">
-        <button class="site-footer-icon" type="button" data-copy-text="{{ owner.email_user | e }}" data-copy-domain="{{ owner.email_domain | e }}" data-copy-note="site-footer-note" aria-label="Copy email address" title="Copy email address"><img src="img/email.svg" alt="" width="30" height="30" loading="lazy"></button>
+        <button class="site-footer-icon" type="button" data-copy-text="{{ owner.email_user | e }}" data-copy-domain="{{ owner.email_domain | e }}" data-copy-note="site-footer-note" aria-label="{{ t('copy_email') }}" title="{{ t('copy_email') }}"><img src="img/email.svg" alt="" width="30" height="30" loading="lazy"></button>
         <a class="site-footer-icon" href="https://github.com/queezz" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><img src="img/github.svg" alt="" width="30" height="30" loading="lazy"></a>
         <a class="site-footer-icon" href="https://scholar.google.co.jp/citations?user=pGPepnYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><img class="site-footer-scholar" src="img/google-scholar.svg" alt="" width="32" height="32" loading="lazy"></a>
     </p>

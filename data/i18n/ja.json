@@ -1,0 +1,508 @@
+{
+    "ui": {
+        "skip_link": "本文へ移動",
+        "nav_label": "メインナビゲーション",
+        "nav_projects": "プロジェクト",
+        "nav_publications": "論文",
+        "nav_conferences": "学会発表",
+        "nav_cv": "経歴",
+        "menu": "メニュー",
+        "theme_switch": "テーマの切り替え",
+        "theme_light": "ライトテーマ",
+        "theme_dark": "ダークテーマ",
+        "back_to_top": "ページの先頭へ",
+        "language": "言語",
+        "name_sep": "、",
+        "list_sep": "、",
+        "list_end": "。",
+        "footer_role": "実験物理学者",
+        "copy_email": "メールアドレスをコピー",
+        "copy_email_user": "メールのユーザー名をコピー",
+        "copied": "コピーしました：{text}",
+        "present": "現在",
+        "selected_work": "主な仕事",
+        "other_work": "その他の仕事",
+        "go_to_year": "年を選んで移動",
+        "find": "検索",
+        "clear": "クリア",
+        "done": "完了",
+        "show": "表示",
+        "close": "閉じる",
+        "portrait_alt": "{name}のポートレート",
+        "title_home": "{name}：京都大学の実験物理学者",
+        "share_home": "{headline}{role}です。",
+        "home_see_work": "研究を見る",
+        "home_what_i_do": "取り組んでいること",
+        "home_all_projects": "全{n}件のプロジェクト",
+        "home_open_on_github": "GitHubで公開中：",
+        "home_selected_papers": "図で見る主な論文",
+        "home_highlights": "ハイライト",
+        "home_all_papers": "全{n}編の論文",
+        "home_newest": "最新：",
+        "home_measured_with_pihti": "PIHTIで測定",
+        "home_all_the_work": "すべての成果",
+        "home_where_worked": "これまでの所属",
+        "home_full_cv": "詳しい経歴",
+        "door_publications": "論文",
+        "door_publications_note": "{year}年から",
+        "door_conferences": "学会発表（口頭・ポスター）",
+        "door_conferences_note": "うち国際会議{n}件",
+        "door_projects": "プロジェクト",
+        "door_projects_note": "装置・実験・ソフトウェア",
+        "title_cv": "{name}：経歴",
+        "cv_contact_label": "連絡先と使用言語",
+        "cv_what_i_work_on": "研究分野",
+        "cv_toolbox": "ツール：コード/データ · モデリング · DAQ/制御 · CAD/機械設計",
+        "cv_education": "学歴",
+        "cv_education_place": "MEPhI、モスクワ",
+        "cv_experience": "職歴",
+        "cv_experience_years": "2006–現在",
+        "cv_the_work": "成果一覧",
+        "title_projects": "{name}：プロジェクト",
+        "share_projects": "{n}件のプロジェクト：実験装置、プラズマ計測、実験、公開ソフトウェア。",
+        "projects_heading": "プロジェクト",
+        "projects_find_label": "プロジェクトを検索",
+        "projects_placeholder": "装置、手法…",
+        "projects_count": "{n}件のプロジェクト",
+        "projects_of": "プロジェクト{n}件中{shown}件",
+        "of_short": "{n}件中{shown}件",
+        "projects_places": "所属先",
+        "projects_pill": "検索・所属先",
+        "projects_empty": "この検索に一致するプロジェクトはありません。",
+        "projects_open": "プロジェクトを開く：{title}",
+        "projects_outputs": "プロジェクトの成果",
+        "publication_named": "論文：{title}",
+        "patent_named": "特許：{label}",
+        "patent_short": "特許 {label}",
+        "title_project": "{title}｜{name}",
+        "project_details_button": "詳細",
+        "project_all_back": "← すべてのプロジェクト",
+        "project_back": "← プロジェクト",
+        "project_nav_label": "プロジェクト",
+        "project_papers_links": "論文とリンク",
+        "project_more": "ほかのプロジェクト",
+        "project_next": "次のプロジェクト",
+        "project_all": "全{n}件のプロジェクト",
+        "project_category": "分類",
+        "project_details": "詳細",
+        "project_period": "期間",
+        "project_lab": "所属",
+        "project_patent": "特許",
+        "project_published": "発表論文",
+        "project_on_page": "このページの内容",
+        "project_details_title": "プロジェクトの詳細",
+        "project_details_close": "プロジェクトの詳細を閉じる",
+        "project_gallery": "ギャラリー",
+        "project_related": "関連",
+        "enlarge_named": "拡大：{label}",
+        "enlarge_picture": "画像を拡大",
+        "lightbox_label": "拡大画像",
+        "lightbox_prev": "前の画像",
+        "lightbox_next": "次の画像",
+        "play": "再生",
+        "pause": "一時停止",
+        "title_publications": "{name}：論文",
+        "share_publications": "核融合材料中の水素とプラズマ分光に関する論文{n}編。",
+        "share_publications_latest": "最新：{title}（{venue} {year}）。{rest}",
+        "pubs_heading": "論文",
+        "pubs_find_label": "論文を検索",
+        "pubs_placeholder": "タイトル、著者、掲載誌…",
+        "pubs_in_all": "全{n}編の論文が対象",
+        "pubs_count": "{n}編の論文",
+        "pubs_of": "論文{n}編中{shown}編",
+        "pubs_highlights": "ハイライト",
+        "pubs_all": "すべての論文",
+        "pubs_corresponding_set": "責任著者",
+        "pubs_pill": "論文を検索",
+        "pubs_empty": "この検索に一致する論文はありません。",
+        "pubs_set_line": "論文{n}編中{k}編",
+        "pubs_see_all": "すべて見る",
+        "pubs_highlighted": "注目の論文",
+        "pubs_enlarge_figures": "図を拡大：{title}",
+        "pubs_open_doi": "DOIを開く",
+        "pubs_patent": "特許",
+        "pubs_read_online": "オンラインで読む",
+        "pubs_corrigendum": "正誤表",
+        "pubs_in_list": "一覧で見る",
+        "pubs_project": "プロジェクト：{title}",
+        "pubs_more": "その他の論文（{first}–{last}年）",
+        "pubs_and_others": "ほか{n}件",
+        "pubs_see_all_n": "全{n}編の論文を見る",
+        "pubs_bibtex": "全{n}編の論文のBibTeXファイル",
+        "pubs_corresponding": "責任著者",
+        "pubs_enlarged_figure": "拡大図",
+        "title_conferences": "{name}：学会発表",
+        "share_conferences": "プラズマ・表面相互作用、水素、分光に関する国際会議での発表{intl}件と国内会議での発表{dom}件、および学生による発表{students}件。",
+        "share_conferences_alt": "{name}の顔写真入りの学会名札。背景には国ごとに点を打った地球儀",
+        "conf_heading": "学会発表",
+        "conf_find_label": "学会発表を検索",
+        "conf_placeholder": "タイトル、会議名、都市…",
+        "conf_in_all": "全{n}件の発表が対象",
+        "conf_count": "{n}件の発表",
+        "conf_of": "発表{n}件中{shown}件",
+        "conf_mine": "私の発表",
+        "conf_international": "国際会議",
+        "conf_domestic": "国内会議",
+        "conf_students": "学生による発表",
+        "conf_pill": "検索",
+        "conf_empty": "この検索に一致する発表はありません。",
+        "conf_by_student": "学生の発表",
+        "conf_domestic_pill": "国内",
+        "conf_oral": "口頭発表",
+        "conf_poster": "ポスター発表"
+    },
+    "about": {
+        "name": "クズミン　アルセニイ",
+        "title": "実験物理学者：プラズマ・表面相互作用と分光",
+        "position": "京都大学",
+        "location": "日本、京都",
+        "profile": "私は実験物理学者です。プラズマと表面の相互作用を研究し、プラズマが発する光からプラズマを計測し、実験に必要な計測装置と制御システムを作っています。",
+        "email_domain_hint": "（gmailのアドレス）",
+        "communication_note": "EN / JP",
+        "landing": {
+            "role": "京都大学（日本）の実験物理学者",
+            "headline": "低温でも高温でも、プラズマが壁に触れるところで何が起きるのかを研究しています。",
+            "lead": "太陽を輝かせているのは核融合です。これを地球上で利用するには、プラズマを囲む壁を理解しなければなりません。壁は燃料の水素を取り込み、壁からたたき出された原子はプラズマを冷やしてしまいます。私はその両方を、多くの場合は自作の装置で測定しています。",
+            "contact_title": "連絡先",
+            "contact": "研究に関する質問、アイデア、提案を歓迎します：",
+            "feature": {
+                "title": "PIHTI：2019年から京都で作り続けている装置",
+                "text": "高温の薄い金属膜が水素プラズマに面しており、膜を透過してきた水素を質量分析計で数えます。現在は同じ装置で薄膜を成膜し、レーザーで分析することもできます。いずれも真空を破らずに行います。",
+                "photo_alt": "作業台に置かれたPIHTIの鋼製の心臓部と、赤と緑の3Dプリント製ケージ。"
+            },
+            "cards": [
+                {
+                    "title": "装置",
+                    "text": "真空系、プローブ、電子回路、制御ソフトウェア。最初の図面から実際に動く装置まで。この制御ユニットがPIHTIを動かしています。"
+                },
+                {
+                    "title": "光",
+                    "text": "プラズマの光からは、プラズマが何でできているか、どれほど高温か、どれほど速く動いているかがわかります。私はスペクトルを測定し、その解析ソフトウェアを書いてオープンソースで公開しています。"
+                },
+                {
+                    "title": "大型核融合装置",
+                    "text": "2013年から2017年まで、九州大学のQUESTトカマクの壁で私の透過プローブが稼働し、壁に届く水素をシールドの裏側でも測定しました。"
+                },
+                {
+                    "title": "核融合の枠を超えて",
+                    "text": "[溶接部の欠陥を浮かび上がらせる特許取得済みのフィルタ](x-ray-filter-inspection)、[太陽エネルギーで海水を飲み水に変えるプラント](seawater-desalination-device)、そして[生きた細胞がどれほど強く接着しているか](cell-adhesion-study)を測る方法。"
+                }
+            ],
+            "tools": [
+                {
+                    "name": "エシェル分光器のスペクトル"
+                },
+                {
+                    "name": "光から求める水素の温度"
+                },
+                {
+                    "name": "プラズマ制御ユニット"
+                },
+                {
+                    "name": "3D CADで見るPIHTI"
+                }
+            ]
+        },
+        "education": [
+            {
+                "university": "MEPhI（国立研究原子力大学）",
+                "location": "ロシア、モスクワ",
+                "title": "水素プラズマ処理によるプラズマ対向材料からの酸素除去の物理過程",
+                "degree": "博士（プラズマ物理学、プラズマ・表面相互作用）"
+            },
+            {
+                "university": "MEPhI（国立研究原子力大学）",
+                "location": "ロシア、モスクワ",
+                "title": "Tore Supraトカマクのタイルにおける水素同位体保持の解析",
+                "degree": "修士（原子核・素粒子物理学、プラズマ物理学）"
+            }
+        ],
+        "experience": [
+            {
+                "title": "講師",
+                "employer": "京都大学",
+                "short": "京都大学",
+                "location": "日本、京都",
+                "city": "京都",
+                "description": "水素と材料の相互作用、およびレーザー計測による表面分析の研究。学生の研究指導と学部の物理学の授業。<a href='https://www.triam.kyushu-u.ac.jp/QUEST_HP/indexen.html' target='_blank' rel='noopener noreferrer'>九州大学</a>および<a href='http://www.nifs.ac.jp/index.html' target='_blank' rel='noopener noreferrer'>核融合科学研究所（NIFS）</a>との共同研究。"
+            },
+            {
+                "title": "研究員",
+                "employer": "核融合科学研究所",
+                "short": "核融合科学研究所、LHD",
+                "location": "日本、岐阜県土岐市",
+                "city": "土岐",
+                "description": "高分解能エシェル分光器を用いた、大型ヘリカル装置（LHD）の周辺プラズマにおける不純物の流れの研究。分光器の生画像を処理する独自のPythonツールの開発。水素分子の発光と、炭素輸送に対する同位体効果の解析。"
+            },
+            {
+                "title": "研究員",
+                "employer": "九州大学応用力学研究所、QUESTトカマク",
+                "short": "九州大学、QUESTトカマク",
+                "location": "日本、福岡県春日市",
+                "city": "春日",
+                "description": "核融合装置の壁に入射する原子状水素の粒子束を測定する、新しい透過プローブの開発。QUESTトカマクでガスバランスの研究に用い、プラズマに直接さらされない、シールドの陰にある遠い壁の位置でも顕著な水素保持があることを発見。"
+            },
+            {
+                "title": "主任研究員",
+                "employer": "技術物理・自動化研究所（NIITFA）",
+                "short": "NIITFA、産業研究",
+                "location": "ロシア、モスクワ",
+                "city": "モスクワ",
+                "description": "非破壊検査の分解能を高める新しい放射線透過撮影用フィルタの開発と特許取得。現在は原子炉燃料集合体の製造に導入済み。"
+            },
+            {
+                "title": "研究員",
+                "employer": "MEPhI（国立研究原子力大学）",
+                "short": "MEPhI、博士課程",
+                "location": "ロシア、モスクワ",
+                "city": "モスクワ",
+                "description": "Tore Supraチームと共同で、トカマク運転のためのグロー放電洗浄の改善に従事。効率を大きく高め、洗浄時間を短縮する新しいシナリオを提案。タングステン–炭素薄膜のための多元成膜装置を設計し、のちにホウ素–炭素膜を安全に成膜できるよう改良。この試作機は、ITERプロジェクトのボロナイゼーション最適化に用いられる高度なシステムの開発に生かされた。"
+            },
+            {
+                "title": "研究技術員",
+                "employer": "MEPhI（国立研究原子力大学）",
+                "short": "MEPhI、博士課程",
+                "location": "ロシア、モスクワ",
+                "city": "モスクワ",
+                "description": "この研究室で働きながら修士と博士の学位を取得し、真空・プラズマ装置の実地経験を積んだ。<a href='https://en.wikipedia.org/wiki/WEST_(formerly_Tore_Supra)' target='_blank' rel='noopener noreferrer'>Tore Supraトカマク</a>のプラズマ対向機器における水素保持の研究。真空容器内の黒鉛タイルでは実験室で照射した試料よりも保持量が大幅に多いことを見いだし、表面のアモルファス層が主な保持サイトであることを特定。のちの受託研究で、混合ガス中の微量の酸素が水素保持を劇的に増やすことを解明。"
+            }
+        ],
+        "capabilities": [
+            {
+                "title": "プラズマ対向材料と核融合装置",
+                "summary": "QUEST、LHD、Tore Supraにおける水素保持、不純物輸送、壁との相互作用の研究、および昇温脱離（TDS）・分光計測。"
+            },
+            {
+                "title": "分光と分子計測",
+                "summary": "原子・分子分光（<a href='https://www.horiba.com/int/scientific/technologies/vacuum-ultra-violet-spectroscopy/vacuum-ultra-violet-spectroscopy/' target='_blank' rel='noopener noreferrer'>VUV</a>、<a href='https://en.wikipedia.org/wiki/Laser-induced_breakdown_spectroscopy' target='_blank' rel='noopener noreferrer'>LIBS</a>、ラマン）。BH、H<sub>2</sub>、Cの発光解析と、HとHeの衝突輻射（CR）モデルを含む。"
+            },
+            {
+                "title": "実験システムと計測",
+                "summary": "プラズマ、真空、光学、制御、計測の各システムの機械設計と統合。構想から実際に動く装置まで。"
+            },
+            {
+                "title": "教育と指導",
+                "summary": "学部の物理学教育、研究指導、学生による装置製作、京都大学の学生による学会発表。"
+            }
+        ],
+        "toolbox": [
+            {
+                "label": "コード/データ",
+                "items": [
+                    "Python/Jupyter",
+                    "NumPy/SciPy",
+                    "pandas",
+                    "matplotlib",
+                    "xarray/NetCDF",
+                    "Git"
+                ]
+            },
+            {
+                "label": "モデリング",
+                "items": [
+                    "TMAP7/8",
+                    "FESTIM",
+                    "MCNP",
+                    "SRIM/TRIM",
+                    "CRモデル"
+                ]
+            },
+            {
+                "label": "DAQ/制御",
+                "items": [
+                    "Raspberry Pi",
+                    "ESP32",
+                    "NIツール",
+                    "PyQt/Flask UI",
+                    "KiCad"
+                ]
+            },
+            {
+                "label": "設計",
+                "items": [
+                    "Inventor",
+                    "SolidWorks",
+                    "Fusion 360",
+                    "真空・プラズマ・分光ハードウェアの統合"
+                ]
+            }
+        ]
+    },
+    "projects": {
+        "deposition-device": {
+            "title": "W–C膜の成膜装置",
+            "category": "実験装置",
+            "summary": "タングステンと炭素を一つの薄膜として同時に成膜する装置。",
+            "imageAlt": "稼働中の成膜装置。ヒーターが赤く光っている。隣の図では、プラズマのイオンが黒鉛の円板とタングステンのリングから原子をたたき出し、加熱された試料の上に付着させている。"
+        },
+        "hydrogen-retention-tore-supra": {
+            "title": "Tore Supraのタイルにおける水素保持",
+            "category": "材料分析",
+            "summary": "Tore Supraトカマクの2枚の壁タイルに、どれだけの水素がどの深さまで残っていたか。",
+            "imageAlt": "Tore Supraトカマクの内壁タイルの断面と深さの目盛り。捕捉された燃料の95 %は表層に集中しており、5 %はタイル全体に深さ9 mmまで広がっている。"
+        },
+        "wc-film-growth-model": {
+            "title": "タングステン–炭素膜の成長モデル",
+            "category": "成長モデル",
+            "summary": "タングステンと炭素の混合膜はどのように成長するのか。最初は滑らかで均一、その後は柱状と球状に。",
+            "imageAlt": "タングステン–炭素膜の3つの段階。薄いうちは均一に混ざり合い、厚くなるとタングステンに富む柱と炭素に富む球状粒子ができ、厚くなりすぎるとはがれ落ちる。"
+        },
+        "oxygen-removal-graphite-wall": {
+            "title": "黒鉛壁からの酸素除去",
+            "category": "プラズマ洗浄",
+            "summary": "洗浄用イオンのエネルギーをどこまで上げると、除去するはずの酸素を逆に埋め込み始めるのか。博士研究の一部です。",
+            "imageAlt": "重水素イオンの照射下で競合する2つの過程。酸素がはぎ取られる炭素とともに出ていく過程と、酸素がより深く押し込まれる過程。強い400 eVのイオンは、穏やかな100 eVのイオンよりも酸素をずっと深くまで押し込む。"
+        },
+        "cell-adhesion-study": {
+            "title": "細胞接着力の測定",
+            "category": "バイオ計測",
+            "summary": "顕微鏡の下で細胞の入ったディッシュを揺らし、一つひとつの細胞がどれほど強く接着しているかを見積もります。",
+            "imageAlt": "シェーカーが細胞の入ったディッシュを動かし、顕微鏡がそれを撮影する。各細胞が動いた距離から、どれほど強く付着しているかがわかる。"
+        },
+        "pihti-setup": {
+            "title": "PIHTI実験装置",
+            "category": "実験装置",
+            "summary": "プラズマ駆動水素透過、薄膜、その場ラマン分光とLIBSを一つの真空装置で。2019年から製作。",
+            "imageAlt": "PIHTI装置のCADモデルと中心部の拡大図。プラズマからの水素が高温の金属膜を透過して真空側へ抜け、そこで質量分析計がそれを数える。"
+        },
+        "plasma-device-control-unit": {
+            "title": "プラズマ装置の制御ユニット",
+            "category": "装置制御",
+            "summary": "プラズマ実験用のRaspberry Pi制御・データ収集ユニット。現在はネットワークでつながるESP32計測ボックス群へと発展中。",
+            "imageAlt": "制御ユニット。タッチスクリーン付きの自作ボックスで、圧力、温度、プラズマ電流を読み取り、ガス流量とプラズマを制御する。"
+        },
+        "x-ray-filter-inspection": {
+            "title": "非破壊検査用X線フィルタ",
+            "category": "特許",
+            "summary": "放射性同位元素を用いた環状溶接継手の検査のための、MCNPシミュレーションと特許取得済みのフィルタ設計。",
+            "imageAlt": "管の内側にあるガンマ線源が環状の溶接部を照らす。回転するフィルタは直接線を通し、散乱線を止める。溶接部の欠陥は検出器上に明るい点として現れる。"
+        },
+        "quest-permeation-experiments": {
+            "title": "QUESTにおける水素透過実験",
+            "category": "トカマク計測",
+            "summary": "QUESTトカマクにおける透過プローブを用いた水素粒子束の測定。",
+            "imageAlt": "QUESTの真空容器の中にいる筆者、壁のプローブを示したトカマクの断面、そして膜を透過する水素原子を数えるプローブ。"
+        },
+        "carbon-impurity-flow-lhd": {
+            "title": "LHDにおける炭素不純物の流れ",
+            "category": "分光解析",
+            "summary": "LHDの周辺ストカスティック層とダイバータレッグにおける炭素イオンの流れのドップラーシフト測定。",
+            "imageAlt": "ねじれたLHDプラズマの周辺部で、炭素イオンが分光器から遠ざかっていく。その青い光はわずかに長波長側（赤い側）へずれて届き、そのずれから27 km/sが得られる。"
+        },
+        "boron-powder-plasma-sputtering": {
+            "title": "ホウ素粉末のプラズマスパッタリング",
+            "category": "プラズマスパッタリング",
+            "summary": "ホウ素膜の成膜とその場表面研究のためのプラズマスパッタリング源。",
+            "imageAlt": "金属皿に入ったホウ素粉末。プラズマのイオンがそこからホウ素原子をたたき出し、上にある試料に付着させる。そして干渉色を示す完成した膜。"
+        },
+        "hydrogen-molecule-spectroscopy": {
+            "title": "水素分子分光",
+            "category": "分子分光",
+            "summary": "Fulcher-αスペクトルから求めた、LHDダイバータにおけるH₂とD₂の回転振動準位の占有密度（2温度分布）。",
+            "imageAlt": "ゆっくり回転する低温の水素分子は赤い線を少ししか出さず、速く回転する高温の分子は多くの線を出す。両者は750 Kと4170 Kで同時に存在する。"
+        },
+        "seawater-desalination-device": {
+            "title": "海水淡水化装置",
+            "category": "応用研究開発",
+            "summary": "太陽エネルギーで海水から淡水をつくり、同じ熱を12回使う装置。",
+            "imageAlt": "太陽が集熱器を温め、その蒸気が12個の容器の最初の1つで海水を沸騰させる。各容器の蒸気がより低い圧力で次の容器を沸騰させ、1日に850–910リットルの淡水が得られる。"
+        },
+        "echelle-spectrometer-gui": {
+            "title": "エシェル分光器の画像処理",
+            "category": "解析ソフトウェア",
+            "summary": "2次元のエシェル画像を較正済みのLHDスペクトルに変換する、公開PyQtツールチェーン。",
+            "imageAlt": "28本の曲がった虹色の帯が写ったカメラのフレームと、そこから作られた409–801 nmの一本のスペクトル。明るい赤の水素線が見える。"
+        },
+        "oxygen-effect-hydrogen-retention": {
+            "title": "黒鉛の水素保持に及ぼす酸素の影響",
+            "category": "水素保持研究",
+            "summary": "わずかな酸素を加えると、黒鉛はずっと多くの水素を保持するようになります。",
+            "imageAlt": "水素プラズマにさらした黒鉛と、4.3 %の酸素を含むプラズマにさらした同じ黒鉛。後者では炭素層の間に5倍の水素が捕捉されている。"
+        },
+        "fulcher-alpha-analizer": {
+            "title": "Fulcher-α発光解析ツール",
+            "category": "解析ソフトウェア",
+            "summary": "Fulcher-αスペクトルからH₂とD₂の回転温度と振動温度を求める公開Pythonパッケージ。",
+            "imageAlt": "水素の赤いスペクトル線をfulcheranalyzerプログラムに入れると、7つの点を通る曲がった曲線から750 Kと4170 Kの2つの温度が得られる。"
+        }
+    },
+    "places": {
+        "kyoto": {
+            "label": "京都大学",
+            "years": "2018–現在"
+        },
+        "nifs": {
+            "label": "核融合科学研究所 · LHD",
+            "years": "2017–2018"
+        },
+        "quest": {
+            "label": "九州大学 · QUESTトカマク",
+            "years": "2013–2017"
+        },
+        "industry": {
+            "label": "技術物理・自動化研究所（NIITFA）",
+            "years": "2012–2013"
+        },
+        "mephi": {
+            "label": "MEPhI（国立研究原子力大学）",
+            "years": "2006–2012"
+        }
+    },
+    "highlights": {
+        "10.48550/arXiv.2612.23638": {
+            "era": "京都",
+            "alt": "半分はむき出し、半分は薄膜で覆われたニッケル板の図。水素ガスは被覆した側でもむき出しのニッケルと変わらず透過するが、膜の裏側でプラズマが上乗せする量は56–75分の1になる。",
+            "takeaway": "ニッケル上のマイクロメートル厚のB-N-O膜は、水素ガスを膜がないときと同じように透過させながら、プラズマによって加わる粒子束を390 s後には56–75分の1に、ピーク時には17–22分の1に減らします。グレインが重なり合った構造なら、この結果を説明できます。ガスはグレインの間を通り抜け、プラズマ粒子はグレインの表面に当たるからです。"
+        },
+        "10.1016/j.fusengdes.2023.113462": {
+            "era": "京都",
+            "alt": "提案されたプローブヘッドの図。原子とイオンの両方に由来する水素が透過する高温の金属箔と、イオンだけを受けるピンを備える。",
+            "takeaway": "提案されたプローブヘッドは透過プローブとラングミュアプローブを組み合わせ、原子状水素と水素イオンの両方の粒子束を、10¹⁶から10²⁰ H m⁻² s⁻¹超までの範囲で測定します。アルゴンプラズマによる膜の洗浄と、分光による膜の較正は、実験室で試験されました。"
+        },
+        "10.1016/j.nme.2020.100872": {
+            "era": "QUEST",
+            "alt": "図：イオンと原子がプラズマ側から放射シールドに当たる。その裏側にイオンは見られないが、中性原子はなおプローブに届き、その量は前面の原子粒子束の6 %である。",
+            "takeaway": "QUESTのプラズマ対向機器の裏側では、水素は原子として届き、イオンの粒子束は無視できます。そこでの原子の粒子束は、すぐ前面での値の約6 %です。"
+        },
+        "10.1016/j.nme.2018.11.009": {
+            "era": "LHD",
+            "alt": "ねじれたLHDプラズマを、分光器のまっすぐな視線がその周辺部に入るところで切り開いた図。シミュレーションでは、炭素は一方のダイバータレッグでは遠ざかり、もう一方では分光器に向かって流れるため、残るのは2.8 km/sだが、測定では27 km/sが得られる。",
+            "takeaway": "LHDのダイバータレッグでは炭素不純物が数十km/sで流れ、厚いストカスティック層では3倍速くなります。EMC3-EIRENEは傾向を再現しますが、そのドップラーシフトは約10分の1と小さすぎます。分光器から見ると、2つのレッグでのシミュレーション上の流れがほぼ打ち消し合うためです。"
+        },
+        "10.1016/j.nme.2017.03.027": {
+            "era": "QUEST",
+            "alt": "同じ容器内の、閉じ込められていないプラズマ柱と、閉じ込められたプラズマのリングの図。プラズマ柱は上下のプレートに当たる。リングは主にセンタースタックに当たり、上のプレートに届く水素は約10分の1、下のプレートは4分の1になる。",
+            "takeaway": "QUESTでは、閉じ込められていないプラズマは上下のプレートに当たります。閉じ込められたプラズマは主にセンタースタックに当たり、上下のプレートに届く水素はそれぞれ約10分の1と4分の1になります。閉じ込められていないプラズマでは、プラズマ対向機器の裏側の粒子束はほぼ一定で、約2 × 10¹⁸ H m⁻² s⁻¹です。"
+        },
+        "10.1016/j.vacuum.2016.04.025": {
+            "era": "QUEST",
+            "alt": "図：水素が高温の金属箔に当たり、わずかに透過して漏れ出る。漏れ出る量の1 %の揺らぎから、入射する水素の10 %の波が逆算される。",
+            "takeaway": "4本の固定式と1本の可動式のPdCu透過プローブで、QUEST内の原子状水素と水素イオンの粒子束の分布を測ります。透過粒子束をフィッティングすると入射粒子束が求まり、約10¹⁷ H m⁻² s⁻¹に相当する10 %の変化も分解できます。"
+        },
+        "10.1016/j.jnucmat.2014.12.092": {
+            "era": "QUEST",
+            "alt": "図：プラズマの運転中、金属壁は導入された水素の最大80 %を保持し、残りはポンプが排気する。プラズマが止まると、水素が一気に戻ってくる。",
+            "takeaway": "最長820 sの放電で、QUESTの全金属壁は導入された水素の70–80 %を保持できますが、プラズマが止まると一気に戻ってきます。透過プローブで数えると、壁に入る水素はその約4倍にのぼりますが、大部分は放電中に再び出ていきます。"
+        },
+        "10.1016/j.jnucmat.2013.01.211": {
+            "era": "MEPhI",
+            "alt": "2つの炭素膜の図。成長速度が3分の1の膜は、炭素原子100個あたり5個ではなく33個の水素原子を含む。そのほぼ半分は、プラズマではなく真空中に残ったガスに由来する。",
+            "takeaway": "実験室の装置からTore Supraまで、4つの装置で得た炭素膜は、それぞれの装置でゆっくり成長するほど多くの水素を捕捉します。プラズマ加速器では、成長速度が3分の1になると、炭素原子100個あたりの水素原子が5個から33個に増えました。水素の約半分かそれ以上は残留ガスに由来します。"
+        },
+        "10.1016/j.jnucmat.2010.10.054": {
+            "era": "MEPhI · 博士課程",
+            "alt": "競合する2つの過程の図。重水素イオンが炭素壁をはぎ取り、酸素もそれとともに出ていく一方で、別のイオンは酸素をより深く押し込む。100 eVのイオンは酸素を少しだけ押し込み、500 nmをはぎ取ると200分で壁が清浄になる。400 eVのイオンは深く押し込み、洗浄では90分で1000 nmがはぎ取られる。",
+            "takeaway": "グロー放電洗浄では、熱分解黒鉛から約2 nmがスパッタされた時点で酸素が除去されます。ここに示した炭素繊維複合材では、高速の重水素イオンが酸素をバルク中に押し込むため、500–1000 nmが必要です。"
+        },
+        "10.1016/j.jnucmat.2009.01.118": {
+            "era": "MEPhI · 博士課程",
+            "alt": "図：1000 eVの高速イオンは炭素の網面を壊し、水素はその損傷部に捕捉される。10 eVの低速イオンは何も壊さないが、それでも10分の1の量の水素が入り込み、とどまる。",
+            "takeaway": "炭素繊維複合材は、損傷を与えられないほど遅いイオンで照射しても重水素を捕捉します。10 eVでの捕捉量は1000 eVのときの10分の1です。論文では、遅いイオンが表面サイトを活性化し、そのサイトがガス分子を解離させて内部に取り込むと提案しています。同じ照射量なら、イオン粒子束が低いほど多く捕捉されます。"
+        },
+        "10.21517/0202-3822-2009-32-3-30-34": {
+            "era": "MEPhI · 修士課程",
+            "alt": "Tore Supraトカマクと、切り開いた壁タイル1枚の図。深さの目盛り付き。核融合燃料の95 %は表層にあり、5 %は深くまで入り込んでいる。9 mmの深さまでのどのスライスにも燃料が含まれている。",
+            "takeaway": "数回の実験キャンペーンを経たTore Supraのタイルでは、重水素の大部分は堆積層と最表面層にありますが、約5 %は黒鉛の中へ数ミリメートルの深さまで拡散していました。"
+        }
+    }
+}

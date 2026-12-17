@@ -4,7 +4,7 @@
                 <div class="paper-card-badges">
                     <span class="venue-badge">{{ pub.venue_abbr | e }}</span>
 {% if pub.is_corresponding %}
-                    <span class="paper-role-pill">Corresponding</span>
+                    <span class="paper-role-pill">{{ t('pubs_corresponding') }}</span>
 {% endif %}
                 </div>
                 <span class="paper-year">{{ pub.year | e }}</span>
@@ -21,27 +21,27 @@
             <div class="paper-actions">
 {# doi_down: the DOI leads to a page that is gone; the paper is linked as a PDF instead. #}
 {% if pub.doi and not pub.doi_down %}
-                <a class="paper-link" href="https://doi.org/{{ pub.doi | e }}" target="_blank" rel="noopener noreferrer">open DOI</a>
+                <a class="paper-link" href="https://doi.org/{{ pub.doi | e }}" target="_blank" rel="noopener noreferrer">{{ t('pubs_open_doi') }}</a>
 {% endif %}
 {% if pub.patent_url %}
-                <a class="paper-link" href="{{ pub.patent_url | e }}" target="_blank" rel="noopener noreferrer">patent</a>
+                <a class="paper-link" href="{{ pub.patent_url | e }}" target="_blank" rel="noopener noreferrer">{{ t('pubs_patent') }}</a>
 {% endif %}
 {% if pub.arxiv %}
                 <a class="paper-link" href="https://arxiv.org/abs/{{ pub.arxiv | e }}" target="_blank" rel="noopener noreferrer">arXiv</a>
 {% endif %}
 {% if pub.html_url %}
-                <a class="paper-link" href="{{ pub.html_url | e }}" target="_blank" rel="noopener noreferrer">read online</a>
+                <a class="paper-link" href="{{ pub.html_url | e }}" target="_blank" rel="noopener noreferrer">{{ t('pubs_read_online') }}</a>
 {% endif %}
 {% if pub.pdf_url %}
                 <a class="paper-link" href="{{ pub.pdf_url | e }}" target="_blank" rel="noopener noreferrer">PDF</a>
 {% endif %}
 {% if pub.corrigendum_doi %}
-                <a class="paper-link" href="https://doi.org/{{ pub.corrigendum_doi | e }}" target="_blank" rel="noopener noreferrer">corrigendum</a>
+                <a class="paper-link" href="https://doi.org/{{ pub.corrigendum_doi | e }}" target="_blank" rel="noopener noreferrer">{{ t('pubs_corrigendum') }}</a>
 {% endif %}
             </div>
 {% elif pub.corrigendum_doi %}
             <div class="paper-actions">
-                <a class="paper-link" href="https://doi.org/{{ pub.corrigendum_doi | e }}" target="_blank" rel="noopener noreferrer">corrigendum</a>
+                <a class="paper-link" href="https://doi.org/{{ pub.corrigendum_doi | e }}" target="_blank" rel="noopener noreferrer">{{ t('pubs_corrigendum') }}</a>
             </div>
 {% endif %}
         </article>
@@ -53,9 +53,9 @@
                     <div class="paper-card-badges">
                         <span class="venue-badge">{{ conf.conference.abbr | e }}</span>
 {% if conf.student %}
-                        <span class="paper-role-pill">By a student</span>
+                        <span class="paper-role-pill">{{ t('conf_by_student') }}</span>
 {% elif conf.scope == "domestic" %}
-                        <span class="paper-role-pill">Domestic</span>
+                        <span class="paper-role-pill">{{ t('conf_domestic_pill') }}</span>
 {% endif %}
                     </div>
                     <span class="paper-year">{{ conf.conference.year | e }}</span>
@@ -67,7 +67,7 @@
                     <span>📍 {{ conf.conference.location | e }}</span>
                     <span>{{ conf.conference.date | e }}</span>
 {% if conf.presentation %}
-                    <span>{% if "oral" in conf.presentation %}🎤{% else %}📌{% endif %} {{ conf.presentation | e }}</span>
+                    <span>{% if "oral" in conf.presentation %}🎤 {{ t('conf_oral') }}{% elif "poster" in conf.presentation %}📌 {{ t('conf_poster') }}{% else %}📌 {{ conf.presentation | e }}{% endif %}</span>
 {% endif %}
                 </div>
             </article>

@@ -10,7 +10,7 @@
     "communication_note": "EN / JP",
     "landing": {
         "role": "experimental physicist at Kyoto University, Japan",
-        "headline": "I study what happens where a hot plasma meets a wall.",
+        "headline": "I study what happens where a plasma, cold or hot, meets a wall.",
         "lead": "Fusion powers the Sun. To use it on Earth, we have to understand the wall around the plasma: it soaks up the hydrogen fuel, and atoms knocked out of it cool the plasma down. I measure both, often with instruments I build myself.",
         "feature": {
             "project": "pihti-setup",

@@ -165,13 +165,14 @@ html.dark-mode .home {
     flex-direction: column;
 }
 
-.home-card:hover,
+/* A card that is one link lights up as a whole; the card with several links does not. */
+a.home-card:hover,
 .home-paper:hover,
 .home-door:hover {
     border-color: var(--home-accent);
 }
 
-.home-card:hover strong,
+a.home-card:hover strong,
 .home-paper:hover strong,
 .home-door:hover strong {
     color: var(--home-accent);
@@ -290,18 +291,12 @@ html.dark-mode .home-card-picture .theme-dark {
 }
 
 /* A card that names several projects: the cover leads to the first, each name to its own. */
-.home-card.has-links {
-    position: relative;
+.home-card.has-links a.home-card-picture {
+    transition: opacity 0.15s ease;
 }
 
-.home-card-cover {
-    position: absolute;
-    inset: 0;
-    border-radius: 8px;
-}
-
-.home-card.has-links .home-card-words a {
-    position: relative;
+.home-card.has-links a.home-card-picture:hover {
+    opacity: 0.88;
 }
 
 .home .home-card.has-links .home-card-words a,

@@ -35,6 +35,20 @@ STATIC_DIRS = ("img", "styles", "static")
 ROOT_STATIC_FILES = (".nojekyll",)
 SCRIPT_FILES = ("project_detail_ui.js", "scroltotop.js")
 ASSET_VERSION = str(int(time.time()))
+I18N = DATA / "i18n"
+DEFAULT_LANG = "en"
+# Every page is built in each language: English at the root, the others under /ru/ and /ja/.
+LANGS = {
+    "en": {"short": "EN", "name": "English", "locale": "en_US"},
+    "ru": {"short": "RU", "name": "Русский", "locale": "ru_RU"},
+    "ja": {"short": "日本語", "name": "日本語", "locale": "ja_JP"},
+}
+# Words the page scripts need, handed to them as window.UI_TEXT.
+JS_WORDS = (
+    "copied", "theme_light", "theme_dark", "done", "close", "play", "pause",
+    "lightbox_label", "lightbox_prev", "lightbox_next",
+    "pubs_open_doi", "pubs_patent", "pubs_read_online", "pubs_corrigendum", "pubs_corresponding", "pubs_enlarged_figure",
+)
 
 VENUE_ABBR = {
     "Atoms": "Atoms",
@@ -68,6 +82,79 @@ VENUE_ABBR = {
 def load_json(name: str):
     with open(DATA / name, encoding="utf-8") as f:
         return json.load(f)
+
+
+def lang_file(lang: str) -> dict:
+    """The translation of the site's words into one language: {} for English and for a language not yet begun."""
+    path = I18N / f"{lang}.json"
+    if lang == DEFAULT_LANG or not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def deep_merge(base, over):
+    """The English data with a translation laid over it. Dicts merge by key, lists item by item."""
+    if isinstance(base, dict) and isinstance(over, dict):
+        return {**base, **{key: deep_merge(base[key], value) if key in base else value for key, value in over.items()}}
+    if isinstance(base, list) and isinstance(over, list) and any(isinstance(item, dict) for item in base):
+        if len(base) != len(over):
+            raise ValueError(f"a translated list has {len(over)} items where the English one has {len(base)}")
+        return [deep_merge(b, o) for b, o in zip(base, over, strict=True)]
+    return over
+
+
+def plural_category(n: int | None, lang: str) -> str:
+    """Which form of a counted word to use: Russian has one, few and many; English one and other."""
+    if n is None:
+        return "other"
+    if lang == "ru":
+        if n % 10 == 1 and n % 100 != 11:
+            return "one"
+        return "few" if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else "many"
+    return "one" if n == 1 and lang == "en" else "other"
+
+
+class Words:
+    """The interface words of one language, with the English one for any the translation lacks.
+
+    words("projects_count", n=16) picks the form for 16 and fills in {n}; a {placeholder} with no value given
+    stays as it is, for the page script to fill.
+    """
+
+    def __init__(self, lang: str) -> None:
+        self.lang = lang
+        self.strings = {**load_json("i18n/en.json")["ui"], **(lang_file(lang).get("ui") or {})}
+
+    def __call__(self, key: str, n: int | None = None, **values) -> str:
+        text = self.strings[key]
+        if isinstance(text, dict):
+            text = text.get(plural_category(n, self.lang)) or text.get("other") or text.get("many") or ""
+        if n is not None:
+            values["n"] = n
+        return re.sub(r"\{(\w+)\}", lambda m: str(values[m[1]]) if m[1] in values else m[0], text)
+
+
+def lang_prefix(lang: str) -> str:
+    return "" if lang == DEFAULT_LANG else f"{lang}/"
+
+
+PAGE_HREF_RE = re.compile(
+    r"""(\bhref=)(["'])/?((?:index|cv|projects|publications|conferences)\.html|projects/[a-z0-9-]+/)((?:[?#][^"']*)?)\2"""
+)
+
+
+def localize_links(text: str, lang: str) -> str:
+    """Point a translated page's links to pages at the same language's pages. A link that names its language
+    (hreflang, as in the language switch) is left alone, and so is every link to a file."""
+    if lang == DEFAULT_LANG:
+        return text
+
+    def tag(match: re.Match) -> str:
+        if "hreflang=" in match[0]:
+            return match[0]
+        return PAGE_HREF_RE.sub(lambda m: f"{m[1]}{m[2]}/{lang}/{m[3]}{m[4]}{m[2]}", match[0])
+
+    return re.sub(r"<a\b[^>]*>", tag, text)
 
 
 def badge_hue(text: str) -> int:
@@ -252,15 +339,32 @@ def generated_asset_url(path: str) -> str:
     return asset_url(f"{GENERATED_ASSETS}/{path}")
 
 
-def render_ctx(path: str = "", nav_active: str | None = None) -> dict:
+def render_ctx(path: str = "", nav_active: str | None = None, words: Words | None = None) -> dict:
+    words = words or Words(DEFAULT_LANG)
+    lang = words.lang
+    here = lang_prefix(lang) + path
     return {
         "base_href": "/",
         "site_url": SITE_URL,
         "mirror_url": MIRROR_URL,
-        "canonical_url": page_url(path),
-        "alternate_url": mirror_url(path),
+        "canonical_url": page_url(here),
+        "alternate_url": mirror_url(here),
         "nav_active": nav_active,
-        "page_path": path,
+        "page_path": here,
+        "lang": lang,
+        "locale": LANGS[lang]["locale"],
+        "t": words,
+        "ui_js": {key: words(key) for key in JS_WORDS},
+        "languages": [
+            {
+                **info,
+                "code": code,
+                "href": "/" + lang_prefix(code) + path,
+                "url": page_url(lang_prefix(code) + path),
+                "current": code == lang,
+            }
+            for code, info in LANGS.items()
+        ],
     }
 
 
@@ -320,7 +424,22 @@ def image_has_alpha(im: Image.Image) -> bool:
     return im.mode in {"RGBA", "LA"} or (im.mode == "P" and "transparency" in im.info)
 
 
+# Each language's pages ask for the same pictures: they are made once per build. main() empties these.
+_optimized: dict[tuple, dict | None] = {}
+_web_copies: dict[tuple, dict | None] = {}
+_shared: dict[str, dict] = {}
+
+
 def save_optimized_image(
+    src: Path, rel_out: str, max_width: int, quality: int = 78, max_height: int | None = None
+) -> dict | None:
+    key = (str(src), rel_out, max_width, quality, max_height)
+    if key not in _optimized:
+        _optimized[key] = _save_optimized_image(src, rel_out, max_width, quality, max_height)
+    return _optimized[key]
+
+
+def _save_optimized_image(
     src: Path, rel_out: str, max_width: int, quality: int = 78, max_height: int | None = None
 ) -> dict | None:
     dst = DIST / GENERATED_ASSETS / rel_out
@@ -350,6 +469,13 @@ def web_copy(src: Path | None, max_width: int) -> dict | None:
     """A light copy of a big picture on a project page; a small one stays as it is."""
     if src is None or src.stat().st_size < 120_000:
         return None
+    key = (str(src), max_width)
+    if key not in _web_copies:
+        _web_copies[key] = _web_copy(src, max_width)
+    return _web_copies[key]
+
+
+def _web_copy(src: Path, max_width: int) -> dict | None:
     copied = save_optimized_image(src, f"pages/{src.relative_to(ROOT).as_posix()}.webp", max_width, quality=84)
     if copied and (DIST / copied["src"]).stat().st_size >= src.stat().st_size:
         (DIST / copied["src"]).unlink()
@@ -365,12 +491,13 @@ def gallery_img(src: str, path: Path | None, attrs: str) -> str:
     return f'<img src="{esc_attr(light["url"])}" data-full="{esc_attr(src)}" {attrs}>'
 
 
-def picture_row(spec: dict, sizes: dict) -> str:
+def picture_row(spec: dict, sizes: dict, words: Words | None = None) -> str:
     """Pictures side by side under one caption, named in the text as [[name]].
 
     With `play` they show one place at different times: the page's script stacks them and adds a slider
     (project_detail_ui.js). Without the script they stay a row.
     """
+    words = words or Words(DEFAULT_LANG)
     play = spec.get("play")
     shots = []
     for item in spec["pictures"]:
@@ -379,7 +506,7 @@ def picture_row(spec: dict, sizes: dict) -> str:
         path = source_path_for_site_asset(item["src"])
         img = gallery_img(src, path, f'alt="{esc_attr(label) if play else ""}" decoding="async" loading="lazy"{size}')
         if not play:
-            img = f'<button class="thumb" type="button" aria-label="{esc_attr(f"Enlarge: {label}")}">{img}</button>'
+            img = f'<button class="thumb" type="button" aria-label="{esc_attr(words("enlarge_named", label=label))}">{img}</button>'
         shots.append(f'<figure class="shot">{img}<figcaption>{esc_text(label)}</figcaption></figure>')
     caption = f'<figcaption class="picture-row-caption">{esc_text(spec["caption"])}</figcaption>'
     play_attr = f' data-play="{esc_attr(play)}"' if play else ""
@@ -436,20 +563,21 @@ def project_period_text(project: dict) -> str:
     return str(front_matter.get("period") or project.get("period") or "")
 
 
-def group_projects(projects: list[dict], places: list[dict]) -> list[dict]:
+def group_projects(projects: list[dict], places: list[dict], words: Words | None = None) -> list[dict]:
     """Group projects by place (in data/project-places.json order), newest first within each.
 
     Ongoing projects lead, newest start first; finished ones follow by end year, then start year.
     Projects with no period keep their data order at the end of their group.
     """
+    words = words or Words(DEFAULT_LANG)
     groups = {place["key"]: {**place, "projects": []} for place in places}
-    other = {"key": "other", "label": "Other work", "years": "", "projects": []}
+    other = {"key": "other", "label": words("other_work"), "years": "", "projects": []}
     for index, project in enumerate(projects):
         item = dict(project)
         period = parse_period(project_period_text(project))
         if period:
             start, end = period
-            item["period_short"] = f"{start}–present" if end is None else (f"{start}" if end == start else f"{start}–{end}")
+            item["period_short"] = f"{start}–{words('present')}" if end is None else (f"{start}" if end == start else f"{start}–{end}")
             item["first_year"], item["last_year"] = start, end or date.today().year
             item["_sort"] = (0 if end is None else 1, -(end or start), -start, index)
         else:
@@ -545,7 +673,10 @@ def save_share_image(im: Image.Image, name: str) -> dict:
     """Save a link-preview picture. JPEG with an absolute URL, which every chat app accepts.
 
     Pictures wider than the preview shape get white bands, so their ends are not cropped off.
+    Each is saved once per build, under its name: every language shares it.
     """
+    if name in _shared:
+        return _shared[name]
     if im.width < SHARE_MIN_WIDTH:
         im = im.resize((SHARE_MIN_WIDTH, round(im.height * SHARE_MIN_WIDTH / im.width)), Image.Resampling.LANCZOS)
     im = im.resize(fit_size(*im.size, *SHARE_SIZE), Image.Resampling.LANCZOS)
@@ -556,7 +687,8 @@ def save_share_image(im: Image.Image, name: str) -> dict:
     dst = DIST / GENERATED_ASSETS / rel
     dst.parent.mkdir(parents=True, exist_ok=True)
     im.save(dst, "JPEG", quality=85, optimize=True, progressive=True)
-    return {"url": f"{SITE_URL}/{generated_asset_url(rel)}", "width": im.width, "height": im.height}
+    _shared[name] = {"url": f"{SITE_URL}/{generated_asset_url(rel)}", "width": im.width, "height": im.height}
+    return _shared[name]
 
 
 def portrait_share_image() -> dict:
@@ -578,11 +710,9 @@ def projects_share_image(projects: list[dict]) -> tuple[dict, str] | None:
     return None
 
 
-def conferences_share_image() -> tuple[dict, str]:
+def conferences_share_image() -> dict:
     """A drawn picture: the list has none of its own. tests/test_share_picture.py keeps it in step with the list."""
-    im = open_flat(ROOT / "img" / "share" / "conferences.jpg")
-    alt = "A conference badge with Arseniy Kuzmin's portrait, in front of a globe with a dot for each country"
-    return save_share_image(im, "conferences"), alt
+    return save_share_image(open_flat(ROOT / "img" / "share" / "conferences.jpg"), "conferences")
 
 
 def linked_text(text: str) -> Markup | None:
@@ -606,15 +736,16 @@ def landing_cards(cards: list[dict], projects: list[dict], media: dict[str, dict
     ]
 
 
-def career_path(experience: list[dict]) -> list[dict]:
-    """One stop per employer, oldest first, with years only."""
+def career_path(experience: list[dict], present: str = "present") -> list[dict]:
+    """One stop per employer, oldest first, with years only. A translation names each city as `city`."""
     stops: list[dict] = []
     for job in reversed(experience):
-        start, end = job["startDate"][-4:], "present" if job["endDate"] == "Present" else job["endDate"][-4:]
+        start, end = job["startDate"][-4:], present if job["endDate"] == "Present" else job["endDate"][-4:]
         if stops and stops[-1]["name"] == job["short"]:
             stops[-1]["end"] = end
         else:
-            stops.append({"name": job["short"], "city": job["location"].split(",")[0], "start": start, "end": end})
+            city = job.get("city") or job["location"].split(",")[0]
+            stops.append({"name": job["short"], "city": city, "start": start, "end": end})
     return [{**stop, "years": f"{stop['start']}–{stop['end']}"} for stop in stops]
 
 
@@ -723,7 +854,7 @@ def split_lead(body: str) -> tuple[str, str]:
     return parts[0], "<!--more-->".join(parts[1:])
 
 
-def md_to_html_fragment(md: str, sizes: dict, rows: dict | None = None) -> str:
+def md_to_html_fragment(md: str, sizes: dict, rows: dict | None = None, words: Words | None = None) -> str:
     if not md.strip():
         return ""
     html_out = markdown.markdown(
@@ -734,7 +865,7 @@ def md_to_html_fragment(md: str, sizes: dict, rows: dict | None = None) -> str:
     for p in list(soup.find_all("p")):
         named = re.fullmatch(r"\[\[([a-z0-9-]+)\]\]", p.get_text(strip=True))
         if named:
-            p.replace_with(BeautifulSoup(picture_row((rows or {})[named.group(1)], sizes), "html.parser"))
+            p.replace_with(BeautifulSoup(picture_row((rows or {})[named.group(1)], sizes, words), "html.parser"))
             continue
         imgs = [c for c in p.children if getattr(c, "name", None) == "img"]
         if len(imgs) != 1:
@@ -792,16 +923,20 @@ def slugify(text: str) -> str:
 
 
 def build_project_container_html(
-    slug: str, project: dict, sizes: dict, hero_media: dict | None = None
+    slug: str, project: dict, sizes: dict, hero_media: dict | None = None, words: Words | None = None
 ) -> tuple[Markup, list[dict], dict]:
-    md_path = PROJECTS_SRC / slug / "index.md"
+    """The page of one project, from projects/<slug>/index.<lang>.md, or index.md where no translation is."""
+    words = words or Words(DEFAULT_LANG)
+    md_path = PROJECTS_SRC / slug / f"index.{words.lang}.md"
+    if not md_path.is_file():
+        md_path = PROJECTS_SRC / slug / "index.md"
     raw = md_path.read_text(encoding="utf-8")
     fm, body = parse_front_matter(raw)
     lead, rest = split_lead(body)
     title = project["title"]
     parts: list[str] = []
     parts.append('<header class="project-header">')
-    parts.append(f'<p class="project-kicker">{esc_text(project.get("category", "Selected work"))}</p>')
+    parts.append(f'<p class="project-kicker">{esc_text(project.get("category") or words("selected_work"))}</p>')
     parts.append(f'<h1 class="project-title">{esc_text(title)}</h1>')
     summary = fm.get("subtitle") or project.get("summary")
     if summary:
@@ -839,15 +974,15 @@ def build_project_container_html(
         if cap:
             fig_inner += f"<figcaption>{esc_text(cap)}</figcaption>"
         parts.append(f'<figure class="project-figure">{fig_inner}</figure>')
-    lead_html = md_to_html_fragment(lead, sizes, fm.get("rows"))
+    lead_html = md_to_html_fragment(lead, sizes, fm.get("rows"), words)
     parts.append(f'<article class="project-body">{lead_html}</article>')
     parts.append("</section>")
     if rest.strip():
-        more_html = md_to_html_fragment(rest, sizes, fm.get("rows"))
+        more_html = md_to_html_fragment(rest, sizes, fm.get("rows"), words)
         parts.append(f'<section class="project-more">{more_html}</section>')
     gallery = fm.get("gallery")
     if isinstance(gallery, list) and gallery:
-        parts.append('<h2 class="project-section-title">Gallery</h2>')
+        parts.append(f'<h2 class="project-section-title">{esc_text(words("project_gallery"))}</h2>')
         parts.append('<div class="gallery">')
         for item in gallery:
             if not isinstance(item, dict):
@@ -868,7 +1003,7 @@ def build_project_container_html(
                 img += gallery_img(dark, twin, f'class="theme-dark" {attrs}')
             else:
                 img = gallery_img(src, src_path, attrs)
-            label = esc_attr(f"Enlarge: {cap.strip()}" if cap else "Enlarge the picture")
+            label = esc_attr(words("enlarge_named", label=cap.strip()) if cap else words("enlarge_picture"))
             parts.append(
                 f'<figure><button class="thumb" type="button" aria-label="{label}">{img}</button>{cap_h}</figure>'
             )
@@ -900,7 +1035,7 @@ def build_project_container_html(
     if project.get("relatedUrl"):
         project_meta["links"] = [
             *project_meta["links"],
-            {"label": "Related", "url": project["relatedUrl"]},
+            {"label": words("project_related"), "url": project["relatedUrl"]},
         ]
     return Markup(str(soup)), outline, project_meta
 
@@ -1009,20 +1144,52 @@ def clean_dist(path: Path, retries: int = 8, delay: float = 0.5) -> None:
 
 
 def main() -> None:
+    for cache in (_optimized, _web_copies, _shared):
+        cache.clear()
     clean_dist(DIST)
     copy_static_assets()
 
     env = make_env()
-    about = load_json("about.json")
-    env.globals["owner"] = about
     publications = enrich_publications(load_json("publications.json"))
     conferences = enrich_conferences(load_json("conferences.json"))
-    projects = enrich_projects(load_json("projects.json"), publications)
-    image_sizes = load_json("image-sizes.json")
-    about_media = build_about_media()
-    project_card_media = build_project_card_media(projects)
-    paper_highlights = build_paper_highlights(load_json("paper-highlights.json"), publications, projects)
-    project_groups = group_projects(projects, load_json("project-places.json"))
+    projects = load_json("projects.json")
+    shared = {
+        "publications": publications,
+        "conferences": conferences,
+        "image_sizes": load_json("image-sizes.json"),
+        "about_media": build_about_media(),
+        "project_card_media": build_project_card_media(projects),
+        "paper_highlights": build_paper_highlights(load_json("paper-highlights.json"), publications, projects),
+    }
+    for lang in LANGS:
+        build_language(env, Words(lang), shared)
+    print(f"Wrote site under {DIST}")
+
+
+def build_language(env: Environment, t: Words, shared: dict) -> None:
+    """Every page in one language, from the English data with that language's translation laid over it."""
+    lang = t.lang
+    out = DIST / lang_prefix(lang)
+    over = lang_file(lang)
+
+    def page(rel: str, template: str, path: str, nav_active: str | None, **values) -> None:
+        html_text = env.get_template(template).render(**render_ctx(path, nav_active, t), owner=about, **values)
+        write(out / rel, localize_links(html_text, lang))
+
+    about = deep_merge(load_json("about.json"), over.get("about", {}))
+    publications, conferences = shared["publications"], shared["conferences"]
+    image_sizes, about_media = shared["image_sizes"], shared["about_media"]
+    project_card_media = shared["project_card_media"]
+    projects = enrich_projects(
+        [deep_merge(p, over.get("projects", {}).get(p["slug"], {})) for p in load_json("projects.json")], publications
+    )
+    places = [deep_merge(p, over.get("places", {}).get(p["key"], {})) for p in load_json("project-places.json")]
+    titles = {p["slug"]: p["title"] for p in projects}
+    paper_highlights = [
+        {**h, **over.get("highlights", {}).get(h["doi"], {}), "project_title": titles.get(h.get("project"), "")}
+        for h in shared["paper_highlights"]
+    ]
+    project_groups = group_projects(projects, places, t)
 
     pubs_sorted = initial_publications_sorted(publications)
     conf_sorted = initial_conferences_sorted(conferences)
@@ -1032,124 +1199,128 @@ def main() -> None:
     name = about["name"]
     role = about["landing"]["role"]
     portrait = portrait_share_image()
-    portrait_alt = f"Portrait of {name}"
+    portrait_alt = t("portrait_alt", name=name)
     pubs_image, pubs_alt = portrait, portrait_alt
-    pubs_text = f"{len(publications)} publications on hydrogen in fusion materials and plasma spectroscopy."
+    pubs_text = t("share_publications", n=len(publications))
     if paper_highlights:
         newest = paper_highlights[0]
         newest_src = source_path_for_site_asset(newest["image"])
         if newest_src:
             pubs_image, pubs_alt = save_share_image(open_flat(newest_src), "publications"), newest["alt"]
-        pubs_text = f"Latest: {newest['pub']['title']} ({newest['pub']['venue_abbr']} {newest['pub']['year']}). {pubs_text}"
+        pubs_text = t(
+            "share_publications_latest",
+            title=newest["pub"]["title"],
+            venue=newest["pub"]["venue_abbr"],
+            year=newest["pub"]["year"],
+            rest=pubs_text,
+        )
 
     doors = [
         {
             "href": "publications.html",
             "count": len(publications),
-            "label": "publications",
-            "note": f"since {min(int(p['year']) for p in publications)}",
+            "label": t("door_publications", n=len(publications)),
+            "note": t("door_publications_note", year=min(int(p["year"]) for p in publications)),
         },
         {
             "href": "conferences.html",
             "count": len(own),
-            "label": "conference talks and posters",
-            "note": f"{abroad} of them international",
+            "label": t("door_conferences", n=len(own)),
+            "note": t("door_conferences_note", n=abroad),
         },
         {
             "href": "projects.html",
             "count": len(projects),
-            "label": "projects",
-            "note": "devices, experiments, software",
+            "label": t("door_projects", n=len(projects)),
+            "note": t("door_projects_note"),
         },
     ]
 
-    write(
-        DIST / "index.html",
-        env.get_template("pages/index.html").render(
-            **render_ctx(nav_active="home"),
-            about=about,
-            about_media=about_media,
-            landing_cards=landing_cards(about["landing"]["cards"], projects, project_card_media),
-            feature={
-                **landing_cards([about["landing"]["feature"]], projects, project_card_media)[0],
-                "photo": save_optimized_image(
-                    source_path_for_site_asset(about["landing"]["feature"]["photo"]),
-                    "landing/feature.webp",
-                    max_width=1120,
-                    quality=84,
-                ),
-            },
-            newest=paper_highlights[0] if paper_highlights else None,
-            doors=doors,
-            career_path=career_path(about["experience"]),
-            project_count=len(projects),
-            paper_count=len(publications),
-            landing_papers=[
-                next(h for h in paper_highlights if publication_doi_key(h["doi"]) == publication_doi_key(doi))
-                for doi in about["landing"]["papers"]
-            ],
-            share=share_meta(
-                name, f"{about['landing']['headline']} {role[0].upper()}{role[1:]}.", portrait, portrait_alt
+    page(
+        "index.html",
+        "pages/index.html",
+        "",
+        "home",
+        about=about,
+        about_media=about_media,
+        landing_cards=landing_cards(about["landing"]["cards"], projects, project_card_media),
+        feature={
+            **landing_cards([about["landing"]["feature"]], projects, project_card_media)[0],
+            "photo": save_optimized_image(
+                source_path_for_site_asset(about["landing"]["feature"]["photo"]),
+                "landing/feature.webp",
+                max_width=1120,
+                quality=84,
             ),
+        },
+        newest=paper_highlights[0] if paper_highlights else None,
+        doors=doors,
+        career_path=career_path(about["experience"], t("present")),
+        project_count=len(projects),
+        paper_count=len(publications),
+        landing_papers=[
+            next(h for h in paper_highlights if publication_doi_key(h["doi"]) == publication_doi_key(doi))
+            for doi in about["landing"]["papers"]
+        ],
+        share=share_meta(
+            name, t("share_home", headline=about["landing"]["headline"], role=role[:1].upper() + role[1:]), portrait, portrait_alt
         ),
     )
-    write(
-        DIST / "cv.html",
-        env.get_template("pages/cv.html").render(
-            **render_ctx("cv.html", nav_active="cv"),
-            about=about,
-            doors=doors,
-            about_media=about_media,
-            share=share_meta(
-                f"{name}: CV",
-                f"{about['title']}. {about['position']}, {about['location']}.",
-                portrait,
-                portrait_alt,
-            ),
+    page(
+        "cv.html",
+        "pages/cv.html",
+        "cv.html",
+        "cv",
+        about=about,
+        doors=doors,
+        about_media=about_media,
+        share=share_meta(
+            t("title_cv", name=name),
+            f"{about['title']}. {about['position']}, {about['location']}." if lang == "en" else about["profile"],
+            portrait,
+            portrait_alt,
         ),
     )
-    write(
-        DIST / "projects.html",
-        env.get_template("pages/projects.html").render(
-            **render_ctx("projects.html", nav_active="projects"),
-            project_groups=project_groups,
-            image_sizes=image_sizes,
-            project_card_media=project_card_media,
-            share=share_meta(
-                f"{name}: Projects",
-                f"{len(projects)} projects: laboratory devices, plasma diagnostics, experiments and open software.",
-                *(projects_share_image([p for g in project_groups for p in g["projects"]]) or (portrait, portrait_alt)),
-            ),
+    page(
+        "projects.html",
+        "pages/projects.html",
+        "projects.html",
+        "projects",
+        project_groups=project_groups,
+        image_sizes=image_sizes,
+        project_card_media=project_card_media,
+        share=share_meta(
+            t("title_projects", name=name),
+            t("share_projects", n=len(projects)),
+            *(projects_share_image([p for g in project_groups for p in g["projects"]]) or (portrait, portrait_alt)),
         ),
     )
-    write(
-        DIST / "publications.html",
-        env.get_template("pages/publications.html").render(
-            **render_ctx("publications.html", nav_active="publications"),
-            publications=publications,
-            publications_sorted=pubs_sorted,
-            paper_highlights=paper_highlights,
-            more_papers=papers_beyond(paper_highlights, publications),
-            share=share_meta(f"{name}: Publications", pubs_text, pubs_image, pubs_alt),
-        ),
+    page(
+        "publications.html",
+        "pages/publications.html",
+        "publications.html",
+        "publications",
+        publications=publications,
+        publications_sorted=pubs_sorted,
+        paper_highlights=paper_highlights,
+        more_papers=papers_beyond(paper_highlights, publications),
+        share=share_meta(t("title_publications", name=name), pubs_text, pubs_image, pubs_alt),
     )
-    write(
-        DIST / "conferences.html",
-        env.get_template("pages/conferences.html").render(
-            **render_ctx("conferences.html", nav_active="conferences"),
-            conferences_sorted=conf_sorted,
-            share=share_meta(
-                f"{name}: Conferences",
-                f"{abroad} international and {len(own) - abroad} domestic conference contributions on "
-                "plasma–surface interaction, "
-                f"hydrogen and spectroscopy, and {len(conferences) - len(own)} presentations by students.",
-                *conferences_share_image(),
-            ),
+    page(
+        "conferences.html",
+        "pages/conferences.html",
+        "conferences.html",
+        "conferences",
+        conferences_sorted=conf_sorted,
+        share=share_meta(
+            t("title_conferences", name=name),
+            t("share_conferences", intl=abroad, dom=len(own) - abroad, students=len(conferences) - len(own)),
+            conferences_share_image(),
+            t("share_conferences_alt", name=name),
         ),
     )
 
-    # dist/projects/<slug>/index.html
-    tpl_detail = env.get_template("pages/project_detail.html")
+    # <lang>/projects/<slug>/index.html
     projects_nav = [{"slug": p["slug"], "title": p["title"]} for g in project_groups for p in g["projects"]]
     in_order = [p for g in project_groups for p in g["projects"]]
     following = {
@@ -1160,30 +1331,27 @@ def main() -> None:
         slug = proj["slug"]
         share_src = source_path_for_site_asset(proj.get("imageUrl", ""))
         body_html, outline, project_meta = build_project_container_html(
-            slug, proj, image_sizes, project_card_media.get(slug)
+            slug, proj, image_sizes, project_card_media.get(slug), t
         )
-        write(
-            DIST / "projects" / slug / "index.html",
-            tpl_detail.render(
-                **render_ctx(f"projects/{slug}/", nav_active="projects"),
-                project=proj,
-                project_body=body_html,
-                outline=outline,
-                project_meta=project_meta,
-                projects_nav=projects_nav,
-                next_project=following[slug],
-                current_slug=slug,
-                share=share_meta(
-                    proj["title"],
-                    proj.get("summary", ""),
-                    save_share_image(open_flat(share_src), f"project-{slug}") if share_src else portrait,
-                    (proj.get("imageAlt") or proj["title"]) if share_src else portrait_alt,
-                ),
+        page(
+            f"projects/{slug}/index.html",
+            "pages/project_detail.html",
+            f"projects/{slug}/",
+            "projects",
+            project=proj,
+            project_body=body_html,
+            outline=outline,
+            project_meta=project_meta,
+            projects_nav=projects_nav,
+            next_project=following[slug],
+            current_slug=slug,
+            share=share_meta(
+                proj["title"],
+                proj.get("summary", ""),
+                save_share_image(open_flat(share_src), f"project-{slug}") if share_src else portrait,
+                (proj.get("imageAlt") or proj["title"]) if share_src else portrait_alt,
             ),
         )
-
-    print(f"Wrote site under {DIST}")
-
 
 if __name__ == "__main__":
     main()

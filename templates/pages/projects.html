@@ -8,7 +8,7 @@
 {%- endmacro %}
 
 {% set main_tag = "main" %}
-{% block head_title %}Arseniy Kuzmin: Projects{% endblock %}
+{% block head_title %}{{ t('title_projects', name=owner.name) }}{% endblock %}
 
 {% block head_extra %}
     <link rel="stylesheet" href="{{ asset_url('styles/rail.css') }}">
@@ -28,18 +28,19 @@
 
 {% block content %}
         <div class="rail-page">
-            <h1 class="visually-hidden">Projects</h1>
-            <aside class="page-rail" id="page-rail" aria-label="Find projects" data-noun="projects">
+{% set total = project_groups | map(attribute='projects') | map('length') | sum %}
+            <h1 class="visually-hidden">{{ t('projects_heading') }}</h1>
+            <aside class="page-rail" id="page-rail" aria-label="{{ t('projects_find_label') }}" data-all="{{ t('projects_count', n=total) }}" data-of="{{ t('projects_of', n=total) }}" data-of-short="{{ t('of_short', n=total) }}">
                 <div class="rail-box">
-                    <label class="rail-label" for="projectFilter">Find</label>
-                    <input type="search" id="projectFilter" class="rail-find" placeholder="Device, method…" autocomplete="off">
+                    <label class="rail-label" for="projectFilter">{{ t('find') }}</label>
+                    <input type="search" id="projectFilter" class="rail-find" placeholder="{{ t('projects_placeholder') }}" autocomplete="off">
                     <div class="rail-state">
-                        <p class="rail-count" role="status" data-rail-count>{{ project_groups | map(attribute='projects') | map('length') | sum }} projects</p>
-                        <button class="rail-clear is-idle" type="button" data-rail-clear>Clear</button>
+                        <p class="rail-count" role="status" data-rail-count>{{ t('projects_count', n=total) }}</p>
+                        <button class="rail-clear is-idle" type="button" data-rail-clear>{{ t('clear') }}</button>
                     </div>
                 </div>
                 <nav class="rail-box" aria-labelledby="rail-places">
-                    <p class="rail-label" id="rail-places">Places</p>
+                    <p class="rail-label" id="rail-places">{{ t('projects_places') }}</p>
                     <ul class="rail-places">
 {% for group in project_groups %}
                         <li><a href="projects.html#place-{{ group.key }}">{{ group.label | e }}{% if group.years %}<small>{{ group.years | e }}</small>{% endif %}</a></li>
@@ -48,11 +49,11 @@
                 </nav>
 {% include "partials/rail_years.html" %}
             </aside>
-{% set pill_text = "Find & places" %}
+{% set pill_text = t('projects_pill') %}
 {% include "partials/rail_controls.html" %}
             <div class="rail-main">
         <section class="projects-page">
-            <p class="rail-empty" data-rail-empty hidden>No projects match this search.</p>
+            <p class="rail-empty" data-rail-empty hidden>{{ t('projects_empty') }}</p>
 
 {% set counter = namespace(n=0) %}
 {% for group in project_groups %}
@@ -64,7 +65,7 @@
 {% set image_loading = "eager" if counter.n <= 4 else "lazy" %}
 {% set image_priority = "high" if counter.n <= 4 else "auto" %}
                 <article class="grid-item" id="{{ p.slug }}"{% if p.first_year %} data-years="{{ p.first_year }} {{ p.last_year }}"{% endif %}>
-                    <a class="project-card-cover" href="projects/{{ p.slug }}/" aria-label="Open project: {{ p.title | e }}"></a>
+                    <a class="project-card-cover" href="projects/{{ p.slug }}/" aria-label="{{ t('projects_open', title=p.title) }}"></a>
                     <figure class="project-card-media">
 {% set card_media = project_card_media.get(p.slug) if project_card_media else none %}
 {% if card_media %}
@@ -80,16 +81,16 @@
 {% endif %}
                     </figure>
                     <div class="project-card-body">
-                        <span class="project-card-meta">{{ p.category | default("Selected work") }}{% if p.period_short %} · {{ p.period_short }}{% endif %}</span>
+                        <span class="project-card-meta">{{ p.category or t('selected_work') }}{% if p.period_short %} · {{ p.period_short }}{% endif %}</span>
                         <h3>{{ p.title }}</h3>
                         <p>{{ p.summary }}</p>
 {% if p.related_papers or p.patents %}
-                        <div class="project-card-papers" aria-label="Project outputs">
+                        <div class="project-card-papers" aria-label="{{ t('projects_outputs') }}">
 {% for paper in p.related_papers %}
-                            <a class="project-paper-link" href="{{ paper.href | e }}" aria-label="Publication: {{ paper.title | clean_publication_title | e }}" title="{{ paper.title | clean_publication_title | e }}">{{ paper.short_label | e }}</a>
+                            <a class="project-paper-link" href="{{ paper.href | e }}" aria-label="{{ t('publication_named', title=paper.title | clean_publication_title) }}" title="{{ paper.title | clean_publication_title | e }}">{{ paper.short_label | e }}</a>
 {% endfor %}
 {% for patent in p.patents | default([]) %}
-                            <a class="project-paper-link project-patent-link" href="{{ patent.url | e }}" target="_blank" rel="noopener noreferrer" aria-label="Patent: {{ patent.label | e }}" title="Patent: {{ patent.label | e }}">Patent {{ patent.label | e }}</a>
+                            <a class="project-paper-link project-patent-link" href="{{ patent.url | e }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t('patent_named', label=patent.label) }}" title="{{ t('patent_named', label=patent.label) }}">{{ t('patent_short', label=patent.label) }}</a>
 {% endfor %}
                         </div>
 {% endif %}
@@ -101,7 +102,7 @@
 {% endfor %}
         </section>
             </div>
-            <nav class="year-bar" aria-label="Go to a year" data-year-bar></nav>
+            <nav class="year-bar" aria-label="{{ t('go_to_year') }}" data-year-bar></nav>
         </div>
 {% endblock %}
 

@@ -9,14 +9,17 @@ var PageRail = (function () {
     var count = rail.querySelector('[data-rail-count]');
     var clear = rail.querySelector('[data-rail-clear]');
     var empty = document.querySelector('[data-rail-empty]');
-    var noun = rail.getAttribute('data-noun');
+    // The page writes its counts out in its own language: "{shown} of 16 projects", "16 projects".
+    var ofText = rail.getAttribute('data-of');
+    var ofShort = rail.getAttribute('data-of-short');
+    var allText = rail.getAttribute('data-all');
     var rest = rail.getAttribute('data-rest');
     var restText = pillText.textContent;
     var label = restText;
     var open = false;
 
     function paint() {
-        pillText.textContent = open ? 'Done' : label;
+        pillText.textContent = open ? (window.UI_TEXT && window.UI_TEXT.done) || 'Done' : label;
         pill.setAttribute('aria-expanded', open ? 'true' : 'false');
         root.classList.toggle('rail-open', open);
     }
@@ -58,11 +61,11 @@ var PageRail = (function () {
     return {
         // What is on the page now; `active` is true while a filter narrows it.
         status: function (shown, total, active) {
-            count.textContent = !active && rest ? rest : (active ? shown + ' of ' + total : total) + ' ' + noun;
+            count.textContent = active ? ofText.replace('{shown}', shown) : rest || allText;
             count.classList.toggle('is-rest', !active && Boolean(rest));
             clear.classList.toggle('is-idle', !active);
             if (empty) empty.hidden = shown > 0;
-            label = active ? shown + ' of ' + total : restText;
+            label = active ? ofShort.replace('{shown}', shown) : restText;
             paint();
         },
         close: function () {

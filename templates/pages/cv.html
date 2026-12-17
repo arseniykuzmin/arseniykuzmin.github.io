@@ -1,6 +1,6 @@
 {% extends "base_build.html" %}
 
-{% block head_title %}Arseniy Kuzmin: CV{% endblock %}
+{% block head_title %}{{ t('title_cv', name=about.name) }}{% endblock %}
 
 {% block head_extra %}
     <link rel="stylesheet" href="{{ asset_url('styles/about.css') }}">
@@ -37,11 +37,11 @@
                 <h1 id="title">{{ about.name | e }}</h1>
                 <p class="about-role">{{ about.title | e }}</p>
                 <p id="profile">{{ about.profile | e }}</p>
-                <div class="about-contact" aria-label="Contact and working languages">
+                <div class="about-contact" aria-label="{{ t('cv_contact_label') }}">
                     <a class="about-button" href="https://github.com/queezz" target="_blank" rel="noopener noreferrer"><img src="img/github.svg" alt="" width="24" height="24">GitHub</a>
                     <a class="about-button" href="https://scholar.google.co.jp/citations?user=pGPepnYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><img src="img/google-scholar.svg" alt="" width="24" height="24">Google Scholar</a>
                     <span class="email-hint">
-                        <button class="email-user-copy" type="button" data-copy-text="{{ about.email_user | e }}" aria-label="Copy email username">{{ about.email_user | e }}</button>
+                        <button class="email-user-copy" type="button" data-copy-text="{{ about.email_user | e }}" aria-label="{{ t('copy_email_user') }}">{{ about.email_user | e }}</button>
                         <span>{{ about.email_domain_hint | e }}</span>
                     </span>
                     <span>{{ about.communication_note | e }}</span>
@@ -51,7 +51,7 @@
 
         <section class="landing-section capabilities-section" aria-labelledby="capabilities-title">
             <header class="landing-section-header">
-                <h2 id="capabilities-title">What I work on</h2>
+                <h2 id="capabilities-title">{{ t('cv_what_i_work_on') }}</h2>
             </header>
             <div class="capabilities-overview" id="skills">
                 <div class="capability-list">
@@ -66,11 +66,11 @@
 {% endfor %}
                 </div>
                 <details class="toolbox-disclosure reveal-item">
-                    <summary>Toolbox: code/data &middot; modeling &middot; DAQ/control &middot; CAD/mechanical design</summary>
+                    <summary>{{ t('cv_toolbox') }}</summary>
                     <div class="toolbox-panel">
 {% for group in about.toolbox %}
                         <p class="toolbox-group">
-                            <span class="toolbox-group-label">{{ group["label"] | e }}:</span>
+                            <span class="toolbox-group-label">{{ group["label"] | e }}{{ ':' if lang != 'ja' else '：' }}</span>
                             <span class="toolbox-items">
 {% for tool in group["items"] %}
                                 <span>{{ tool | e }}</span>
@@ -85,8 +85,8 @@
 
         <section class="landing-section education-section" aria-labelledby="education-title">
             <header class="landing-section-header">
-                <h2 id="education-title">Education</h2>
-                <p>MEPhI, Moscow</p>
+                <h2 id="education-title">{{ t('cv_education') }}</h2>
+                <p>{{ t('cv_education_place') }}</p>
             </header>
             <div class="education-container" id="education">
 {% for ed in about.education %}
@@ -110,8 +110,8 @@
 
         <section class="landing-section experience-section" aria-labelledby="experience-title">
             <header class="landing-section-header">
-                <h2 id="experience-title">Experience</h2>
-                <p>2006–present</p>
+                <h2 id="experience-title">{{ t('cv_experience') }}</h2>
+                <p>{{ t('cv_experience_years') }}</p>
             </header>
             <div class="experience-container" id="experience">
 {% for exp in about.experience %}
@@ -122,7 +122,7 @@
                             <span class="experience-employer">{{ exp.employer | e }} / {{ exp.location | e }}</span>
                         </span>
                         <span class="experience-meta">
-                            <span class="experience-dates">{{ exp.startDate | e }}–{{ exp.endDate | lower | e }}</span>
+                            <span class="experience-dates">{{ exp.startDate | e }}–{{ t('present') if exp.endDate == 'Present' else exp.endDate }}</span>
                         </span>
                     </summary>
                     <div class="experience-description">
@@ -134,7 +134,7 @@
             </div>
         </section>
 
-        <nav class="about-onward" aria-label="The work itself">
+        <nav class="about-onward" aria-label="{{ t('cv_the_work') }}">
 {% for door in doors | reverse %}
             <a class="about-button" href="{{ door.href }}">{{ door.count }} {{ door.label | e }}</a>
 {% endfor %}

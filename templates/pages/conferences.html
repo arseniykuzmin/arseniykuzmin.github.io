@@ -1,8 +1,8 @@
 {% extends "base_build.html" %}
-{% from "macros.html" import conference_item %}
+{% from "macros.html" import conference_item with context %}
 
 {% set main_tag = "main" %}
-{% block head_title %}Arseniy Kuzmin: Conferences{% endblock %}
+{% block head_title %}{{ t('title_conferences', name=owner.name) }}{% endblock %}
 
 {% block head_extra %}
     <link rel="stylesheet" href="{{ asset_url('styles/rail.css') }}">
@@ -23,36 +23,37 @@
 {% block content %}
 {% set own = conferences_sorted | rejectattr("student") | list %}
         <div class="rail-page">
-            <h1 class="visually-hidden">Conferences</h1>
-            <aside class="page-rail" id="page-rail" aria-label="Find conferences" data-noun="contributions" data-rest="in all {{ conferences_sorted | length }} contributions">
+{% set total = conferences_sorted | length %}
+            <h1 class="visually-hidden">{{ t('conf_heading') }}</h1>
+            <aside class="page-rail" id="page-rail" aria-label="{{ t('conf_find_label') }}" data-all="{{ t('conf_count', n=total) }}" data-of="{{ t('conf_of', n=total) }}" data-of-short="{{ t('of_short', n=total) }}" data-rest="{{ t('conf_in_all', n=total) }}">
                 <div class="rail-box">
-                    <label class="rail-label" for="conferenceFilter">Find</label>
-                    <input type="search" id="conferenceFilter" class="rail-find" placeholder="Title, meeting, city…" autocomplete="off">
+                    <label class="rail-label" for="conferenceFilter">{{ t('find') }}</label>
+                    <input type="search" id="conferenceFilter" class="rail-find" placeholder="{{ t('conf_placeholder') }}" autocomplete="off">
                     <div class="rail-state">
-                        <p class="rail-count is-rest" role="status" data-rail-count>in all {{ conferences_sorted | length }} contributions</p>
-                        <button class="rail-clear is-idle" type="button" data-rail-clear>Clear</button>
+                        <p class="rail-count is-rest" role="status" data-rail-count>{{ t('conf_in_all', n=total) }}</p>
+                        <button class="rail-clear is-idle" type="button" data-rail-clear>{{ t('clear') }}</button>
                     </div>
                 </div>
                 <nav class="rail-box" aria-labelledby="rail-sets">
-                    <p class="rail-label" id="rail-sets">Show</p>
+                    <p class="rail-label" id="rail-sets">{{ t('show') }}</p>
                     <ul class="rail-sets">
                         <li>
-                            <a data-set="all" href="conferences.html" aria-current="true">My contributions <span>{{ own | length }}</span></a>
+                            <a data-set="all" href="conferences.html" aria-current="true">{{ t('conf_mine') }} <span>{{ own | length }}</span></a>
                             <ul>
 {% for scope in ("international", "domestic") %}
-                                <li><a data-set="{{ scope }}" href="conferences.html?view={{ scope }}">{{ scope | capitalize }} <span>{{ own | selectattr("scope", "equalto", scope) | list | length }}</span></a></li>
+                                <li><a data-set="{{ scope }}" href="conferences.html?view={{ scope }}">{{ t('conf_' + scope) }} <span>{{ own | selectattr("scope", "equalto", scope) | list | length }}</span></a></li>
 {% endfor %}
                             </ul>
                         </li>
-                        <li><a data-set="students" href="conferences.html?view=students">Presented by students <span>{{ (conferences_sorted | length) - (own | length) }}</span></a></li>
+                        <li><a data-set="students" href="conferences.html?view=students">{{ t('conf_students') }} <span>{{ (conferences_sorted | length) - (own | length) }}</span></a></li>
                     </ul>
                 </nav>
 {% include "partials/rail_years.html" %}
             </aside>
-{% set pill_text = "Find" %}
+{% set pill_text = t('conf_pill') %}
 {% include "partials/rail_controls.html" %}
             <div class="rail-main">
-        <p class="rail-empty" data-rail-empty hidden>No contributions match this search.</p>
+        <p class="rail-empty" data-rail-empty hidden>{{ t('conf_empty') }}</p>
 
         <div class="citations paper-grid" id="conference-list">
 {% for conf in conferences_sorted %}
@@ -60,7 +61,7 @@
 {% endfor %}
         </div>
             </div>
-            <nav class="year-bar" aria-label="Go to a year" data-year-bar></nav>
+            <nav class="year-bar" aria-label="{{ t('go_to_year') }}" data-year-bar></nav>
         </div>
 {% endblock %}
 

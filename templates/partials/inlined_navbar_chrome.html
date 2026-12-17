@@ -31,8 +31,9 @@ function applyStoredOrSystemTheme() {
 function updateToggleIcon() {
     const toggleButton = document.getElementById('darkModeToggle');
     const isDark = document.documentElement.classList.contains('dark-mode');
+    const words = window.UI_TEXT || {};
     if (toggleButton) {
-        const action = isDark ? 'Light theme' : 'Dark theme';
+        const action = isDark ? words.theme_light || 'Light theme' : words.theme_dark || 'Dark theme';
         toggleButton.querySelector('.theme-icon').textContent = isDark ? '🌝' : '🌚';
         toggleButton.querySelector('.theme-label').textContent = action;
         toggleButton.setAttribute('aria-label', action);
@@ -128,10 +129,26 @@ function setupHeaderScrollTitle() {
     window.addEventListener('resize', updateHeaderHeight);
 }
 
+// The language list closes like a menu: a click elsewhere or Escape.
+function setupLanguageMenu() {
+    const menu = document.querySelector('.lang-menu');
+    if (!menu) return;
+    document.addEventListener('click', (e) => {
+        if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.open) {
+            menu.open = false;
+            menu.querySelector('summary').focus();
+        }
+    });
+}
+
 function initNavbarChrome() {
     setupDarkModeToggle();
     setupPrimaryNav();
     setupHeaderScrollTitle();
+    setupLanguageMenu();
 }
 
 if (document.readyState === 'loading' && !document.querySelector('.site-header')) {
@@ -143,7 +160,7 @@ if (document.readyState === 'loading' && !document.querySelector('.site-header')
     <script src="{{ asset_url('scripts/scroltotop.js') }}"></script>
 
     <!-- Floating button to go back to the top -->
-    <button class="scroll-to-top-button" id="scrollToTopButton" type="button" aria-label="Back to top" aria-hidden="true">
+    <button class="scroll-to-top-button" id="scrollToTopButton" type="button" aria-label="{{ t('back_to_top') }}" aria-hidden="true">
         <span class="scroll-to-top-arrow"></span>
-        <span class="scroll-to-top-label">Back to top</span>
+        <span class="scroll-to-top-label">{{ t('back_to_top') }}</span>
     </button>
