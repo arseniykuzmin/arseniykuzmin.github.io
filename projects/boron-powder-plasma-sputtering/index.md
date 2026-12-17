@@ -37,7 +37,7 @@ worked on it for a couple of months and then moved on to other projects. The old
 laboratory continued in this direction and later did substantial work on boron
 irradiation.
 
-I came back to it around 2024, after an ITER DivSOL meeting where boron was
+I came back to it around 2024, after an ITPA DivSOL meeting where boron was
 again a central subject: boronization, boron powder, wall conditioning and
 plasma-facing surfaces. By then my own setup, [PIHTI](projects/pihti-setup/),
 had matured, with its vacuum system, plasma source and diagnostics. I bought
