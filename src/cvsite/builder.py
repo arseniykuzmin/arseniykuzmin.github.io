@@ -529,7 +529,7 @@ def projects_share_image(projects: list[dict]) -> tuple[dict, str] | None:
 def conferences_share_image() -> tuple[dict, str]:
     """A drawn picture: the list has none of its own. tests/test_share_picture.py keeps it in step with the list."""
     im = open_flat(ROOT / "img" / "share" / "conferences.jpg")
-    alt = "A conference badge with Arseniy Kuzmin's portrait, and a globe with a dot for each country of the meetings"
+    alt = "A conference badge with Arseniy Kuzmin's portrait, in front of a globe with a dot for each country"
     return save_share_image(im, "conferences"), alt
 
 
