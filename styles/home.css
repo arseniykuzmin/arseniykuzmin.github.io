@@ -442,3 +442,27 @@ html.dark-mode .home .home-more,
 html.dark-mode .home .home-button:not(.is-main):hover {
     color: var(--home-accent);
 }
+
+/* A phone shows the icons alone, in one row. The names stay for screen readers. */
+@media (max-width: 560px) {
+    .home-button.has-icon {
+        justify-content: center;
+        width: 44px;
+        padding: 0;
+    }
+
+    .home-button.has-icon img {
+        width: 28px;
+        height: 28px;
+        margin: 0;
+    }
+
+    .home-button.has-icon span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
