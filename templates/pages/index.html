@@ -43,7 +43,7 @@
         </section>
 
         <section class="home-section" id="work" aria-labelledby="work-title">
-            <h2 id="work-title">What I do</h2>
+            <h2 id="work-title">What I do <a class="home-more" href="projects.html">All {{ project_count }} projects</a></h2>
             <a class="home-card home-feature" href="{{ feature.href }}">
                 <span class="home-feature-pictures">
                     <img class="home-feature-photo" src="{{ feature.photo.url }}" alt="{{ feature.photo_alt | e }}" width="{{ feature.photo.width }}" height="{{ feature.photo.height }}" decoding="async">
@@ -65,20 +65,33 @@
                 </a>
 {% endfor %}
             </div>
+            <p class="home-tools"><img src="img/github.svg" alt="" width="24" height="24"><span>Open on GitHub:
+{% for tool in about.landing.tools %}
+                <a href="projects/{{ tool.project }}/">{{ tool.name | e }}</a>{{ "," if not loop.last else "." }}
+{% endfor %}
+            </span></p>
         </section>
 
 {% if newest %}
         <section class="home-section" aria-labelledby="newest-title">
-            <h2 id="newest-title">Newest paper</h2>
+            <h2 id="newest-title">Papers, each in one picture <a class="home-more" href="publications.html">See all {{ drawn_count }}</a></h2>
             <a class="home-paper" href="publications.html">
                 <span class="home-card-picture is-wide">{{ themed({"url": newest.media.url, "width": newest.media.width, "height": newest.media.height, "dark": newest.dark_media}, newest.alt) }}</span>
                 <span class="home-card-picture is-tall">{{ themed({"url": newest.tall_media.url, "width": newest.tall_media.width, "height": newest.tall_media.height, "dark": newest.dark_tall_media}, newest.alt) }}</span>
                 <span class="home-card-words">
-                    <span class="home-paper-venue">{{ newest.pub.venue_abbr | e }} {{ newest.pub.year }}{% if newest.project == feature.project %}, measured with PIHTI{% endif %}</span>
+                    <span class="home-paper-venue"><b>Newest:</b> {{ newest.pub.venue_abbr | e }} {{ newest.pub.year }}{% if newest.project == feature.project %}, measured with PIHTI{% endif %}</span>
                     <strong>{{ newest.pub.title | clean_publication_title | e }}</strong>
                     <span>{{ newest.takeaway | e }}</span>
                 </span>
             </a>
+            <div class="home-thumbs">
+{% for h in landing_papers %}
+                <a class="home-card" href="publications.html#card-{{ h.pub.anchor_id }}">
+                    <span class="home-card-picture">{{ themed({"url": h.tall_media.url, "width": h.tall_media.width, "height": h.tall_media.height, "dark": h.dark_tall_media}, h.alt) }}</span>
+                    <span class="home-card-words"><strong>{{ h.era | e }}, {{ h.pub.year }}</strong></span>
+                </a>
+{% endfor %}
+            </div>
         </section>
 {% endif %}
 

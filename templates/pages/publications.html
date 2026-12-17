@@ -63,7 +63,7 @@ if (/^#paper-/.test(location.hash) || /[?&]view=(all|corresponding)\b/.test(loca
         <section class="citations highlight-grid" aria-label="Highlighted papers">
 {% for h in paper_highlights %}
 {% set pub = h.pub %}
-            <article class="paper-card highlight-card" data-years="{{ pub.year | e }}" data-paper="{{ pub.anchor_id | e }}" style="--badge-hue: {{ pub.badge_hue }}">
+            <article class="paper-card highlight-card" id="card-{{ pub.anchor_id | e }}" data-years="{{ pub.year | e }}" data-paper="{{ pub.anchor_id | e }}" style="--badge-hue: {{ pub.badge_hue }}">
                 <a class="highlight-media{% if h.dark_media %} has-dark{% endif %}" href="{{ (h.full.url or h.image) | e }}"{% if h.tall_full %} data-figure-tall="{{ h.tall_full.url | e }}"{% endif %}{% if h.dark_full %} data-figure-dark="{{ h.dark_full.url | e }}"{% endif %}{% if h.dark_tall_full %} data-figure-dark-tall="{{ h.dark_tall_full.url | e }}"{% endif %} data-figure aria-label="Enlarge the figures: {{ pub.title | clean_publication_title | e }}">
 {% if h.media %}
                     <picture{% if h.dark_media %} class="theme-light"{% endif %}>

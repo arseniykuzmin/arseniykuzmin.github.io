@@ -1039,6 +1039,12 @@ def main() -> None:
                 },
             ],
             career_path=career_path(about["experience"]),
+            project_count=len(projects),
+            drawn_count=len(paper_highlights),
+            landing_papers=[
+                next(h for h in paper_highlights if publication_doi_key(h["doi"]) == publication_doi_key(doi))
+                for doi in about["landing"]["papers"]
+            ],
             share=share_meta(
                 name, f"{about['landing']['headline']} {about['landing']['role'].capitalize()}.", portrait, portrait_alt
             ),

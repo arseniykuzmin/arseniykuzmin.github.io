@@ -126,6 +126,8 @@ html.dark-mode .home {
 }
 
 .home-more {
+    flex: none;
+    white-space: nowrap;
     color: var(--home-accent);
     font-size: 15px;
     text-decoration: underline;
@@ -248,6 +250,43 @@ html.dark-mode .home-card-picture .theme-dark {
 
 .home-card-picture.is-tall {
     display: none;
+}
+
+/* Three more papers. On a phone they stand in a row to swipe, the next one peeking in. */
+.home-thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.home-thumbs .home-card-words {
+    padding: 9px 14px 11px;
+}
+
+.home-thumbs strong {
+    font-size: 14.5px;
+}
+
+.home-tools {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 18px 0 0;
+    color: var(--home-text);
+    font-size: 15.5px;
+    line-height: 1.5;
+}
+
+.home-tools img {
+    flex: none;
+}
+
+.home .home-tools a {
+    color: var(--home-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 }
 
 .home-paper .home-card-words {
@@ -443,6 +482,25 @@ html.dark-mode .home-card-picture .theme-dark {
 
     .home-card-picture.is-tall {
         display: block;
+    }
+
+    .home-thumbs {
+        display: flex;
+        gap: 12px;
+        margin-inline: -20px;
+        padding-inline: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 20px;
+    }
+
+    .home-thumbs .home-card {
+        flex: 0 0 78%;
+        scroll-snap-align: start;
+    }
+
+    .home-tools {
+        align-items: flex-start;
     }
 
     .home-path {

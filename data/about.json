@@ -40,6 +40,13 @@
                 "text": "The same skills work elsewhere: a patented filter that reveals flaws in welds, solar desalination of sea water, and a way to measure how strongly living cells adhere."
             }
         ],
+        "papers": ["10.1016/j.nme.2018.11.009", "10.1016/j.jnucmat.2014.12.092", "10.1016/j.jnucmat.2010.10.054"],
+        "tools": [
+            {"project": "echelle-spectrometer-gui", "name": "echelle spectra"},
+            {"project": "fulcher-alpha-analizer", "name": "hydrogen temperatures from light"},
+            {"project": "plasma-device-control-unit", "name": "plasma control unit"},
+            {"project": "pihti-setup", "name": "PIHTI in 3D CAD"}
+        ],
         "contact_title": "Contact",
         "contact": "Questions about the work, ideas and suggestions are welcome:"
     },

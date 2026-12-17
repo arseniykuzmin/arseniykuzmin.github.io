@@ -329,6 +329,7 @@ html.dark-mode .set-line a {
 }
 
 .highlight-card {
+    scroll-margin-top: calc(var(--header-height) + 14px); /* the landing page links to single cards */
     gap: 0;
     padding: 0;
     overflow: hidden;
