@@ -74,13 +74,22 @@ html.dark-mode .home {
 }
 
 .home-button {
-    padding: 9px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding: 6px 16px;
     color: var(--home-ink);
     border: 1px solid var(--home-line);
     border-radius: 7px;
     font-size: 15px;
     line-height: 1.25;
     text-decoration: none;
+}
+
+.home-button img {
+    margin-left: -5px;
 }
 
 .home-button:hover {
