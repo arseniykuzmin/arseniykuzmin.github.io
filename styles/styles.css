@@ -472,20 +472,7 @@ h3 span {
     margin: 0;
 }
 
-.site-footer .site-footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 4px 20px;
-    margin-top: 6px;
-}
-
 .site-footer a {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 32px;
     color: var(--link);
     text-decoration: none;
 }
@@ -495,26 +482,76 @@ h3 span {
     text-underline-offset: 3px;
 }
 
+/* Email, GitHub and Scholar: three equal round icons in one centred row,
+   each with a 44 px target. */
+.site-footer .site-footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.site-footer .site-footer-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.site-footer button.site-footer-icon {
+    cursor: copy;
+}
+
+.site-footer .site-footer-icon img {
+    display: block;
+    width: 30px;
+    height: 30px;
+}
+
+/* Scholar's disc fills less of its box than the other two. */
+.site-footer .site-footer-icon img.site-footer-scholar {
+    width: 32.4px;
+    height: 32.4px;
+}
+
+.site-footer .site-footer-icon:hover {
+    transform: translateY(-2px);
+}
+
+.site-footer .site-footer-icon:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 0;
+}
+
+.site-footer .site-footer-note {
+    min-height: 1.5em;
+    margin-top: 4px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-footer .site-footer-icon {
+        transition: none;
+    }
+
+    .site-footer .site-footer-icon:hover {
+        transform: none;
+    }
+}
+
 .site-footer .site-footer-name {
     display: inline;
     font-weight: 700;
-}
-
-.site-footer .email-hint {
-    white-space: nowrap;
-}
-
-.site-footer .email-user-copy {
-    padding: 0;
-    color: var(--link);
-    background: none;
-    border: 0;
-    cursor: copy;
-    font: inherit;
-}
-
-.site-footer .email-user-copy[data-copied="true"]::after {
-    content: " (copied)";
 }
 
 /* Room for the round button that floats in the corner. */

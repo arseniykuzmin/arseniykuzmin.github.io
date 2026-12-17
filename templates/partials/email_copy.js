@@ -1,11 +1,17 @@
 (function () {
-    var copyButtons = document.querySelectorAll('.email-user-copy[data-copy-text]');
+    var copyButtons = document.querySelectorAll('button[data-copy-text]');
     copyButtons.forEach(function (button) {
         button.addEventListener('click', function () {
             var text = button.getAttribute('data-copy-text') || '';
             if (!text) return;
+            // A button that shows no text copies the whole address and says so
+            // in a note: the address is put together only here, on a click.
+            var domain = button.getAttribute('data-copy-domain');
+            if (domain) text = text + '@' + domain;
+            var note = document.getElementById(button.getAttribute('data-copy-note') || '');
 
             function markCopied() {
+                if (note) note.textContent = 'Copied: ' + text;
                 button.dataset.copied = 'true';
                 window.setTimeout(function () {
                     delete button.dataset.copied;
@@ -13,9 +19,10 @@
             }
 
             function selectButtonText() {
+                if (note) note.textContent = text;
                 if (!window.getSelection || !document.createRange) return;
                 var range = document.createRange();
-                range.selectNodeContents(button);
+                range.selectNodeContents(note || button);
                 var selection = window.getSelection();
                 selection.removeAllRanges();
                 selection.addRange(range);
