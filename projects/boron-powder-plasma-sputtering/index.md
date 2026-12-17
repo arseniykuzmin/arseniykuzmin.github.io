@@ -12,9 +12,9 @@ gallery:
       boron toward a sample placed in front of the target.
   - src: /projects/boron-powder-plasma-sputtering/2024-11-11-Boron-Deposition-Installation-03.jpg
     caption: >
-      Boron powder target with shielding SUS ring installed. The ring limits
-      ion access to unwanted areas, so the plasma sputters the boron powder
-      rather than surrounding hardware.
+      The boron powder target with its stainless-steel shielding ring. The ring
+      keeps ions away from the hardware around the target, so the plasma
+      sputters the boron powder.
   - src: /projects/boron-powder-plasma-sputtering/2024-11-11-Boron-Deposition-Installation-04.jpg
     caption: >
       View through the vacuum window onto the boron target and the first
@@ -22,17 +22,33 @@ gallery:
       the target for early film-deposition trials.
   - src: /projects/boron-powder-plasma-sputtering/2024-11-15-Boron2-03.jpg
     caption: >
-      Same target-sample geometry during deposition, with exposure adjusted to
-      show the hydrogen-argon plasma between the boron target and the sample.
+      The same target and sample during deposition, with the exposure adjusted
+      to show the hydrogen–argon plasma between them.
 ---
-This project has a long tail.
+Boron films are used on the walls of fusion devices, and I want to know what
+happens to such a surface under plasma. To make the films in the laboratory, I
+sputter boron powder: ions from a plasma knock boron atoms out of the powder,
+and the atoms settle on a sample.
 
-The first version started around 2012, just after my PhD, when I began upgrading my tungsten-carbon deposition device toward boron-film deposition. The idea was to sputter boron powder in plasma and use it as a practical laboratory route to boron-containing coatings. I worked on it for a couple of months, then moved on to other projects, while the old laboratory continued the direction and later did substantial work on boron irradiation.
+The first version dates from around 2012, just after my PhD, when I began to
+upgrade my [tungsten–carbon deposition device](projects/deposition-device/) for
+boron. The idea was a practical laboratory route to boron-containing coatings. I
+worked on it for a couple of months and then moved on to other projects. The old
+laboratory continued in this direction and later did substantial work on boron
+irradiation.
 
-The project came back strongly around 2024, after I attended an ITER DivSOL meeting where boron was again a central subject: boronization, boron powder, wall conditioning, and plasma-facing surfaces. By then my own setup had also matured. The vacuum system, plasma-source experience, diagnostics, and surface-analysis plans were no longer just pieces on a bench. They were enough to restart the boron work properly.
+I came back to it around 2024, after an ITER DivSOL meeting where boron was
+again a central subject: boronization, boron powder, wall conditioning and
+plasma-facing surfaces. By then my own setup, [PIHTI](projects/pihti-setup/),
+had matured, with its vacuum system, plasma source and diagnostics. I bought
+boron powder, built a new plasma source, and began to deposit boron films again.
+The apparatus is still changing and improving, and it already gives useful
+results.
 
-So I bought boron powder, built a new plasma source, and began depositing boron films again. The device is not a fixed commercial instrument, and it is not a one-off prototype. It is a research apparatus: always evolving, always being improved, and already producing useful results.
+What interests me is the surface itself. In a fusion device boron is more than a
+coating. It reacts with oxygen, hydrogen, carbon and the substrate, and it
+changes under plasma exposure. How useful it is depends on this chemistry. With
+a laboratory source we can make such surfaces deliberately, expose them under
+known conditions, and then measure what actually happened.
 
-The scientific target is the surface itself. In fusion devices, boron is not just "a coating." It reacts with oxygen, hydrogen, carbon, and the substrate; it changes under plasma exposure; and its usefulness depends on exactly that messy plasma-wall chemistry. A laboratory boron source lets us create those surfaces deliberately, expose them under known conditions, and then measure what actually happened.
-
-Several master theses have already grown from this work. The project now connects an old post-PhD idea with a current fusion-materials problem: controlled boron-film deposition as a route into in-situ studies of plasma-facing surface chemistry.
+Several master's theses have already grown from this work.

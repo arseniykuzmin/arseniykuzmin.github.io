@@ -5,7 +5,7 @@
     "alt": "Drawing of a nickel plate, half bare and half coated with a thin film. Hydrogen gas gets through the coated half no worse than through bare nickel, but a plasma adds 56–75 times less behind the film.",
     "era": "Kyoto",
     "project": "pihti-setup",
-    "takeaway": "A micrometre-thick B-N-O film on nickel lets hydrogen gas permeate as before, yet cuts the flux added by a plasma 56–75 times after 390 s, and 17–22 times at its peak. Overlapping grains would do this: gas passes between them, plasma particles land on them."
+    "takeaway": "A micrometer-thick B-N-O film on nickel lets hydrogen gas permeate as before, yet cuts the flux added by a plasma 56–75 times after 390 s, and 17–22 times at its peak. Overlapping grains would do this: gas passes between them, plasma particles land on them."
   },
   {
     "doi": "10.1016/j.fusengdes.2023.113462",
@@ -18,10 +18,10 @@
   {
     "doi": "10.1016/j.nme.2020.100872",
     "image": "/img/papers/nme2021-radial-atomic-flux.jpg",
-    "alt": "Drawing: ions and atoms hit the radiation shield from the plasma side. Behind it no ions are found, but neutral atoms still reach a probe, at 6% of the atomic flux in front.",
+    "alt": "Drawing: ions and atoms hit the radiation shield from the plasma side. Behind it no ions are found, but neutral atoms still reach a probe, at 6 % of the atomic flux in front.",
     "era": "QUEST",
     "project": "quest-permeation-experiments",
-    "takeaway": "Behind the plasma-facing components of QUEST, hydrogen arrives as atoms while the ion flux is negligible. The atomic flux there is about 6% of that just in front."
+    "takeaway": "Behind the plasma-facing components of QUEST, hydrogen arrives as atoms while the ion flux is negligible. The atomic flux there is about 6 % of that just in front."
   },
   {
     "doi": "10.1016/j.nme.2018.11.009",
@@ -34,26 +34,26 @@
   {
     "doi": "10.1016/j.nme.2017.03.027",
     "image": "/img/papers/nme2017-atomic-ion-flux.jpg",
-    "alt": "Drawing of an unconfined plasma column and a confined plasma ring in the same vessel. The column hits the top and bottom plates. The ring mostly hits the centre column, and the top plate gets about 10 times less hydrogen, the bottom plate 4 times less.",
+    "alt": "Drawing of an unconfined plasma column and a confined plasma ring in the same vessel. The column hits the top and bottom plates. The ring mostly hits the center column, and the top plate gets about 10 times less hydrogen, the bottom plate 4 times less.",
     "era": "QUEST",
     "project": "quest-permeation-experiments",
-    "takeaway": "An unconfined plasma in QUEST hits the top and bottom plates. A confined one mostly hits the centre column and sends the plates about 10 and 4 times less hydrogen. In the unconfined plasma, the flux behind the plasma-facing components stays nearly constant, about 2 × 10¹⁸ H s⁻¹ m⁻²."
+    "takeaway": "An unconfined plasma in QUEST hits the top and bottom plates. A confined one mostly hits the center column and sends the plates about 10 and 4 times less hydrogen. In the unconfined plasma, the flux behind the plasma-facing components stays nearly constant, about 2 × 10¹⁸ H m⁻² s⁻¹."
   },
   {
     "doi": "10.1016/j.vacuum.2016.04.025",
     "image": "/img/papers/vacuum2016-permeation-probes.jpg",
-    "alt": "Drawing: hydrogen hits a hot metal foil and a little leaks through. From a 1% ripple in the leak, the 10% waves in the incoming hydrogen are calculated back.",
+    "alt": "Drawing: hydrogen hits a hot metal foil and a little leaks through. From a 1 % ripple in the leak, the 10 % waves in the incoming hydrogen are calculated back.",
     "era": "QUEST",
     "project": "quest-permeation-experiments",
-    "takeaway": "Four fixed and one movable PdCu membrane probes map the atomic and ion hydrogen flux around QUEST. Fitting the permeated flux recovers the incident flux and resolves a 10% change, about 10¹⁷ H m⁻² s⁻¹."
+    "takeaway": "Four fixed and one movable PdCu membrane probes map the atomic and ion hydrogen flux around QUEST. Fitting the permeated flux recovers the incident flux and resolves a 10 % change, about 10¹⁷ H m⁻² s⁻¹."
   },
   {
     "doi": "10.1016/j.jnucmat.2014.12.092",
     "image": "/img/papers/jnm2015-quest-balance.jpg",
-    "alt": "Drawing: while the plasma runs, the metal wall keeps up to 80% of the injected hydrogen and the pump takes the rest. When the plasma stops, a burst of hydrogen comes back out.",
+    "alt": "Drawing: while the plasma runs, the metal wall keeps up to 80 % of the injected hydrogen and the pump takes the rest. When the plasma stops, a burst of hydrogen comes back out.",
     "era": "QUEST",
     "project": "quest-permeation-experiments",
-    "takeaway": "In discharges up to 820 s long, the all-metal wall of QUEST can keep 70–80% of the injected hydrogen, until a burst comes back when the plasma stops. Permeation probes count about four times more going in: most of it leaves again during the discharge."
+    "takeaway": "In discharges up to 820 s long, the all-metal wall of QUEST can keep 70–80 % of the injected hydrogen, until a burst comes back when the plasma stops. Permeation probes count about four times more going in: most of it leaves again during the discharge."
   },
   {
     "doi": "10.1016/j.jnucmat.2013.01.211",
@@ -69,7 +69,7 @@
     "alt": "Drawing of two competing processes: deuterium ions strip a carbon wall and the oxygen leaves with it, while other ions knock oxygen deeper. 100 eV ions push it in a little, and stripping 500 nm cleans the wall in 200 minutes. 400 eV ions push it deep, and cleaning strips 1000 nm in 90 minutes.",
     "era": "MEPhI · PhD",
     "project": "oxygen-removal-graphite-wall",
-    "takeaway": "Glow discharge cleaning removes oxygen from pyrolytic graphite once about 2 nm is sputtered. Carbon fibre composite, shown here, needs 500–1000 nm, because fast deuterium ions drive the oxygen into the bulk."
+    "takeaway": "Glow discharge cleaning removes oxygen from pyrolytic graphite once about 2 nm is sputtered. Carbon fiber composite, shown here, needs 500–1000 nm, because fast deuterium ions drive the oxygen into the bulk."
   },
   {
     "doi": "10.1016/j.jnucmat.2009.01.118",
@@ -77,14 +77,14 @@
     "alt": "Drawing: fast 1000 eV ions break carbon sheets and hydrogen is trapped in the damage. Slow 10 eV ions break nothing, yet a tenth as much hydrogen still gets in and stays.",
     "era": "MEPhI · PhD",
     "project": "hydrogen-retention-tore-supra",
-    "takeaway": "Carbon fibre composite traps deuterium even under ions too slow to break it: at 10 eV, a tenth as much as at 1000 eV. The paper proposes that slow ions activate surface sites, which split gas molecules and let them in. At equal dose, a lower ion flux traps more."
+    "takeaway": "Carbon fiber composite traps deuterium even under ions too slow to break it: at 10 eV, a tenth as much as at 1000 eV. The paper proposes that slow ions activate surface sites, which split gas molecules and let them in. At equal dose, a lower ion flux traps more."
   },
   {
     "doi": "10.21517/0202-3822-2009-32-3-30-34",
     "image": "/img/papers/vant2009-tore-supra.jpg",
-    "alt": "Drawing of the Tore Supra tokamak and one of its wall tiles cut open, with a depth scale. 95% of the fusion fuel sits in the skin, and 5% went deep: slices from as far as 9 mm all hold some.",
+    "alt": "Drawing of the Tore Supra tokamak and one of its wall tiles cut open, with a depth scale. 95 % of the fusion fuel sits in the skin, and 5 % went deep: slices from as far as 9 mm all hold some.",
     "era": "MEPhI · Master's",
     "project": "hydrogen-retention-tore-supra",
-    "takeaway": "In Tore Supra tiles after several campaigns, most deuterium sits in the deposits and the top surface layer, but about 5% diffused millimetres deep into the graphite."
+    "takeaway": "In Tore Supra tiles after several campaigns, most deuterium sits in the deposits and the top surface layer, but about 5 % diffused millimeters deep into the graphite."
   }
 ]

@@ -19,7 +19,8 @@
             </div>
 {% if pub.doi or pub.patent_url or pub.pdf_url or pub.html_url %}
             <div class="paper-actions">
-{% if pub.doi %}
+{# doi_down: the DOI leads to a page that is gone; the paper is linked as a PDF instead. #}
+{% if pub.doi and not pub.doi_down %}
                 <a class="paper-link" href="https://doi.org/{{ pub.doi | e }}" target="_blank" rel="noopener noreferrer">open DOI</a>
 {% endif %}
 {% if pub.patent_url %}

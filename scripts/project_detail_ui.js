@@ -1,16 +1,21 @@
 (function () {
   const galleryItems = [];
   let currentIndex = 0;
+  let opener = null;
 
   const lightbox = document.createElement("div");
   lightbox.id = "imgLightbox";
+  lightbox.setAttribute("role", "dialog");
+  lightbox.setAttribute("aria-modal", "true");
+  lightbox.setAttribute("aria-label", "Enlarged picture");
   lightbox.innerHTML =
     '<button class="nav prev" type="button" aria-label="Previous image">&#10094;</button>' +
     "<figure>" +
     '<img alt="">' +
     "<figcaption></figcaption>" +
     "</figure>" +
-    '<button class="nav next" type="button" aria-label="Next image">&#10095;</button>';
+    '<button class="nav next" type="button" aria-label="Next image">&#10095;</button>' +
+    '<button class="close" type="button" aria-label="Close">&times;</button>';
   let isSwiping = false;
   let touchStartX = 0;
 
@@ -19,8 +24,14 @@
       isSwiping = false;
       return;
     }
-    lightbox.classList.remove("show");
+    closeLightbox();
   });
+
+  function closeLightbox() {
+    if (!lightbox.classList.contains("show")) return;
+    lightbox.classList.remove("show");
+    if (opener) opener.focus({ preventScroll: true });
+  }
 
   lightbox.addEventListener(
     "touchstart",
@@ -67,7 +78,15 @@
     if (!lightbox.classList.contains("show")) return;
     if (e.key === "ArrowLeft") showLightbox(currentIndex - 1);
     else if (e.key === "ArrowRight") showLightbox(currentIndex + 1);
-    else if (e.key === "Escape") lightbox.classList.remove("show");
+    else if (e.key === "Escape") closeLightbox();
+    else if (e.key === "Tab") {
+      // The page behind is covered: the Tab key stays among the three buttons.
+      const buttons = Array.from(lightbox.querySelectorAll("button"));
+      const at = buttons.indexOf(document.activeElement);
+      const step = e.shiftKey ? -1 : 1;
+      e.preventDefault();
+      buttons[(at + step + buttons.length) % buttons.length].focus();
+    }
   });
 
   function showLightbox(index) {
@@ -76,7 +95,10 @@
     if (index >= galleryItems.length) index = 0;
     currentIndex = index;
     const item = galleryItems[currentIndex];
-    lightbox.querySelector("img").src = shownImage(item.images).src;
+    const picture = shownImage(item.images);
+    const large = lightbox.querySelector("img");
+    large.src = picture.dataset.full || picture.src;
+    large.alt = item.caption || "";
     lightbox.querySelector("figcaption").textContent = item.caption || "";
     lightbox.classList.add("show");
   }
@@ -103,10 +125,11 @@
         images: images,
         caption: capEl ? capEl.textContent.trim() : "",
       });
-      images.forEach(function (img) {
-        img.addEventListener("click", function () {
-          showLightbox(i);
-        });
+      const button = fig.querySelector(".thumb");
+      button.addEventListener("click", function () {
+        opener = button;
+        showLightbox(i);
+        lightbox.querySelector(".close").focus();
       });
       idx += 1;
     });
@@ -200,6 +223,7 @@
       drawer.setAttribute("aria-hidden", "true");
       openButton.setAttribute("aria-expanded", "false");
       document.body.classList.remove("project-drawer-open");
+      openButton.focus({ preventScroll: true });
     }
 
     openButton.addEventListener("click", openDrawer);

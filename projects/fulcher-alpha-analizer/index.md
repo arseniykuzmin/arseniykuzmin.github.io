@@ -24,11 +24,12 @@ gallery:
     caption: >
       The same for D₂, with lines from four vibration levels.
 ---
-A Python package for molecular hydrogen Fulcher-α emission. It builds
-Boltzmann plots of Q-branch line intensities, fits one- and two-temperature
-distributions, and uses a coronal model to work out the rotational and
-vibrational temperatures of H₂ and D₂ in both the excited (d) and the ground
-(X) electronic states.
+Hydrogen molecules in a plasma give off a band of red lines, the Fulcher-α
+band, and the brightness of these lines tells how hot the molecules are. This
+package does the analysis. It builds Boltzmann plots of Q-branch line
+intensities, fits one- and two-temperature distributions, and uses a coronal
+model to get the temperatures in both the excited (d) and the ground (X)
+electronic states.
 
 <!--more-->
 

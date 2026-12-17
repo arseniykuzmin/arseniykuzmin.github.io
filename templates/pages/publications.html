@@ -1,6 +1,7 @@
 {% extends "base_build.html" %}
 {% from "macros.html" import citation_item %}
 
+{% set main_tag = "main" %}
 {% block head_title %}Arseniy Kuzmin: Publications{% endblock %}
 
 {% block head_extra %}
@@ -99,7 +100,7 @@ if (/^#paper-/.test(location.hash) || /[?&]view=(all|corresponding)\b/.test(loca
                     <p class="highlight-takeaway">{{ h.takeaway | clean_publication_title | e }}</p>
                     <div class="authors">{{ pub.authors | transform_authors }}</div>
                     <div class="paper-actions">
-{% if pub.doi %}
+{% if pub.doi and not pub.doi_down %}
                         <a class="paper-link" href="https://doi.org/{{ pub.doi | e }}" target="_blank" rel="noopener noreferrer">open DOI</a>
 {% endif %}
 {% if pub.arxiv %}
@@ -107,6 +108,9 @@ if (/^#paper-/.test(location.hash) || /[?&]view=(all|corresponding)\b/.test(loca
 {% endif %}
 {% if pub.html_url %}
                         <a class="paper-link" href="{{ pub.html_url | e }}" target="_blank" rel="noopener noreferrer">read online</a>
+{% endif %}
+{% if pub.pdf_url %}
+                        <a class="paper-link" href="{{ pub.pdf_url | e }}" target="_blank" rel="noopener noreferrer">PDF</a>
 {% endif %}
                         <a class="paper-link" href="publications.html#{{ pub.anchor_id | e }}">in the list</a>
 {% if h.project_title %}

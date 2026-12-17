@@ -1,9 +1,9 @@
 {
     "name": "Arseniy Kuzmin",
-    "title": "Experimental Physicist – Plasma–Surface Interactions & Spectroscopy",
+    "title": "Experimental physicist: plasma–surface interactions and spectroscopy",
     "position": "Kyoto University",
     "location": "Kyoto, Japan",
-    "profile": "Physicist and experimentalist with extensive experience in plasma–surface interactions, spectroscopy, and hands-on development of diagnostics and control systems. Passionate about integrating hardware, software, and science to create robust, insightful experiments.",
+    "profile": "I am an experimental physicist. I study how plasmas interact with surfaces, I measure them by their light, and I build the diagnostics and control systems the experiments need.",
     "email_user": "arseniy.a.kuzmin",
     "email_domain_hint": "at gmail",
     "communication_note": "EN / JP",
@@ -14,7 +14,7 @@
         "feature": {
             "project": "pihti-setup",
             "title": "PIHTI, the machine I have been building in Kyoto since 2019",
-            "text": "A thin, hot metal membrane faces a hydrogen plasma, and a mass spectrometer counts the hydrogen that comes through. The same machine now grows thin films and analyses them with lasers, all without breaking vacuum.",
+            "text": "A thin, hot metal membrane faces a hydrogen plasma, and a mass spectrometer counts the hydrogen that comes through. The same machine now grows thin films and analyzes them with lasers, all without breaking vacuum.",
             "photo": "/projects/pihti-setup/pihti-2024-cross-photo.jpg",
             "photo_alt": "The steel heart of PIHTI on the bench, with its red and green 3D-printed cages."
         },
@@ -27,7 +27,7 @@
             {
                 "project": "echelle-spectrometer-gui",
                 "title": "Light",
-                "text": "The light of a plasma tells what it is made of, how hot it is and how fast it moves. I measure spectra and write the open software that analyses them."
+                "text": "The light of a plasma tells what it is made of, how hot it is and how fast it moves. I measure spectra and write the open software that analyzes them."
             },
             {
                 "project": "quest-permeation-experiments",
@@ -37,7 +37,7 @@
             {
                 "project": "x-ray-filter-inspection",
                 "title": "Beyond fusion",
-                "text": "The same skills work elsewhere: a patented filter that reveals flaws in welds, solar desalination of sea water, and a way to measure how strongly living cells adhere."
+                "text": "A patented [filter that reveals flaws in welds](x-ray-filter-inspection), a [solar plant that makes seawater drinkable](seawater-desalination-device), and a way to measure [how strongly living cells adhere](cell-adhesion-study)."
             }
         ],
         "papers": ["10.1016/j.nme.2018.11.009", "10.1016/j.jnucmat.2014.12.092", "10.1016/j.jnucmat.2010.10.054"],
@@ -79,12 +79,12 @@
             "startDate": "12/2018",
             "endDate": "Present",
             "url": "https://www.kyoto-u.ac.jp/en",
-            "description": "Research on hydrogen interaction with materials and surface analysis using laser-based diagnostics. Supervising students and teaching undergraduate physics. Collaborating with <a href='https://www.triam.kyushu-u.ac.jp/QUEST_HP/indexen.html' target='_blank' rel='noopener noreferrer'>Kyushu Univ.</a> and <a href='http://www.nifs.ac.jp/index.html' target='_blank' rel='noopener noreferrer'>NIFS</a>."
+            "description": "Research on hydrogen interaction with materials and surface analysis using laser-based diagnostics. Supervising students and teaching undergraduate physics. Collaborating with <a href='https://www.triam.kyushu-u.ac.jp/QUEST_HP/indexen.html' target='_blank' rel='noopener noreferrer'>Kyushu University</a> and <a href='http://www.nifs.ac.jp/index.html' target='_blank' rel='noopener noreferrer'>NIFS</a>."
         },
         {
             "title": "Research Fellow",
             "employer": "National Institute for Fusion Science",
-            "short": "NIFS, the LHD stellarator",
+            "short": "NIFS, the LHD heliotron",
             "location": "Toki, Gifu, Japan",
             "startDate": "04/2017",
             "endDate": "11/2018",
@@ -103,8 +103,8 @@
         },
         {
             "title": "Leading Scientist",
-            "employer": "Scientific Research Institute of Technical Physics and Automation (OAO NIITFA)",
-            "short": "NIITFA, industry",
+            "employer": "Research Institute of Technical Physics and Automation (NIITFA)",
+            "short": "NIITFA, industrial research",
             "location": "Moscow, Russia",
             "startDate": "10/2012",
             "endDate": "05/2013",
@@ -114,7 +114,7 @@
         {
             "title": "Researcher",
             "employer": "National Research Nuclear University MEPhI",
-            "short": "MEPhI, PhD",
+            "short": "Nuclear University MEPhI, PhD",
             "location": "Moscow, Russia",
             "startDate": "04/2008",
             "endDate": "09/2012",
@@ -124,7 +124,7 @@
         {
             "title": "Research Engineer",
             "employer": "National Research Nuclear University MEPhI",
-            "short": "MEPhI, PhD",
+            "short": "Nuclear University MEPhI, PhD",
             "location": "Moscow, Russia",
             "startDate": "03/2006",
             "endDate": "03/2008",

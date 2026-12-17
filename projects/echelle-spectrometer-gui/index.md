@@ -1,7 +1,7 @@
 ---
 subtitle: From raw 2D echelle frames to calibrated spectra, for the LHD divertor spectrometer.
 hero_caption: >
-  A real frame from the LHD spectrometer with its 28 curved orders, coloured
+  A real frame from the LHD spectrometer with its 28 curved orders, colored
   by wavelength, and the single spectrum the software makes of it. The
   intensity scale is logarithmic.
 period: 2017–present

@@ -1,6 +1,6 @@
 {% extends "base_build.html" %}
 
-{% block head_title %}{{ project.title | e }}{% endblock %}
+{% block head_title %}{{ project.title | e }} | Arseniy Kuzmin{% endblock %}
 
 {% block head_extra %}
     <meta name="viewport" content="width=device-width" />
@@ -35,6 +35,38 @@
                     <a href="projects.html#{{ current_slug }}" class="back-link back-link--mobile">&larr; Projects</a>
                 </div>
                 <div id="projectContainer" class="project-content">{{ project_body }}</div>
+{% if project.related_papers or project.patents or project_meta.links %}
+                {# The desktop rail shows the same; below 1120px it is hidden in the Details sheet. #}
+                <section class="project-end" aria-labelledby="project-end-title">
+                    <h2 class="project-section-title" id="project-end-title">Papers and links</h2>
+                    <ul>
+{% for paper in project.related_papers %}
+                        <li><a href="{{ paper.href | e }}">{{ paper.title | clean_publication_title | e }}</a> <small>{{ paper.short_label | e }}</small></li>
+{% endfor %}
+{% for patent in project.patents %}
+                        <li><a href="{{ patent.url | e }}" target="_blank" rel="noopener noreferrer">Patent {{ patent.label | e }} &#8599;</a></li>
+{% endfor %}
+{% for link in project_meta.links %}
+                        <li><a href="{{ link.url | e }}" target="_blank" rel="noopener noreferrer">{{ link.label | e }} &#8599;</a></li>
+{% endfor %}
+                    </ul>
+                </section>
+{% endif %}
+                <nav class="project-next" aria-label="More projects">
+                    <a class="project-next-card" href="projects/{{ next_project.slug }}/">
+                        <span class="project-next-picture">
+{% for theme, media in (("light", next_project.media), ("dark", next_project.media.dark)) if media %}
+                            <img{% if next_project.media.dark %} class="theme-{{ theme }}"{% endif %} src="{{ media.url }}" alt="" width="{{ media.width }}" height="{{ media.height }}" loading="lazy" decoding="async">
+{% endfor %}
+                        </span>
+                        <span class="project-next-words">
+                            <small>Next project</small>
+                            <strong>{{ next_project.title | e }}</strong>
+                            <span>{{ next_project.summary | e }}</span>
+                        </span>
+                    </a>
+                    <a class="project-next-all" href="projects.html#{{ current_slug }}">All {{ projects_nav | length }} projects</a>
+                </nav>
             </main>
 
             <aside class="project-rail project-rail--right">
@@ -176,8 +208,10 @@
 {% endblock %}
 
 {% block body_scripts_bottom %}
+{% if project_meta.math %}
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+{% endif %}
   <script defer src="{{ asset_url('scripts/project_detail_ui.js') }}"></script>
 {% endblock %}

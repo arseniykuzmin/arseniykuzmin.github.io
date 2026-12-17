@@ -37,35 +37,6 @@
     display: block;
 }
 
-.photo-links {
-    position: absolute;
-    left: 50%;
-    bottom: 14px;
-    display: flex;
-    gap: 10px;
-    margin: 0;
-    padding: 8px 13px;
-    background: rgba(0, 0, 0, 0.34);
-    border-radius: 8px;
-    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
-    backdrop-filter: blur(4px);
-    transform: translateX(-50%);
-    z-index: 1;
-}
-
-.icon-link {
-    display: inline-block;
-    width: 30px;
-    height: 30px;
-    object-fit: contain;
-    opacity: 0.84;
-    transition: opacity 0.16s ease;
-}
-
-.icon-link:hover {
-    opacity: 1;
-}
-
 .info {
     min-width: 0;
 }
@@ -73,7 +44,7 @@
 .about-kicker {
     margin: 0 0 5px;
     color: #6e665d;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.3;
 }
 
@@ -102,32 +73,58 @@
     line-height: 1.5;
 }
 
-.hero-contact {
+.about-contact,
+.about-onward {
     display: flex;
     flex-wrap: wrap;
-    gap: 3px 7px;
-    align-items: baseline;
-    max-width: 780px;
-    margin-top: 12px;
-    color: #746d64;
-    font-size: 12px;
+    align-items: center;
+    gap: 9px 12px;
+    margin-top: 16px;
+    color: #6e665d;
+    font-size: 15px;
     line-height: 1.35;
 }
 
-.photo-contact {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 6px;
-    justify-content: center;
-    width: max-content;
-    max-width: none;
-    margin-top: 7px;
-    text-align: center;
-    white-space: nowrap;
+.about-onward {
+    margin-top: 34px;
 }
 
-.hero-contact span {
-    white-space: nowrap;
+.about-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding: 6px 15px;
+    color: #24211e;
+    border: 1px solid #e0d9ce;
+    border-radius: 7px;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.about-button img {
+    margin-left: -5px;
+}
+
+.about-button:hover {
+    color: var(--link);
+    border-color: var(--link);
+}
+
+.about-button:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+}
+
+html.dark-mode .about-button {
+    color: #ebe7df;
+    border-color: #3d3932;
+}
+
+html.dark-mode .about-button:hover {
+    color: var(--link);
+    border-color: var(--link);
 }
 
 .email-hint {
@@ -178,7 +175,7 @@
 .landing-section-header h2 {
     margin: 0;
     color: #2c2925;
-    font-size: 18px;
+    font-size: 21px;
     font-weight: 700;
     line-height: 1.2;
 }
@@ -186,7 +183,7 @@
 .landing-section-header p {
     margin: 0;
     color: #746d64;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.35;
 }
 
@@ -221,7 +218,7 @@
 .capability-index {
     padding-top: 2px;
     color: #958a7d;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.08em;
     line-height: 1.4;
@@ -230,7 +227,7 @@
 .capability-copy h3 {
     margin: 0 0 3px;
     color: #2b2722;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 700;
     line-height: 1.25;
 }
@@ -239,7 +236,7 @@
     max-width: 920px;
     margin: 0;
     color: #534b41;
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.38;
 }
 
@@ -247,7 +244,7 @@
     color: #6f665b;
     border: 1px solid #e0d8cc;
     border-radius: 7px;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.4;
 }
 
@@ -268,7 +265,7 @@
     content: "+";
     margin-left: auto;
     color: #8a8175;
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1;
 }
 
@@ -295,7 +292,7 @@
 .toolbox-group-label {
     margin-right: 4px;
     color: #655b50;
-    font-size: 11.5px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1.35;
 }
@@ -307,7 +304,7 @@
 .toolbox-items span {
     display: inline;
     color: #5a5147;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.35;
 }
 
@@ -320,7 +317,7 @@
 .capability-copy a,
 .education-item a,
 .experience-description a {
-    color: #0044cc;
+    color: var(--link);
     text-decoration: none;
 }
 
@@ -398,7 +395,7 @@
 
 .education-item-degree {
     color: #2f2b26;
-    font-size: 13.5px;
+    font-size: 15.5px;
     font-weight: 700;
     line-height: 1.28;
 }
@@ -407,7 +404,7 @@
 .education-item-graduation,
 .education-item-location {
     color: #6e665d;
-    font-size: 12.5px;
+    font-size: 14px;
     line-height: 1.3;
 }
 
@@ -425,7 +422,7 @@
 .education-item-title {
     margin: 10px 0 0;
     color: #3b342d;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
     line-height: 1.35;
 }
@@ -498,25 +495,21 @@
 
 .experience-title {
     color: #2b2722;
-    font-size: 14.5px;
+    font-size: 16.5px;
     font-weight: 700;
     line-height: 1.25;
 }
 
 .experience-employer {
     color: #665f56;
-    font-size: 12.5px;
+    font-size: 14px;
     line-height: 1.32;
 }
 
 .experience-meta {
     display: inline-grid;
-    grid-template-columns: 132px 46px;
-    justify-content: end;
-    align-items: center;
-    gap: 8px;
     color: #6f675f;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.2;
     text-align: left;
 }
@@ -526,29 +519,11 @@
     white-space: nowrap;
 }
 
-.experience-duration {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    justify-self: start;
-    min-width: 40px;
-    min-height: 18px;
-    padding: 0 6px;
-    color: #5f584e;
-    background: #ebe6dc;
-    border: 1px solid #d9d0c1;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1;
-    white-space: nowrap;
-}
-
 .experience-description {
     padding: 10px 12px 12px;
     color: #44403b;
     border-top: 1px solid #ece6dc;
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.43;
 }
 
@@ -585,7 +560,7 @@ html.dark-mode .landing-section-header {
 
 html.dark-mode .about-kicker,
 html.dark-mode #profile,
-html.dark-mode .hero-contact,
+html.dark-mode .about-contact,
 html.dark-mode .landing-section-header p,
 html.dark-mode .education-item-university,
 html.dark-mode .education-item-graduation,
@@ -674,12 +649,6 @@ html.dark-mode .experience-summary::after {
     border-color: #c06b5f;
 }
 
-html.dark-mode .experience-duration {
-    color: #d8d0c3;
-    background: #36312a;
-    border-color: #4b443a;
-}
-
 @media (max-width: 900px) {
     .experience-summary {
         grid-template-columns: minmax(0, 1fr);
@@ -687,8 +656,6 @@ html.dark-mode .experience-duration {
 
     .experience-meta {
         grid-column: 1 / -1;
-        grid-template-columns: max-content max-content;
-        justify-content: start;
     }
 }
 
@@ -697,66 +664,47 @@ html.dark-mode .experience-duration {
         padding-top: 0;
     }
 
+    /* As on the landing page: the name stands beside the portrait, the rest below at full width. */
     .about-hero {
-        grid-template-columns: 128px minmax(0, 1fr);
+        grid-template-columns: clamp(104px, 31vw, 170px) minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
         align-items: start;
-        gap: 16px;
-        padding: 0 0 14px;
+        gap: 0 16px;
+        padding: 4px 0 14px;
     }
 
-    .photo > img,
-    .photo picture > img,
-    .photo-frame,
-    .photo-frame > img,
-    .photo-frame picture > img {
-        width: 120px;
+    .info {
+        display: contents;
     }
 
     .photo {
-        width: 120px;
+        grid-row: 1 / 4;
     }
 
-    .photo-links {
-        gap: 8px;
-        bottom: 10px;
-        padding: 6px 10px;
-    }
-
-    .icon-link {
-        width: 24px;
-        height: 24px;
-    }
-
-    .about-kicker {
-        font-size: 12px;
+    .photo,
+    .photo-frame,
+    .photo-frame > img,
+    .photo-frame picture > img {
+        width: 100%;
     }
 
     #title {
-        font-size: 1.65rem;
+        font-size: clamp(1.5rem, 7vw, 2.1rem);
     }
 
     .about-role {
-        font-size: 14px;
+        font-size: 15px;
+    }
+
+    #profile,
+    .about-contact {
+        grid-column: 1 / -1;
     }
 
     #profile {
-        font-size: 15.5px;
-        line-height: 1.48;
-    }
-
-    .hero-contact {
-        gap: 3px 10px;
-        margin-top: 10px;
-    }
-
-    .photo-contact {
-        gap: 5px;
-        margin-top: 6px;
-        font-size: 10.75px;
-    }
-
-    .hero-contact span {
-        white-space: nowrap;
+        margin-top: 14px;
+        font-size: 16px;
+        line-height: 1.5;
     }
 
     .landing-section {
@@ -801,53 +749,5 @@ html.dark-mode .experience-duration {
 
     .experience-container {
         padding-left: 27px;
-    }
-}
-
-@media (max-width: 460px) {
-    .about-hero {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: 14px;
-    }
-
-    .photo,
-    .photo-frame,
-    .photo-frame > img,
-    .photo-frame picture > img {
-        width: 170px;
-    }
-
-    .photo {
-        align-items: center;
-    }
-
-    .photo-links {
-        bottom: 12px;
-        padding: 7px 12px;
-    }
-
-    .icon-link {
-        width: 28px;
-        height: 28px;
-    }
-
-    .photo-contact {
-        font-size: 11px;
-    }
-
-    .info {
-        width: 100%;
-        text-align: center;
-    }
-
-    .about-kicker,
-    .about-role {
-        margin-right: auto;
-        margin-left: auto;
-    }
-
-    #profile {
-        text-align: left;
     }
 }

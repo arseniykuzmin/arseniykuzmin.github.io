@@ -115,14 +115,21 @@ html.dark-mode .home {
 
 .home-section h2 {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 16px;
+    gap: 4px 16px;
     margin: 0 0 16px;
     color: var(--home-ink);
     font-size: 22px;
     font-weight: 700;
     line-height: 1.25;
+}
+
+.home-mores {
+    display: inline-flex;
+    flex: none;
+    gap: 20px;
 }
 
 .home-more {
@@ -282,6 +289,22 @@ html.dark-mode .home-card-picture .theme-dark {
     flex: none;
 }
 
+/* A card that names several projects: the cover leads to the first, each name to its own. */
+.home-card.has-links {
+    position: relative;
+}
+
+.home-card-cover {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+}
+
+.home-card.has-links .home-card-words a {
+    position: relative;
+}
+
+.home .home-card.has-links .home-card-words a,
 .home .home-tools a {
     color: var(--home-accent);
     text-decoration: underline;

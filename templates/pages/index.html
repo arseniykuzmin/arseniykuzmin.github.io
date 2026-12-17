@@ -56,6 +56,17 @@
             </a>
             <div class="home-cards">
 {% for card in landing_cards %}
+{% if card.linked_text %}
+                {# Several projects in one card: the picture leads to the first, each name to its own. #}
+                <div class="home-card has-links">
+                    <a class="home-card-cover" href="{{ card.href }}" aria-label="{{ card.title | e }}"></a>
+                    <span class="home-card-picture">{{ themed(card.media, card.alt) }}</span>
+                    <span class="home-card-words">
+                        <strong>{{ card.title | e }}</strong>
+                        <span>{{ card.linked_text }}</span>
+                    </span>
+                </div>
+{% else %}
                 <a class="home-card" href="{{ card.href }}">
                     <span class="home-card-picture">{{ themed(card.media, card.alt) }}</span>
                     <span class="home-card-words">
@@ -63,6 +74,7 @@
                         <span>{{ card.text | e }}</span>
                     </span>
                 </a>
+{% endif %}
 {% endfor %}
             </div>
             <p class="home-tools"><img src="img/github.svg" alt="" width="24" height="24"><span>Open on GitHub:
@@ -74,7 +86,7 @@
 
 {% if newest %}
         <section class="home-section" aria-labelledby="newest-title">
-            <h2 id="newest-title">Selected papers in pictures <a class="home-more" href="publications.html?view=all">All {{ paper_count }} papers</a></h2>
+            <h2 id="newest-title">Selected papers in pictures <span class="home-mores"><a class="home-more" href="publications.html">Highlights</a><a class="home-more" href="publications.html?view=all">All {{ paper_count }} papers</a></span></h2>
             <a class="home-paper" href="publications.html">
                 <span class="home-card-picture is-wide">{{ themed({"url": newest.media.url, "width": newest.media.width, "height": newest.media.height, "dark": newest.dark_media}, newest.alt) }}</span>
                 <span class="home-card-picture is-tall">{{ themed({"url": newest.tall_media.url, "width": newest.tall_media.width, "height": newest.tall_media.height, "dark": newest.dark_tall_media}, newest.alt) }}</span>
@@ -118,8 +130,3 @@
         </main>
 {% endblock %}
 
-{% block body_scripts_bottom %}
-    <script>
-{% include "partials/about_runtime.js" %}
-    </script>
-{% endblock %}

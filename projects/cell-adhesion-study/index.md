@@ -7,8 +7,15 @@ period: 2021–2022
 gallery:
   - src: /img/bioshake.png
     caption: >
-      A: the shaker with its parts numbered. B: the microscope view with
-      tracked cells.
+      A: the shaker. The solenoid (4) pushes the dish holder (2) along two steel
+      shafts, and springs push it back. B: the microscope view. The dashed
+      circles mark where cells were before the shake, the arrows where they
+      went.
 ---
 
-I developed a prototype device to investigate cell adhesion in a batch. To do so, we measured displacement of cells in the field of view and estimated the adhesion forces from the parameters of the actuator and measured displacement. Cell identification is done automatically with the help of cellpose. Based on my prototype a US grant was won by my collaborators.
+I built a prototype that measures how strongly living cells adhere, many cells
+at a time. A solenoid shakes the dish and a microscope films it. From how far
+each cell moves, and from the parameters of the shaker, I estimate the force
+that held it. The cells are found automatically with Cellpose.
+
+My collaborators later won a US grant based on this prototype.

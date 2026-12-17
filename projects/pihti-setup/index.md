@@ -1,7 +1,7 @@
 ---
-subtitle: Plasma Irradiation and Hydrogen Transport Investigations — a laboratory apparatus for plasma-driven hydrogen permeation, thin films and in-situ surface diagnostics.
+subtitle: One vacuum apparatus for plasma-driven hydrogen permeation, thin films and in-situ surface diagnostics.
 hero_caption: >
-  The 2024 CAD model, and what happens at its centre. Hydrogen ions and atoms
+  The 2024 CAD model, and what happens at its center. Hydrogen ions and atoms
   from the plasma enter a hot metal membrane, leave it on the vacuum side as
   molecules, and a mass spectrometer counts them.
 period: 2019–present
@@ -15,7 +15,7 @@ gallery:
       CAD model of the PIHTI assembly (2024) — the central vacuum cross, two
       caged modules, and the long probe arm.
   - src: /projects/pihti-setup/pihti-2020-bench.jpg
-    caption: 2020 — the first PIHTI bench, as labelled in April 2020 — upstream plasma chamber, downstream membrane and QMS, VIS and VUV spectrometer ports, and the controls.
+    caption: 2020 — the first PIHTI bench, as labeled in April 2020 — upstream plasma chamber, downstream membrane and QMS, VIS and VUV spectrometer ports, and the controls.
   - src: /projects/pihti-setup/pihti-2020-schematic.png
     caption: 2020 — the original layout — a hot-cathode plasma in the main chamber, a heated membrane between it and the QMS-pumped permeation chamber, a Langmuir probe, and two optical lines of sight.
   - src: /projects/pihti-setup/pihti-2020-plasma-box.jpg
@@ -70,7 +70,7 @@ all without breaking vacuum.
   emission spectroscopy of Balmer and Fulcher-α lines; and in-situ Raman and
   LIBS in a measurement cross that a transfer probe reaches without venting.
 - **Thin films.** Boron films sputtered from boron powder (see
-  [Boron powder plasma sputtering](projects/boron-powder-plasma-sputtering/)),
+  [Boron Powder Plasma Sputtering](projects/boron-powder-plasma-sputtering/)),
   and B-N-O films made by pulsed laser deposition in a separate test chamber.
 - **Control and records.** The
   [Plasma Device Control Unit](projects/plasma-device-control-unit/) logs the

@@ -39,7 +39,136 @@
 }
 
 .project-mobile-actions .back-link {
+  min-height: 40px;
+  margin: -10px 0;
+  padding-right: 14px;
+}
+
+.project-content a:not([class]) {
+  color: var(--project-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.project-end {
+  max-width: 860px;
+  margin-top: 36px;
+}
+
+.project-end .project-section-title {
+  margin-top: 0;
+}
+
+.project-end ul {
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-end li {
+  padding: 9px 0;
+  color: var(--project-muted);
+  border-top: 1px solid var(--project-line);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.project-end li a {
+  color: var(--project-accent);
+  text-decoration: none;
+}
+
+.project-end li a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-next {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  margin-top: 44px;
+}
+
+.project-next-card {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: var(--project-ink);
+  background: var(--project-panel);
+  border: 1px solid var(--project-line);
+  border-radius: 9px;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.project-next-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-next-words {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 18px;
+  color: var(--project-muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.project-next-words strong {
+  color: var(--project-ink);
+  font-size: 1.1rem;
+  line-height: 1.25;
+  transition: color 0.15s ease;
+}
+
+.project-next-card:hover {
+  border-color: var(--project-accent);
+}
+
+.project-next-card:hover strong {
+  color: var(--project-accent);
+}
+
+.project-next-card:focus-visible,
+.project-next-all:focus-visible {
+  outline: 3px solid var(--project-accent);
+  outline-offset: 2px;
+}
+
+.project-next-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--project-accent);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 1120px) {
+  .project-end {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .project-next-card {
+    grid-template-columns: 124px minmax(0, 1fr);
+  }
+
+  .project-next-words {
+    padding: 10px 14px;
+  }
+
+  .project-next-words > span {
+    display: none;
+  }
 }
 
 /* The same pill in the same corner as on the list pages (rail.css). It stands
@@ -466,7 +595,7 @@ body.project-drawer-open {
 
 .project-layout.flow .project-figure {
   float: left;
-  width: clamp(300px, 56%, 500px);
+  width: clamp(300px, 50%, 500px);
   margin: 0 clamp(24px, 3vw, 38px) 18px 0;
 }
 
@@ -617,10 +746,12 @@ body.project-drawer-open {
   margin: 0;
 }
 
+/* The whole picture, never cut: many are drawings and plots with labels at the edge. */
 .gallery .thumb {
   display: block;
   position: relative;
   width: 100%;
+  padding: 0;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--project-surface);
@@ -635,7 +766,12 @@ body.project-drawer-open {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+}
+
+.gallery .thumb:focus-visible {
+  outline: 3px solid var(--project-accent);
+  outline-offset: 2px;
 }
 
 .gallery figcaption {
@@ -700,6 +836,22 @@ body.project-drawer-open {
 }
 #imgLightbox .nav.prev{left:1rem}
 #imgLightbox .nav.next{right:1rem}
+#imgLightbox .close{
+  position:absolute;
+  top:10px;
+  right:14px;
+  width:44px;
+  height:44px;
+  padding:0;
+  background:none;
+  border:none;
+  color:#fff;
+  font-size:2rem;
+  line-height:1;
+  cursor:pointer;
+  z-index:1;
+}
+#imgLightbox button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
 
 html.dark-mode .project-detail-page {
   --project-ink: #f0eee8;
@@ -742,6 +894,22 @@ html.dark-mode .rail-outline a.is-active {
 @media (max-width: 680px) {
   .project-detail-page {
     padding-top: 8px;
+  }
+
+  /* One column: every picture at its own shape. */
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .gallery .thumb {
+    aspect-ratio: auto;
+  }
+
+  .gallery .thumb img {
+    position: static;
+    height: auto;
+    max-height: 120vw;
   }
 
   .project-body,

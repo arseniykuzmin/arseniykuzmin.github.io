@@ -1,6 +1,6 @@
 ---
 period: 2009–2011
-subtitle: Glow-discharge cleaning parameters for oxygen removal.
+subtitle: Choosing the ion energy for glow-discharge cleaning of a carbon wall.
 hero_caption: >
   Two processes compete during cleaning. Ions strip the carbon wall layer by
   layer and the oxygen leaves with it; the same ions also knock oxygen deeper.
@@ -10,17 +10,35 @@ hero_caption: >
 gallery:
   - src: /img/CO2-m.png
     caption: >
-      Oxygen removal from graphite materials during deuterium glow-discharge
-      cleaning. In carbon-fiber composite, the dominant control is the
-      cleaning-ion energy: high-energy cleaning sputters faster, but also
-      drives oxygen deeper, so a thicker layer must be removed.
+      Oxygen left in carbon-fiber composite during deuterium glow-discharge
+      cleaning, against the thickness sputtered away. The energy of the cleaning
+      ions decides: at high energy they sputter faster, but they also drive
+      oxygen deeper, so a thicker layer must be removed.
 ---
-This comes from my doctoral work on a very practical fusion-materials problem: how do you remove oxygen from the first wall of a tokamak?
+How do you remove oxygen from the first wall of a tokamak? One way is to strip
+the surface with ions from a glow discharge. In my doctoral work I studied this
+cleaning for carbon walls. More energetic ions turned out not to be always
+better, because they also push the oxygen deeper into the wall.
 
-Tore Supra needed a reliable way to clean oxygen from plasma-facing walls, and our group had a contract to help understand the physics behind that cleaning. We worked with carbon-fiber composite, pyrolytic graphite, and stainless steel - the materials and material families that mattered for the wall. It was not a one-person project: students, PhD students, and senior researchers ran long irradiation and thermal-desorption campaigns on several plasma and TDS devices, then stitched the results together into reports, papers, and a practical cleaning scenario.
+Tore Supra needed a reliable way to clean oxygen from its plasma-facing walls,
+and our group had a contract to help understand the physics behind that
+cleaning. We worked with carbon-fiber composite, pyrolytic graphite and
+stainless steel, the materials that mattered for the wall. It was not a
+one-person project. Students, PhD students and senior researchers ran long
+irradiation and thermal-desorption campaigns on several devices, and the results
+went into reports, papers and a practical cleaning scenario.
 
-The plot in the gallery shows one of the key graphite results. We first loaded the samples with oxygen in deuterium-oxygen plasma, then tried to remove that oxygen by deuterium glow-discharge cleaning. The original oxygen-loading energy mattered much less than one might expect. Once cleaning started, the material response was controlled mainly by the energy of the cleaning ions themselves.
+The plot in the gallery shows one of the key results for carbon-fiber composite.
+We first loaded the samples with oxygen in a deuterium–oxygen plasma, then
+removed it with a deuterium glow discharge. The energy at which the oxygen had
+been loaded mattered much less than one might expect. Once cleaning started, the
+result was controlled mainly by the energy of the cleaning ions themselves.
 
-Low-energy deuterium cleaning was slower in clock time, but gentler: oxygen stayed closer to the surface, so a thinner layer had to be sputtered away. High-energy cleaning looked faster, but it had a trap. The same energetic deuterium ions that sputtered the surface also drove oxygen deeper into the carbon-fiber composite by collision cascades. The wall was being cleaned and mixed at the same time.
+Cleaning with 100 eV ions took longer, but the oxygen stayed closer to the
+surface, so a layer of about 500 nm had to be sputtered away. Cleaning with
+400 eV ions was faster, but it had to remove about 1000 nm. The same ions that
+sputtered the surface also drove oxygen deeper into the composite by collision
+cascades. The wall was being cleaned and mixed at the same time.
 
-That was the useful lesson: "higher energy" is not automatically "better" for tokamak wall conditioning. In graphite composites, energetic cleaning ions can bury the impurity you are trying to remove. The practical optimum is a compromise between sputtering rate, cleaning time, and ion-driven oxygen transport into the wall.
+The practical optimum is a compromise between the sputtering rate, the cleaning
+time, and how far the ions carry the oxygen into the wall.

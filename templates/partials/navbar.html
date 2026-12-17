@@ -4,7 +4,7 @@
         {% set section_titles = {
             'cv': 'CV',
             'conferences': 'Conferences',
-            'publications': 'Papers',
+            'publications': 'Publications',
             'projects': 'Projects'
         } %}
         <button class="site-section-title" type="button" data-scroll-top{% if section_always %} data-always{% else %} hidden{% endif %}>
@@ -15,11 +15,11 @@
         </button>
         <nav class="primary-nav" aria-label="Primary">
             <ul class="nav-menu" id="primary-menu">
-                <li><a href="/cv.html"{% if nav_active == 'cv' %} class="is-active" aria-current="page"{% endif %}>CV</a></li>
-                <li><a href="/conferences.html"{% if nav_active == 'conferences' %} class="is-active" aria-current="page"{% endif %}>Conferences</a></li>
-                <li><a href="/publications.html"{% if nav_active == 'publications' %} class="is-active" aria-current="page"{% endif %}>Publications</a></li>
-                <li><a href="/projects.html"{% if nav_active == 'projects' %} class="is-active" aria-current="page"{% endif %}>Projects</a></li>
-                <li class="nav-theme"><button id="darkModeToggle" type="button" aria-label="Toggle dark mode">🌙</button></li>
+                <li><a href="/projects.html"{% if nav_active == 'projects' %} class="is-active" aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.9 18a2 2 0 0 0 1.7 3h10.8a2 2 0 0 0 1.7-3L14 9.2V3M7.6 14.5h8.8"/></svg>Projects</a></li>
+                <li><a href="/publications.html"{% if nav_active == 'publications' %} class="is-active" aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L18.5 7v14H6zM14.5 3v4h4M9 12h6.5M9 16h6.5"/></svg>Publications</a></li>
+                <li><a href="/conferences.html"{% if nav_active == 'conferences' %} class="is-active" aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>Conferences</a></li>
+                <li><a href="/cv.html"{% if nav_active == 'cv' %} class="is-active" aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.9-3.9 3.9-6 7.500-6s6.600 2.100 7.500 6"/></svg>CV</a></li>
+                <li class="nav-theme"><button id="darkModeToggle" type="button" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">🌙</span><span class="theme-label"></span></button></li>
             </ul>
         </nav>
     </div>

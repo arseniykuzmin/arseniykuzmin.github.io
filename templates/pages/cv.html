@@ -29,21 +29,6 @@
 {% else %}
                     <img src="static/kaa.png" alt="{{ about.name | e }}" width="946" height="1171" decoding="async" fetchpriority="high">
 {% endif %}
-                    <div class="photo-links">
-                        <a href="https://github.com/queezz" target="_blank" title="GitHub">
-                            <img src="img/github.svg" alt="GitHub" class="icon-link" width="34" height="34" loading="lazy" decoding="async">
-                        </a>
-                        <a href="https://scholar.google.co.jp/citations?user=pGPepnYAAAAJ&hl=en" target="_blank" title="Google Scholar">
-                            <img src="img/google-scholar.svg" alt="Google Scholar" class="icon-link" width="34" height="34" loading="lazy" decoding="async">
-                        </a>
-                    </div>
-                </div>
-                <div class="hero-contact photo-contact" aria-label="Contact and working languages">
-                    <span class="email-hint">
-                        <button class="email-user-copy" type="button" data-copy-text="{{ about.email_user | e }}" aria-label="Copy email username">{{ about.email_user | e }}</button>
-                        <span>{{ about.email_domain_hint | e }}</span>
-                    </span>
-                    <span>{{ about.communication_note | e }}</span>
                 </div>
             </div>
 
@@ -52,12 +37,21 @@
                 <h1 id="title">{{ about.name | e }}</h1>
                 <p class="about-role">{{ about.title | e }}</p>
                 <p id="profile">{{ about.profile | e }}</p>
+                <div class="about-contact" aria-label="Contact and working languages">
+                    <a class="about-button" href="https://github.com/queezz" target="_blank" rel="noopener noreferrer"><img src="img/github.svg" alt="" width="24" height="24">GitHub</a>
+                    <a class="about-button" href="https://scholar.google.co.jp/citations?user=pGPepnYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><img src="img/google-scholar.svg" alt="" width="24" height="24">Google Scholar</a>
+                    <span class="email-hint">
+                        <button class="email-user-copy" type="button" data-copy-text="{{ about.email_user | e }}" aria-label="Copy email username">{{ about.email_user | e }}</button>
+                        <span>{{ about.email_domain_hint | e }}</span>
+                    </span>
+                    <span>{{ about.communication_note | e }}</span>
+                </div>
             </div>
         </section>
 
         <section class="landing-section capabilities-section" aria-labelledby="capabilities-title">
             <header class="landing-section-header">
-                <h2 id="capabilities-title">Capabilities</h2>
+                <h2 id="capabilities-title">What I work on</h2>
             </header>
             <div class="capabilities-overview" id="skills">
                 <div class="capability-list">
@@ -102,7 +96,7 @@
                             <span class="education-item-degree">{{ ed.degree | e }}</span>
                             <span class="education-item-university">{{ ed.university | e }}</span>
                         </span>
-                        <span class="education-item-graduation">{{ ed.entrance | e }} - {{ ed.graduation | e }}</span>
+                        <span class="education-item-graduation">{{ ed.entrance | e }}–{{ ed.graduation | e }}</span>
                     </summary>
                     <div class="education-item-body">
                         <p class="education-item-title">{{ ed.title | e }}</p>
@@ -117,11 +111,10 @@
         <section class="landing-section experience-section" aria-labelledby="experience-title">
             <header class="landing-section-header">
                 <h2 id="experience-title">Experience</h2>
-                <p>2006 - present</p>
+                <p>2006–present</p>
             </header>
             <div class="experience-container" id="experience">
 {% for exp in about.experience %}
-{% set duration = exp.startDate | experience_duration(exp.endDate) %}
                 <details class="experience-item reveal-item"{% if loop.first %} open{% endif %}>
                     <summary class="experience-summary">
                         <span class="experience-summary-main">
@@ -129,10 +122,7 @@
                             <span class="experience-employer">{{ exp.employer | e }} / {{ exp.location | e }}</span>
                         </span>
                         <span class="experience-meta">
-                            <span class="experience-dates">{{ exp.startDate | e }} - {{ exp.endDate | e }}</span>
-{% if duration %}
-                            <span class="experience-duration" data-start="{{ exp.startDate | e }}" data-end="{{ exp.endDate | e }}">{{ duration }}</span>
-{% endif %}
+                            <span class="experience-dates">{{ exp.startDate | e }}–{{ exp.endDate | lower | e }}</span>
                         </span>
                     </summary>
                     <div class="experience-description">
@@ -143,6 +133,12 @@
 {% endfor %}
             </div>
         </section>
+
+        <nav class="about-onward" aria-label="The work itself">
+{% for door in doors | reverse %}
+            <a class="about-button" href="{{ door.href }}">{{ door.count }} {{ door.label | e }}</a>
+{% endfor %}
+        </nav>
         </main>
 {% endblock %}
 

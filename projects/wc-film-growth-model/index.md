@@ -1,14 +1,21 @@
 ---
 hero_caption: >
-  A W–C film starts smooth and evenly mixed. From about 0.1 µm it separates
-  into tungsten-rich columns with carbon globules between them, and on
-  stainless steel it flakes off from about 0.75 µm. The first two stages are
-  drawings; the third is an electron micrograph.
-period: 2011–2012
+  A W–C film starts smooth and evenly mixed. From a thickness of about 0.1 µm
+  it separates into tungsten-rich columns with carbon globules between them,
+  and on stainless steel it flakes off from about 0.75 µm. The first two stages
+  are drawings; the third is an electron micrograph.
+period: 2010–2012
 gallery:
   - src: /img/wcfilm.jpg
     caption: >
-      Electron micrograph of a W–C film edge, December 2010.
+      Edge of a W–C film in the scanning electron microscope, December 2010.
+      The scale bar is 10 µm.
 ---
 
-Tungsten-Carbon film is deposited by simultaneous sputtering of W and C targets by ions from Ar+H plasma. The growth of the film was investigated at different stages. Scanning electron microscopy (SEM) to follow the development of surface morphology of the film. A growth model of two component film is proposed.
+I made films of tungsten and carbon by sputtering targets of both materials at
+the same time, with ions from an argon–hydrogen plasma. With a scanning electron
+microscope I followed how the surface of the film changes as it grows thicker,
+and I proposed a growth model for such a two-component film.
+
+The films were made in the
+[W–C Deposition Device](projects/deposition-device/).

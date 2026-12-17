@@ -10,7 +10,7 @@ gallery:
   - src: /img/fulcheralpha.png
     caption: >
       Fulcher-α spectra of H₂ and D₂ measured in LHD, with the Q-branch lines
-      labelled.
+      labeled.
 ---
 Molecular hydrogen in the edge of a fusion plasma is far from thermal
 equilibrium, and its emission carries the record of how it got there. With
@@ -36,10 +36,10 @@ high rotational quantum numbers.
 
 A thousand divertor spectra, analyzed with a coronal model and Bayesian
 inference, show how the two-temperature picture moves with plasma
-parameters. The lower rotational temperature rises nearly linearly with
-electron density; the higher temperatures and the mixing fraction barely
-change. With higher density, all the temperatures and the share of the hot
-component increase together.
+parameters. The lower rotational temperature responds most: it rises nearly
+linearly with electron density. The higher temperatures and the share of the
+hot component change only slightly, but in the same direction: with higher
+density they all increase together.
 
 ## Testing the atomic data
 

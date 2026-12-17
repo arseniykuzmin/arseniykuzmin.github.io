@@ -1,6 +1,7 @@
 {% extends "base_build.html" %}
 {% from "macros.html" import conference_item %}
 
+{% set main_tag = "main" %}
 {% block head_title %}Arseniy Kuzmin: Conferences{% endblock %}
 
 {% block head_extra %}
@@ -23,12 +24,12 @@
 {% set own = conferences_sorted | rejectattr("student") | list %}
         <div class="rail-page">
             <h1 class="visually-hidden">Conferences</h1>
-            <aside class="page-rail" id="page-rail" aria-label="Find conferences" data-noun="conferences" data-rest="in all {{ conferences_sorted | length }} conferences">
+            <aside class="page-rail" id="page-rail" aria-label="Find conferences" data-noun="contributions" data-rest="in all {{ conferences_sorted | length }} contributions">
                 <div class="rail-box">
                     <label class="rail-label" for="conferenceFilter">Find</label>
                     <input type="search" id="conferenceFilter" class="rail-find" placeholder="Title, meeting, city…" autocomplete="off">
                     <div class="rail-state">
-                        <p class="rail-count is-rest" role="status" data-rail-count>in all {{ conferences_sorted | length }} conferences</p>
+                        <p class="rail-count is-rest" role="status" data-rail-count>in all {{ conferences_sorted | length }} contributions</p>
                         <button class="rail-clear is-idle" type="button" data-rail-clear>Clear</button>
                     </div>
                 </div>
@@ -51,7 +52,7 @@
 {% set pill_text = "Find" %}
 {% include "partials/rail_controls.html" %}
             <div class="rail-main">
-        <p class="rail-empty" data-rail-empty hidden>No conferences match this search.</p>
+        <p class="rail-empty" data-rail-empty hidden>No contributions match this search.</p>
 
         <div class="citations paper-grid" id="conference-list">
 {% for conf in conferences_sorted %}

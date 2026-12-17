@@ -2,12 +2,12 @@
   {
     "id": 1,
     "slug": "deposition-device",
-    "title": "W-C Deposition Device",
+    "title": "W–C Deposition Device",
     "category": "Experimental device",
     "place": "mephi",
-    "summary": "Device for simultaneous tungsten-carbon film deposition.",
+    "summary": "A device that deposits tungsten and carbon together as one thin film.",
     "imageUrl": "/img/projects/deposition-device.jpg",
-    "imageAlt": "The deposition device running, with a glowing red heater, beside a drawing of plasma ions knocking atoms off a graphite disc and a tungsten ring onto heated samples.",
+    "imageAlt": "The deposition device running, with a glowing red heater, beside a drawing of plasma ions knocking atoms off a graphite disk and a tungsten ring onto heated samples.",
     "relatedPublicationDois": [
       "10.1016/j.jnucmat.2013.01.211"
     ]
@@ -15,12 +15,12 @@
   {
     "id": 2,
     "slug": "hydrogen-retention-tore-supra",
-    "title": "Hydrogen Retention in Tore-Supra Tiles",
+    "title": "Hydrogen Retention in Tore Supra Tiles",
     "category": "Materials analysis",
     "place": "mephi",
-    "summary": "Study of hydrogen retention in Tore-Supra tokamak tiles.",
+    "summary": "How much hydrogen stayed in two wall tiles of the Tore Supra tokamak, and how deep it went.",
     "imageUrl": "/img/projects/hydrogen-retention-tore-supra.jpg",
-    "imageAlt": "A tile from the inner wall of the Tore Supra tokamak in section, with a depth scale: 95 % of the trapped fuel is packed in the skin, and 5 % is spread through the tile down to 9 mm.",
+    "imageAlt": "A tile from the inner wall of the Tore Supra tokamak in section, with a depth scale: 95 % of the trapped fuel is packed in the skin, and 5 % is spread through the tile down to 9 mm.",
     "relatedPublicationDois": [
       "10.1016/j.jnucmat.2009.01.118",
       "10.1088/1742-6596/516/1/012026",
@@ -30,12 +30,12 @@
   {
     "id": 3,
     "slug": "wc-film-growth-model",
-    "title": "Tungsten-Carbon Film Growth Model",
+    "title": "Tungsten–Carbon Film Growth Model",
     "category": "Growth model",
     "place": "mephi",
-    "summary": "Modeling growth of W-C films during dual sputtering.",
+    "summary": "How a mixed film of tungsten and carbon grows: smooth and even at first, then in columns and globules.",
     "imageUrl": "/img/projects/wc-film-growth-model.jpg",
-    "imageAlt": "A tungsten-carbon film in three stages: evenly mixed when thin, tungsten columns with carbon globules when thicker, and flaking off when too thick."
+    "imageAlt": "A tungsten–carbon film in three stages: evenly mixed when thin, tungsten columns with carbon globules when thicker, and flaking off when too thick."
   },
   {
     "id": 4,
@@ -43,7 +43,7 @@
     "title": "Oxygen Removal from Graphite Wall",
     "category": "Plasma cleaning",
     "place": "mephi",
-    "summary": "A doctoral-project piece of tokamak housekeeping: how energetic should cleaning ions be before they start burying the oxygen you are trying to remove?",
+    "summary": "How energetic can cleaning ions be before they start burying the oxygen they are meant to remove? A part of my doctoral work.",
     "imageUrl": "/img/projects/oxygen-removal-graphite-wall.jpg",
     "imageAlt": "Two processes compete under deuterium ions: oxygen leaves together with the stripped carbon, and oxygen is knocked deeper. Harsh 400 eV ions push it much deeper than gentle 100 eV ions.",
     "relatedPublicationDois": [
@@ -57,7 +57,7 @@
     "title": "Cell Adhesion Study",
     "category": "Bioinstrumentation",
     "place": "kyoto",
-    "summary": "Prototype to measure cell adhesion forces using automated tracking.",
+    "summary": "Shaking a dish of cells under a microscope to estimate how strongly each one adheres.",
     "imageUrl": "/img/projects/cell-adhesion-study.jpg",
     "imageAlt": "A shaker moves a dish of cells, a microscope films them, and the distance each cell moves shows how strongly it sticks."
   },
@@ -89,7 +89,7 @@
     "id": 7,
     "slug": "x-ray-filter-inspection",
     "title": "X-ray Filter for Non-destructive Inspection",
-    "category": "Design patent",
+    "category": "Patent",
     "place": "industry",
     "summary": "MCNP simulation and patented filter design for radioisotope inspection of annular welded joints.",
     "imageUrl": "/img/projects/x-ray-filter-inspection.jpg",
@@ -107,7 +107,7 @@
     "title": "Permeation Experiments in QUEST",
     "category": "Tokamak diagnostic",
     "place": "quest",
-    "summary": "Hydrogen flux measurements with membrane probes in QUEST tokamak.",
+    "summary": "Hydrogen flux measurements with membrane probes in the QUEST tokamak.",
     "imageUrl": "/img/projects/quest-permeation-experiments.jpg",
     "imageAlt": "The author inside the QUEST vacuum vessel, the tokamak in section with its wall probes, and a probe that counts the hydrogen atoms passing through its membrane.",
     "relatedPublicationDois": [
@@ -144,12 +144,12 @@
   {
     "id": 10,
     "slug": "boron-powder-plasma-sputtering",
-    "title": "Boron powder plasma sputtering",
+    "title": "Boron Powder Plasma Sputtering",
     "category": "Plasma sputtering",
     "place": "kyoto",
     "summary": "Plasma sputtering source for boron-film deposition and in-situ surface studies.",
     "imageUrl": "/img/projects/boron-powder-plasma-sputtering.jpg",
-    "imageAlt": "Boron powder in a metal dish, plasma ions knocking boron atoms out of it onto a sample above, and the finished film with its interference colours."
+    "imageAlt": "Boron powder in a metal dish, plasma ions knocking boron atoms out of it onto a sample above, and the finished film with its interference colors."
   },
   {
     "id": 11,
@@ -169,12 +169,12 @@
   {
     "id": 12,
     "slug": "seawater-desalination-device",
-    "title": "Sea Water Desalination Device",
+    "title": "Seawater Desalination Device",
     "category": "Applied R&D",
     "place": "mephi",
-    "summary": "Solar-assisted multi-effect evaporation desalination work with practical product-engineering lessons.",
+    "summary": "A solar device that makes fresh water from seawater and uses the same heat twelve times.",
     "imageUrl": "/img/projects/seawater-desalination-device.jpg",
-    "imageAlt": "The sun heats a collector, its steam boils sea water in the first of twelve vessels, and the steam of each vessel boils the next one at lower pressure, giving 850 to 910 litres of fresh water a day."
+    "imageAlt": "The sun heats a collector, its steam boils seawater in the first of twelve vessels, and the steam of each vessel boils the next one at lower pressure, giving 850 to 910 liters of fresh water a day."
   },
   {
     "id": 13,
@@ -194,7 +194,7 @@
     "place": "mephi",
     "summary": "Small oxygen additions make graphite retain much more hydrogen.",
     "imageUrl": "/img/projects/oxygen-effect-hydrogen-retention.jpg",
-    "imageAlt": "The same graphite under hydrogen plasma, and under plasma with 4.3 % oxygen, where five times more hydrogen is trapped between the carbon layers.",
+    "imageAlt": "The same graphite under hydrogen plasma, and under plasma with 4.3 % oxygen, where five times more hydrogen is trapped between the carbon layers.",
     "relatedPublicationDois": [
       "10.1016/j.jnucmat.2013.01.211",
       "10.21517/0202-3822-2009-32-3-25-29"

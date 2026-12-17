@@ -172,6 +172,10 @@ function openFigure(link) {
         figureOverlay.setAttribute('aria-label', 'Enlarged figure');
         figureOverlay.innerHTML = '<img alt=""><button class="figure-lightbox-close" type="button" aria-label="Close">&times;</button>';
         figureOverlay.addEventListener('click', closeFigure);
+        // One button in it: the Tab key has nowhere else to go while the page is covered.
+        figureOverlay.addEventListener('keydown', function (e) {
+            if (e.key === 'Tab') e.preventDefault();
+        });
         document.body.appendChild(figureOverlay);
     }
     var thumb = link.querySelector('img');
@@ -273,7 +277,7 @@ function renderPublications() {
         if (publication.doi || publication.corrigendum_doi || patentUrl || publication.pdf_url || publication.html_url) {
             var actions = document.createElement('div');
             actions.className = 'paper-actions';
-            if (publication.doi) {
+            if (publication.doi && !publication.doi_down) {
                 var doi = document.createElement('a');
                 doi.className = 'paper-link';
                 doi.href = 'https://doi.org/' + publication.doi;

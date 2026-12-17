@@ -63,7 +63,7 @@ and fully documented.
 
 ## From spaghetti to an instrument
 
-The unit grew up over six years. It began as a bare Raspberry Pi and a HAT
+The unit has grown since 2019. It began as a bare Raspberry Pi and a HAT
 living in a plastic food box, wired straight into the experiment. That prototype
 earned a proper home — an aluminum-extrusion enclosure drawn in CAD, then built,
 with the boards, breadboard, and feedthroughs laid out behind a real front

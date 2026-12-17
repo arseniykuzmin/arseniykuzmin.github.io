@@ -26,9 +26,9 @@ of the device directly.
 
 QUEST runs long, fully non-inductive discharges (up to 820 s) with all-metal,
 temperature-controlled walls. A global gas balance showed that during
-steady-state operation the wall pumps hydrogen: 70–80% of the injected H₂
+steady-state operation the wall pumps hydrogen: 70–80 % of the injected H₂
 could be retained in the plasma-facing materials, and right after the plasma
-ended the release rate jumped to about 10¹⁹ H/s. A global balance tells you
+ended the release rate jumped to about 10¹⁹ H s⁻¹. A global balance tells you
 how much is retained. It cannot tell you where, or by which channel. A probe
 in the wall can.
 
@@ -45,20 +45,24 @@ colleagues at Kyushu and Kyoto universities:
 - **PdCu alloy membranes**, characterized in the laboratory for high
   sensitivity and a response time of about a second or less at 473 K.
 - **Four fixed probes and one movable probe** around the poloidal
-  cross-section, sensitive enough to follow a 10% modulation of the incident
+  cross-section, sensitive enough to follow a 10 % modulation of the incident
   flux, about 10¹⁷ H m⁻² s⁻¹.
 - **Tungsten-coated membranes**, to see how a sputter-deposited W layer
   changes plasma-driven permeation.
 
 ## What we found
 
-- Far from the main plasma-wall contact, atomic hydrogen dominates. Behind
-  the plasma-facing components the incident flux profile was nearly flat,
-  about 2 × 10¹⁸ H m⁻² s⁻¹.
-- Adding a reciprocating Langmuir probe separates ions from atoms. Behind the
-  plasma-facing components the ion flux is negligible, and the atomic flux
-  falls to about 4 × 10¹⁵ H m⁻² s⁻¹, roughly 6% of its value just in front of
-  them.
+- Behind the plasma-facing components, hydrogen arrives as atoms. A movable
+  permeation probe and a Langmuir probe, which sees only ions, showed this in
+  two kinds of plasma.
+- In an unconfined, ring-shaped ECR plasma
+  ([2017 paper](publications.html#paper-10-1016-j-nme-2017-03-027)) the atomic
+  flux behind the radiation shield was nearly constant, about
+  2 × 10¹⁸ H m⁻² s⁻¹, while the ion flux dropped to zero.
+- In long confined discharges
+  ([2021 paper](publications.html#paper-10-1016-j-nme-2020-100872)) the flux
+  there was much smaller, about 4 × 10¹⁵ H m⁻² s⁻¹. This is roughly 6 % of its
+  value just in front of the shield, and again the ion flux was negligible.
 - These wall-side measurements fed into the team's particle-balance and wall
   models of hydrogen recycling in long-duration discharges.
 

@@ -22,6 +22,7 @@
     --main-content-width: 1040px;
     --accent: #8c0c0c;
     --accent-strong: #b01414;
+    --link: #8c0c0c;
     --header-height: 64px;
     --current-header-height: var(--header-height);
     --nav-surface: #f2f2f2;
@@ -29,8 +30,38 @@
     --page-title-size: clamp(1.55rem, 2.1vw, 1.75rem);
 }
 
+html.dark-mode {
+    --link: #eb9d95;
+}
+
 html {
     background-color: #fff;
+}
+
+a {
+    color: var(--link);
+}
+
+.skip-link {
+    position: fixed;
+    top: -60px;
+    left: 12px;
+    z-index: 10050;
+    padding: 10px 16px;
+    color: #fff8f4;
+    background: #8c0c0c;
+    border-radius: 0 0 8px 8px;
+    font-size: 16px;
+}
+
+.skip-link:focus,
+html.dark-mode .skip-link:focus {
+    top: 0;
+    color: #fff8f4;
+}
+
+#content:focus {
+    outline: none;
 }
 
 /* MARK: Site header / primary nav */
@@ -45,7 +76,8 @@ html {
 }
 
 .site-header-inner {
-    max-width: var(--main-content-width);
+    /* The padding comes on top, so that the name stands exactly above the page. */
+    max-width: calc(var(--main-content-width) + 40px);
     min-height: var(--header-height);
     margin: 0 auto;
     padding: 0 20px;
@@ -87,7 +119,7 @@ html {
 .nav-menu {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -95,9 +127,8 @@ html {
 
 .nav-menu a {
     display: inline-block;
-    min-width: 104px;
     box-sizing: border-box;
-    padding: 6px 2px;
+    padding: 6px 11px;
     color: var(--nav-ink);
     font-size: 16px;
     text-align: center;
@@ -246,9 +277,11 @@ html {
         max-height: 70vh;
     }
 
+    /* Icon, then word: all the words stand in one column, the theme button's too. */
     .nav-menu a {
-        display: block;
-        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
         position: relative;
         padding: 14px 44px 14px 20px;
         font-size: 18px;
@@ -326,9 +359,10 @@ html {
     font-weight: 700;
     line-height: 1;
     opacity: 0;
+    visibility: hidden; /* so that the Tab key passes by */
     pointer-events: none;
     transform: translate(-50%, -10px);
-    transition: opacity 0.16s ease, transform 0.16s ease;
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
 }
 
 .scroll-to-top-button:focus-visible {
@@ -338,6 +372,7 @@ html {
 
 .scroll-to-top-button.show {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
     transform: translate(-50%, 0);
 }
@@ -420,6 +455,80 @@ h3 span {
     }
 }
 
+/* MARK: Footer */
+.site-footer {
+    box-sizing: border-box;
+    max-width: 560px;
+    margin: 34px auto 0;
+    padding: 16px 0 4px;
+    color: #6e665d;
+    border-top: 1px solid #e0d9ce;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer .site-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 20px;
+    margin-top: 6px;
+}
+
+.site-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 32px;
+    color: var(--link);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.site-footer .site-footer-name {
+    display: inline;
+    font-weight: 700;
+}
+
+.site-footer .email-hint {
+    white-space: nowrap;
+}
+
+.site-footer .email-user-copy {
+    padding: 0;
+    color: var(--link);
+    background: none;
+    border: 0;
+    cursor: copy;
+    font: inherit;
+}
+
+.site-footer .email-user-copy[data-copied="true"]::after {
+    content: " (copied)";
+}
+
+/* Room for the round button that floats in the corner. */
+@media (max-width: 1119px) {
+    body:has(.rail-pill, .project-details-button) .site-footer {
+        padding-bottom: 62px;
+    }
+}
+
+html.dark-mode .site-footer {
+    color: #b3ab9d;
+    border-color: #3a3630;
+}
+
 /* MARK: Dark */
 html.dark-mode {
     color-scheme: dark;
@@ -428,7 +537,7 @@ html.dark-mode {
 }
 
 html.dark-mode a {
-    color: #80bfff;
+    color: var(--link);
 }
 
 html.dark-mode .skills-item,
@@ -560,7 +669,7 @@ html.dark-mode .citations h1 span {
 }
 
 html.dark-mode .citations a {
-    color: #80bfff;
+    color: var(--link);
 }
 
 html.dark-mode .citations .citations-item {
@@ -604,6 +713,11 @@ html.dark-mode .citations .journal {
     opacity: 1;
 }
 
+.theme-label,
+.nav-icon {
+    display: none;
+}
+
 @media (max-width: 760px) {
     .nav-theme {
         border-top: 1px solid rgba(0, 0, 0, 0.08);
@@ -612,9 +726,30 @@ html.dark-mode .citations .journal {
     #darkModeToggle {
         width: 100%;
         justify-content: flex-start;
-        padding: 13px 20px;
+        gap: 14px;
+        padding: 13px 20px 13px 23px;
         font-size: 1.25rem;
         opacity: 1;
+    }
+
+    .nav-menu .nav-icon {
+        display: block;
+        flex: none;
+        width: 24px;
+        height: 24px;
+        opacity: 0.85;
+    }
+
+    .theme-icon {
+        flex: none;
+        width: 24px;
+        text-align: center;
+    }
+
+    .theme-label {
+        display: inline;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-size: 18px;
     }
 }
 
@@ -635,6 +770,11 @@ html.dark-mode .theme-dark img {
 @media print {
     /* A fixed header repeats on every printed page and covers its first
        lines; print it once, at the top of the first page. */
+    .site-footer,
+    .skip-link {
+        display: none;
+    }
+
     .site-header {
         position: absolute;
         box-shadow: none;

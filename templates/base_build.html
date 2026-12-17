@@ -45,14 +45,22 @@
 </head>
 
 <body>
+<a class="skip-link" href="{{ page_path }}#content">Skip to content</a>
 {% block body_scripts_top %}{% endblock %}
 {% block navbar %}{% endblock %}
 {% block chrome %}
 {% include "partials/inlined_navbar_chrome.html" %}
 {% endblock %}
-<div class="main-content">
+{% set main_tag = main_tag | default("div") %}
+<{{ main_tag }} class="main-content" id="content" tabindex="-1">
     {% block content %}{% endblock %}
-</div>
+</{{ main_tag }}>
+{% if nav_active != "home" %}
+{% include "partials/site_footer.html" %}
+{% endif %}
+<script>
+{% include "partials/email_copy.js" %}
+</script>
 {% block body_scripts_bottom %}{% endblock %}
 </body>
 

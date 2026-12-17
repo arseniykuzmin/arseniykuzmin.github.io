@@ -1,62 +1,68 @@
 ---
 hero_caption: >
   The device running in 2011, and what happens inside. Plasma ions knock atoms
-  off a graphite disc and the tungsten ring around it, and both land on the
+  off a graphite disk and the tungsten ring around it, and both land on the
   heated samples as one film.
-period: 2011–2012
+period: 2010–2012
 gallery:
   - src: /projects/deposition-device/wc_maker_cad.png
     caption: >
-      CAD model of the deposition device.
+      CAD model of the device, cut open. The graphite disk (1) and the tungsten
+      ring (2) face the heated samples (3). The hot cathode (12) sits in the
+      water-cooled copper box below.
   - src: /projects/deposition-device/samples_heated.jpg
-    caption: Sample heater at work
+    caption: >
+      The device at work. The sample heater glows red, the plasma violet.
   - src: /projects/deposition-device/vup2-metal.jpg
-    caption: Two-material sputtering target
+    caption: >
+      The device with the vacuum chamber open. The target is the black graphite
+      disk inside the polished tungsten ring.
   - src: /projects/deposition-device/wc-film.jpg
-    caption: W–C film example SEM image
+    caption: >
+      Surface of a W–C film in the scanning electron microscope, October 2010.
+      The scale bar is 50 µm.
 ---
-A multi-material deposition device was developed to investigate tungsten–carbon (W–C) film growth during simultaneous deposition, motivated by fusion research context. ITER and other tokamaks have moved from graphite to tungsten and beryllium plasma-facing components, yet graphite divertors remain in some machines, and even in ITER the tungsten strike-point placement remains under discussion. This prompted a closer examination of W–C film formation and its interaction with hydrogen and oxygen under controlled plasma conditions.
+I designed this device to grow mixed films of tungsten and carbon on purpose.
+Fusion devices were moving from graphite walls to tungsten and beryllium, but
+some kept graphite in the divertor, so both materials could end up in the same
+film. I wanted to see how such tungsten–carbon (W–C) films grow, and how they
+take up hydrogen and oxygen in a controlled plasma.
 
-Built in 2010–2011 in Russia, the setup features coaxial disk–ring graphite (C) and tungsten (W) sputter targets with independent biasing, a minimal yet stable target–sample distance, and a slide-in heated cassette for four 10 mm square substrates. These and other results were included in my doctoral thesis, with the main published result in [Begrambekov JNM 2013](publications.html#paper-10-1016-j-jnucmat-2013-01-211).
+It was built and used at MEPhI in Moscow in 2010–2012. The target is a graphite
+disk inside a tungsten ring, each with its own bias voltage. Close to it, a
+heated cassette that slides in holds four square samples, 10 mm wide. The
+results went into my doctoral thesis. The main published one, on how carbon
+films trap hydrogen, is in
+[Begrambekov et al., J. Nucl. Mater. 2013](publications.html#paper-10-1016-j-jnucmat-2013-01-211).
 
 <!--more-->
 
-### Parameters
-- **Vacuum System**  
-Forepump + diffusion pump with N₂ cold trap; base pressure $7\times 10^{-6}$ Torr; oil-vapor partial pressure $\le 4\times 10^{-7}$ Torr.
+## Parameters
 
-- **Plasma**  
-  Thermionic glow-discharge configuration with heated cathode producing abundant thermo-electrons.  
-  The discharge is not self-sustained; instead, thermionic emission enables higher plasma currents approaching arc levels while maintaining low working pressures.  
-  DC discharge between anode and W cathode; anode at +100 V; discharge current 1.8–2.3 A.  
-  Electron temperature ≈ 12.5 eV; $n_e \approx 4.5\times 10^{10}\ \mathrm{cm^{-3}}$.  
-  Substrates float (~15 V); ion energy at substrates ≈ 15 eV.
-
-- **Working Gas**  
-  Ar + H₂ + trace O₂. Typical partial pressures:  
-  - Ar $\approx 10^{-3}$ Torr  
-  - H₂ $= 10^{-6}\text{–}10^{-3}$ Torr  
-  - O₂ $\approx 2\times 10^{-6}$ Torr  
-  Residual gas at $8\times 10^{-6}$ Torr is dominated by H₂O (~85%).
-
-- **Deposition**  
-  Hydrogen flux near target:  
-  $\mathrm{H^+} \approx 2\times 10^{14}\text{–}4.2\times 10^{15}\ \mathrm{cm^{-2}\,s^{-1}}$  
-  $\mathrm{Ar^+} \approx 2\times 10^{15}\text{–}8\times 10^{15}\ \mathrm{cm^{-2}\,s^{-1}}$  
-  H-atom flux up to $\sim 1.4\times 10^{19}\ \mathrm{cm^{-2}\,s^{-1}}$  
-  Mean energies of arriving C and W atoms ≈ 0.18 eV.
-
-- **Substrates & Temperature**  
-  Stainless steel (AISI 321), C/C composite (CFCN11), and W.  
-  Typical deposition at 450 K; post-anneal up to 1200 K.
-
-- **Deposition Window**  
-  Co-sputtering rate 0.04–0.7 nm s⁻¹ for 20–200 min, giving 20 nm–2.5 µm films.  
-  Three-channel gas inlet for controlled Ar/H₂/O₂ ratios.
-
-- **Chamber & Cooling**  
-  Vacuum chamber based on the VUP-2 (Вакуумный Универсальный Пост-2) deposition stand, with a plasma box containing a tungsten cathode inside a water-cooled copper housing. Mica and ceramic insulation separate the cathode from the housing, and the cooling design prevents filament heat from overheating the assembly. 
-
-- **Purpose**  
-  Study W–C film growth and concurrent H/O uptake under controlled low-energy plasma irradiation.
-
+- **Vacuum.** The chamber is based on the VUP-2 deposition stand, with a
+  forepump, a diffusion pump and a nitrogen cold trap. The base pressure is
+  7 × 10⁻⁶ Torr, with at most 4 × 10⁻⁷ Torr of oil vapor. At 8 × 10⁻⁶ Torr the
+  residual gas is mostly water (about 85 %).
+- **Working gas.** Argon with hydrogen and a trace of oxygen, mixed through a
+  three-channel gas inlet. Typical partial pressures:
+    - Ar: about 10⁻³ Torr
+    - H₂: 10⁻⁶–10⁻³ Torr
+    - O₂: about 2 × 10⁻⁶ Torr
+- **Plasma.** A DC discharge of 1.8–2.3 A between a heated tungsten cathode and
+  an anode at +100 V. The discharge does not sustain itself: electrons from the
+  hot cathode keep it going, so the current comes close to that of an arc while
+  the gas pressure stays low. The electron temperature is about 12.5 eV and the
+  density about 4.5 × 10¹⁶ m⁻³.
+- **Cathode.** It sits in a water-cooled copper housing, insulated with mica
+  and ceramics. The cooling keeps the heat of the filament away from the rest
+  of the device.
+- **Fluxes near the target.**
+    - H⁺: 2 × 10¹⁸ to 4.2 × 10¹⁹ H m⁻² s⁻¹
+    - Ar⁺: 2 × 10¹⁹ to 8 × 10¹⁹ Ar m⁻² s⁻¹
+    - H atoms: up to about 1.4 × 10²³ H m⁻² s⁻¹
+- **Samples.** Stainless steel (AISI 321), carbon-fiber composite (CFC N11) and
+  tungsten. They float at about 15 V, so ions reach them with about 15 eV. The
+  carbon and tungsten atoms arrive with about 0.18 eV on average.
+- **Films.** They grow at 0.04–0.7 nm s⁻¹ for 20–200 min, to a thickness of
+  20 nm to 2.5 µm. The samples are typically at 450 K during the deposition and
+  can be annealed afterwards at up to 1200 K.
