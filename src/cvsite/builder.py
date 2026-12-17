@@ -269,9 +269,17 @@ def size_attr_dict(sizes: dict, src: str) -> dict:
         return {}
     key = str(src).lstrip("/")
     info = sizes.get(key)
-    if not info:
+    if info:
+        return {"width": str(info["width"]), "height": str(info["height"])}
+    path = source_path_for_site_asset(key)
+    if not path:
         return {}
-    return {"width": str(info["width"]), "height": str(info["height"])}
+    try:
+        with Image.open(path) as image:
+            width, height = ImageOps.exif_transpose(image).size
+    except OSError:  # a vector file has no size in pixels
+        return {}
+    return {"width": str(width), "height": str(height)}
 
 
 def source_path_for_site_asset(src: str) -> Path | None:
@@ -355,6 +363,30 @@ def gallery_img(src: str, path: Path | None, attrs: str) -> str:
     if not light:
         return f'<img src="{esc_attr(src)}" {attrs}>'
     return f'<img src="{esc_attr(light["url"])}" data-full="{esc_attr(src)}" {attrs}>'
+
+
+def picture_row(spec: dict, sizes: dict) -> str:
+    """Pictures side by side under one caption, named in the text as [[name]].
+
+    With `play` they show one place at different times: the page's script stacks them and adds a slider
+    (project_detail_ui.js). Without the script they stay a row.
+    """
+    play = spec.get("play")
+    shots = []
+    for item in spec["pictures"]:
+        src, label = site_asset_url(item["src"]), str(item["label"])
+        size = "".join(f' {k}="{esc_attr(v)}"' for k, v in size_attr_dict(sizes, src).items())
+        path = source_path_for_site_asset(item["src"])
+        img = gallery_img(src, path, f'alt="{esc_attr(label) if play else ""}" decoding="async" loading="lazy"{size}')
+        if not play:
+            img = f'<button class="thumb" type="button" aria-label="{esc_attr(f"Enlarge: {label}")}">{img}</button>'
+        shots.append(f'<figure class="shot">{img}<figcaption>{esc_text(label)}</figcaption></figure>')
+    caption = f'<figcaption class="picture-row-caption">{esc_text(spec["caption"])}</figcaption>'
+    play_attr = f' data-play="{esc_attr(play)}"' if play else ""
+    return (
+        f'<figure class="picture-row picture-row--{len(shots)}"{play_attr}>'
+        f'<div class="picture-row-set">{"".join(shots)}</div>{caption}</figure>'
+    )
 
 
 def build_about_media() -> dict:
@@ -691,7 +723,7 @@ def split_lead(body: str) -> tuple[str, str]:
     return parts[0], "<!--more-->".join(parts[1:])
 
 
-def md_to_html_fragment(md: str, sizes: dict) -> str:
+def md_to_html_fragment(md: str, sizes: dict, rows: dict | None = None) -> str:
     if not md.strip():
         return ""
     html_out = markdown.markdown(
@@ -700,6 +732,10 @@ def md_to_html_fragment(md: str, sizes: dict) -> str:
     )
     soup = BeautifulSoup(html_out, "html.parser")
     for p in list(soup.find_all("p")):
+        named = re.fullmatch(r"\[\[([a-z0-9-]+)\]\]", p.get_text(strip=True))
+        if named:
+            p.replace_with(BeautifulSoup(picture_row((rows or {})[named.group(1)], sizes), "html.parser"))
+            continue
         imgs = [c for c in p.children if getattr(c, "name", None) == "img"]
         if len(imgs) != 1:
             continue
@@ -803,11 +839,11 @@ def build_project_container_html(
         if cap:
             fig_inner += f"<figcaption>{esc_text(cap)}</figcaption>"
         parts.append(f'<figure class="project-figure">{fig_inner}</figure>')
-    lead_html = md_to_html_fragment(lead, sizes)
+    lead_html = md_to_html_fragment(lead, sizes, fm.get("rows"))
     parts.append(f'<article class="project-body">{lead_html}</article>')
     parts.append("</section>")
     if rest.strip():
-        more_html = md_to_html_fragment(rest, sizes)
+        more_html = md_to_html_fragment(rest, sizes, fm.get("rows"))
         parts.append(f'<section class="project-more">{more_html}</section>')
     gallery = fm.get("gallery")
     if isinstance(gallery, list) and gallery:

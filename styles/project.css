@@ -723,6 +723,159 @@ body.project-drawer-open {
   line-height: 1.35;
 }
 
+/* Pictures side by side under one caption; with data-play the script turns them into a player. */
+.picture-row {
+  margin: 1.4rem 0 1.6rem;
+}
+
+.picture-row-set {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+
+@container (min-width: 700px) {
+  .picture-row--4 .picture-row-set {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.picture-row .shot {
+  margin: 0;
+}
+
+.picture-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.picture-row .thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+
+.picture-row .thumb:focus-visible {
+  outline: 3px solid var(--project-accent);
+  outline-offset: 2px;
+}
+
+.picture-row .shot figcaption {
+  margin-top: 0.4rem;
+  color: var(--project-ink);
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.picture-row-caption {
+  margin-top: 0.6rem;
+  color: var(--project-muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.is-player {
+  max-width: 700px;
+}
+
+.is-player .picture-row-set {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: var(--project-surface);
+  border-radius: 8px;
+}
+
+.is-player .shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s linear;
+}
+
+.is-player .shot.is-on {
+  opacity: 1;
+}
+
+.is-player .shot figcaption {
+  display: none;
+}
+
+.player-bar {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 12px;
+  margin-top: 10px;
+}
+
+.player-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--project-accent);
+  background: var(--project-panel);
+  border: 1px solid var(--project-line);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.player-button:hover {
+  border-color: var(--project-accent);
+}
+
+.player-button:focus-visible,
+.player-bar input:focus-visible {
+  outline: 3px solid var(--project-accent);
+  outline-offset: 2px;
+}
+
+.player-button svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.player-hold,
+.is-playing .player-go {
+  display: none;
+}
+
+.is-playing .player-hold {
+  display: inline;
+}
+
+.player-bar input {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--project-accent);
+  cursor: pointer;
+}
+
+.player-bar p {
+  grid-column: 2;
+  margin: 0;
+  color: var(--project-ink);
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-player .shot {
+    transition: none;
+  }
+}
+
 .project-section-title {
   color: var(--project-ink);
   font-size: 1.4rem;
