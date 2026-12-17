@@ -22,9 +22,9 @@ html.dark-mode .home {
 
 .home-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 232px;
+    grid-template-columns: 232px minmax(0, 1fr);
     align-items: center;
-    gap: 48px;
+    gap: 44px;
     padding: 20px 0 8px;
 }
 
@@ -56,7 +56,10 @@ html.dark-mode .home {
     line-height: 1.55;
 }
 
+/* On the left: in this photo the owner is turned to the right, into the text. */
 .home-photo {
+    grid-row: 1;
+    grid-column: 1;
     display: block;
     width: 232px;
     height: auto;
@@ -337,7 +340,6 @@ html.dark-mode .home-card-picture .theme-dark {
     }
 
     .home-photo {
-        grid-row: 1;
         width: 116px;
     }
 
