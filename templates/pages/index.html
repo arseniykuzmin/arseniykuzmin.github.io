@@ -44,6 +44,16 @@
 
         <section class="home-section" id="work" aria-labelledby="work-title">
             <h2 id="work-title">What I do</h2>
+            <a class="home-card home-feature" href="{{ feature.href }}">
+                <span class="home-feature-pictures">
+                    <img class="home-feature-photo" src="{{ feature.photo.url }}" alt="{{ feature.photo_alt | e }}" width="{{ feature.photo.width }}" height="{{ feature.photo.height }}" decoding="async">
+                    <span class="home-card-picture">{{ themed(feature.media, feature.alt) }}</span>
+                </span>
+                <span class="home-card-words">
+                    <strong>{{ feature.title | e }}</strong>
+                    <span>{{ feature.text | e }}</span>
+                </span>
+            </a>
             <div class="home-cards">
 {% for card in landing_cards %}
                 <a class="home-card" href="{{ card.href }}">
@@ -64,7 +74,7 @@
                 <span class="home-card-picture is-wide">{{ themed({"url": newest.media.url, "width": newest.media.width, "height": newest.media.height, "dark": newest.dark_media}, newest.alt) }}</span>
                 <span class="home-card-picture is-tall">{{ themed({"url": newest.tall_media.url, "width": newest.tall_media.width, "height": newest.tall_media.height, "dark": newest.dark_tall_media}, newest.alt) }}</span>
                 <span class="home-card-words">
-                    <span class="home-paper-venue">{{ newest.pub.venue_abbr | e }} {{ newest.pub.year }}</span>
+                    <span class="home-paper-venue">{{ newest.pub.venue_abbr | e }} {{ newest.pub.year }}{% if newest.project == feature.project %}, measured with PIHTI{% endif %}</span>
                     <strong>{{ newest.pub.title | clean_publication_title | e }}</strong>
                     <span>{{ newest.takeaway | e }}</span>
                 </span>

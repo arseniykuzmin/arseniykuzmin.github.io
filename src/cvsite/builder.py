@@ -534,7 +534,7 @@ def conferences_share_image() -> tuple[dict, str]:
 
 
 def landing_cards(cards: list[dict], projects: list[dict], media: dict[str, dict]) -> list[dict]:
-    """The landing page's four pictures: a project's picture with words for a general reader."""
+    """The landing page's pictures: a project's picture with words for a general reader."""
     by_slug = {p["slug"]: p for p in projects}
     return [
         {
@@ -1008,6 +1008,15 @@ def main() -> None:
             about=about,
             about_media=about_media,
             landing_cards=landing_cards(about["landing"]["cards"], projects, project_card_media),
+            feature={
+                **landing_cards([about["landing"]["feature"]], projects, project_card_media)[0],
+                "photo": save_optimized_image(
+                    source_path_for_site_asset(about["landing"]["feature"]["photo"]),
+                    "landing/feature.webp",
+                    max_width=1120,
+                    quality=84,
+                ),
+            },
             newest=paper_highlights[0] if paper_highlights else None,
             doors=[
                 {

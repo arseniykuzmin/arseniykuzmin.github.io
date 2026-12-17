@@ -10,27 +10,34 @@
     "landing": {
         "role": "experimental physicist at Kyoto University, Japan",
         "headline": "I study what happens where a hot plasma meets a wall.",
-        "lead": "Fusion makes energy the way the Sun does, by joining hydrogen. In a fusion device the walls around that plasma swallow part of the fuel and give dirt back. I measure how much, where and why, and I build the instruments to do it.",
+        "lead": "Fusion powers the Sun. To use it on Earth, we have to understand the wall around the plasma: it soaks up the hydrogen fuel, and atoms knocked out of it cool the plasma down. I measure both, often with instruments I build myself.",
+        "feature": {
+            "project": "pihti-setup",
+            "title": "PIHTI, the machine I have been building in Kyoto since 2019",
+            "text": "A thin, hot metal membrane faces a hydrogen plasma, and a mass spectrometer counts the hydrogen that comes through. The same machine now grows thin films and analyses them with lasers, all without breaking vacuum.",
+            "photo": "/projects/pihti-setup/pihti-2024-cross-photo.jpg",
+            "photo_alt": "The steel heart of PIHTI on the bench, with its red and green 3D-printed cages."
+        },
         "cards": [
             {
-                "project": "quest-permeation-experiments",
-                "title": "Fusion walls",
-                "text": "My probes sat in the wall of the QUEST tokamak in Japan and counted the hydrogen that reached it, even behind the shields."
+                "project": "plasma-device-control-unit",
+                "title": "Instruments",
+                "text": "Vacuum systems, probes, electronics and control software, from the first drawing to a working machine. This control unit runs PIHTI."
             },
             {
                 "project": "echelle-spectrometer-gui",
                 "title": "Light",
-                "text": "The colours of a glowing gas tell what is in it, how hot it is and how fast it moves. I measure them, and write open software that reads them."
+                "text": "The light of a plasma tells what it is made of, how hot it is and how fast it moves. I measure spectra and write the open software that analyses them."
             },
             {
-                "project": "plasma-device-control-unit",
-                "title": "Instruments",
-                "text": "Vacuum chambers, probes, electronics and control software, from the first drawing to a working machine on the bench."
+                "project": "quest-permeation-experiments",
+                "title": "Large fusion devices",
+                "text": "From 2013 to 2017 my membrane probes worked in the wall of the QUEST tokamak at Kyushu University. They measured the hydrogen that reached it, even behind the shields."
             },
             {
                 "project": "x-ray-filter-inspection",
                 "title": "Beyond fusion",
-                "text": "The same skills work elsewhere: a patented filter for finding flaws in welds, a solar device that makes sea water drinkable, a test of how strongly cells stick."
+                "text": "The same skills work elsewhere: a patented filter that reveals flaws in welds, solar desalination of sea water, and a way to measure how strongly living cells adhere."
             }
         ],
         "contact_title": "Write to me",
