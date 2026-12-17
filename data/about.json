@@ -7,6 +7,35 @@
     "email_user": "arseniy.a.kuzmin",
     "email_domain_hint": "at gmail",
     "communication_note": "EN / JP",
+    "landing": {
+        "role": "experimental physicist at Kyoto University, Japan",
+        "headline": "I study what happens where a hot plasma meets a wall.",
+        "lead": "Fusion makes energy the way the Sun does, by joining hydrogen. In a fusion device the walls around that plasma swallow part of the fuel and give dirt back. I measure how much, where and why, and I build the instruments to do it.",
+        "cards": [
+            {
+                "project": "quest-permeation-experiments",
+                "title": "Fusion walls",
+                "text": "My probes sat in the wall of the QUEST tokamak in Japan and counted the hydrogen that reached it, even behind the shields."
+            },
+            {
+                "project": "echelle-spectrometer-gui",
+                "title": "Light",
+                "text": "The colours of a glowing gas tell what is in it, how hot it is and how fast it moves. I measure them, and write open software that reads them."
+            },
+            {
+                "project": "plasma-device-control-unit",
+                "title": "Instruments",
+                "text": "Vacuum chambers, probes, electronics and control software, from the first drawing to a working machine on the bench."
+            },
+            {
+                "project": "x-ray-filter-inspection",
+                "title": "Beyond fusion",
+                "text": "The same skills work elsewhere: a patented filter for finding flaws in welds, a solar device that makes sea water drinkable, a test of how strongly cells stick."
+            }
+        ],
+        "contact_title": "Write to me",
+        "contact": "About plasma, hydrogen in materials, spectroscopy, or an instrument that does not exist yet:"
+    },
     "education": [
         {
             "university": "National Research Nuclear University MEPhI",
@@ -31,6 +60,7 @@
         {
             "title": "Senior Lecturer",
             "employer": "Kyoto University",
+            "short": "Kyoto University",
             "location": "Kyoto, Japan",
             "startDate": "12/2018",
             "endDate": "Present",
@@ -40,6 +70,7 @@
         {
             "title": "Research Fellow",
             "employer": "National Institute for Fusion Science",
+            "short": "NIFS, the LHD stellarator",
             "location": "Toki, Gifu, Japan",
             "startDate": "04/2017",
             "endDate": "11/2018",
@@ -49,6 +80,7 @@
         {
             "title": "Research Fellow",
             "employer": "Kyushu University, RIAM, QUEST tokamak",
+            "short": "Kyushu University, the QUEST tokamak",
             "location": "Kasuga, Fukuoka, Japan",
             "startDate": "06/2013",
             "endDate": "03/2017",
@@ -58,6 +90,7 @@
         {
             "title": "Leading Scientist",
             "employer": "Scientific Research Institute of Technical Physics and Automation (OAO NIITFA)",
+            "short": "NIITFA, industry",
             "location": "Moscow, Russia",
             "startDate": "10/2012",
             "endDate": "05/2013",
@@ -67,6 +100,7 @@
         {
             "title": "Researcher",
             "employer": "National Research Nuclear University MEPhI",
+            "short": "MEPhI, PhD",
             "location": "Moscow, Russia",
             "startDate": "04/2008",
             "endDate": "09/2012",
@@ -76,6 +110,7 @@
         {
             "title": "Research Engineer",
             "employer": "National Research Nuclear University MEPhI",
+            "short": "MEPhI, PhD",
             "location": "Moscow, Russia",
             "startDate": "03/2006",
             "endDate": "03/2008",

@@ -341,7 +341,7 @@ def build_about_media() -> dict:
     src = source_path_for_site_asset("static/kaa.png")
     if not src:
         return {}
-    optimized = save_optimized_image(src, "about/kaa-320.webp", max_width=320, quality=82)
+    optimized = save_optimized_image(src, "about/kaa-480.webp", max_width=480, max_height=700, quality=82)
     return optimized or {}
 
 
@@ -531,6 +531,32 @@ def conferences_share_image() -> tuple[dict, str]:
     im = open_flat(ROOT / "img" / "share" / "conferences.jpg")
     alt = "A conference badge with Arseniy Kuzmin's portrait, in front of a globe with a dot for each country"
     return save_share_image(im, "conferences"), alt
+
+
+def landing_cards(cards: list[dict], projects: list[dict], media: dict[str, dict]) -> list[dict]:
+    """The landing page's four pictures: a project's picture with words for a general reader."""
+    by_slug = {p["slug"]: p for p in projects}
+    return [
+        {
+            **card,
+            "href": f"projects/{card['project']}/",
+            "media": media[card["project"]],
+            "alt": by_slug[card["project"]].get("imageAlt", ""),
+        }
+        for card in cards
+    ]
+
+
+def career_path(experience: list[dict]) -> list[dict]:
+    """One stop per employer, oldest first, with years only."""
+    stops: list[dict] = []
+    for job in reversed(experience):
+        start, end = job["startDate"][-4:], "now" if job["endDate"] == "Present" else job["endDate"][-4:]
+        if stops and stops[-1]["name"] == job["short"]:
+            stops[-1]["end"] = end
+        else:
+            stops.append({"name": job["short"], "city": job["location"].split(",")[0], "start": start, "end": end})
+    return [{**stop, "years": f"{stop['start']}–{stop['end']}"} for stop in stops]
 
 
 def share_meta(title: str, description: str, image: dict, alt: str) -> dict:
@@ -978,11 +1004,48 @@ def main() -> None:
     write(
         DIST / "index.html",
         env.get_template("pages/index.html").render(
-            **render_ctx(nav_active="about"),
+            **render_ctx(nav_active="home"),
+            about=about,
+            about_media=about_media,
+            landing_cards=landing_cards(about["landing"]["cards"], projects, project_card_media),
+            newest=paper_highlights[0] if paper_highlights else None,
+            doors=[
+                {
+                    "href": "publications.html",
+                    "count": len(publications),
+                    "label": "publications",
+                    "note": f"since {min(int(p['year']) for p in publications)}",
+                },
+                {
+                    "href": "conferences.html",
+                    "count": len(own),
+                    "label": "conference talks and posters",
+                    "note": f"{abroad} of them international",
+                },
+                {
+                    "href": "projects.html",
+                    "count": len(projects),
+                    "label": "projects",
+                    "note": "devices, experiments, software",
+                },
+            ],
+            career_path=career_path(about["experience"]),
+            share=share_meta(
+                name, f"{about['landing']['headline']} {about['landing']['role'].capitalize()}.", portrait, portrait_alt
+            ),
+        ),
+    )
+    write(
+        DIST / "cv.html",
+        env.get_template("pages/cv.html").render(
+            **render_ctx("cv.html", nav_active="cv"),
             about=about,
             about_media=about_media,
             share=share_meta(
-                name, f"{about['title']}. {about['position']}, {about['location']}.", portrait, portrait_alt
+                f"{name}: CV",
+                f"{about['title']}. {about['position']}, {about['location']}.",
+                portrait,
+                portrait_alt,
             ),
         ),
     )
