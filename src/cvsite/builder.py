@@ -526,6 +526,13 @@ def projects_share_image(projects: list[dict]) -> tuple[dict, str] | None:
     return None
 
 
+def conferences_share_image() -> tuple[dict, str]:
+    """A drawn picture: the list has none of its own. tests/test_share_picture.py keeps it in step with the list."""
+    im = open_flat(ROOT / "img" / "share" / "conferences.jpg")
+    alt = "A conference badge with Arseniy Kuzmin's portrait, and a globe with a dot for each country of the meetings"
+    return save_share_image(im, "conferences"), alt
+
+
 def share_meta(title: str, description: str, image: dict, alt: str) -> dict:
     """What a chat app shows for a link to the page; base_build.html writes the tags."""
     return {"title": title, "description": " ".join(description.split()), "image": image, "alt": alt}
@@ -1014,8 +1021,7 @@ def main() -> None:
                 f"{abroad} international and {len(own) - abroad} domestic conference contributions on "
                 "plasma–surface interaction, "
                 f"hydrogen and spectroscopy, and {len(conferences) - len(own)} presentations by students.",
-                portrait,
-                portrait_alt,
+                *conferences_share_image(),
             ),
         ),
     )
