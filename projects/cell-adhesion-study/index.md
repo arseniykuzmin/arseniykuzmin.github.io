@@ -39,8 +39,8 @@ that held it. The cells are found automatically with Cellpose.
 ## How it started
 
 In 2020 and 2021 the pandemic made experiments harder: visits to the laboratory
-were restricted. I was also looking for a scientific direction of my own. Then
-a senior colleague from a neighboring laboratory in our department, who studies
+were restricted. My own work on hydrogen in metals went on, but it drew little
+interest, and I was still looking for my way in science. Then a senior colleague from a neighboring laboratory in our department, who studies
 living cells, invited me into his projects. One of his questions was easy to
 ask and hard to answer: how strongly does each cell hold on to the surface it
 grows on?
@@ -92,15 +92,31 @@ astronomy cameras with filters, and a mount that follows the sky. Many small
 parts I printed myself: focusing masks, adapters, a filter holder. A clear
 night of exposures, stacked and processed in PixInsight, put a galaxy on my
 screen the next day. It felt like an experiment with immediate results, at a
-time when my real experiments moved slowly.
+time when results in the lab came slowly.
 
 [[sky]]
 
-## Back to my own field
+## What changed
+
+The cell project ran alongside my own work, which never stopped. From 2021 to
+2024 I kept improving [PIHTI](projects/pihti-setup/), my setup for hydrogen
+permeation through metals under plasma. I studied how oxygen in the plasma
+changes that permeation, built a movable membrane probe, and added surface
+diagnostics. To measure oxygen and hydrogen pressures properly I needed
+accurate capacitance gauges and mass flow controllers. I found them used and
+affordable at <a href='https://askindex.co.jp/en/' target='_blank' rel='noopener noreferrer'>ASKindex</a>, a dealer in used
+semiconductor equipment, and wired them into my
+[control unit](projects/plasma-device-control-unit/). All of it was done on a
+small budget.
+
+Those were not easy years. Neither oxygen effects nor permeation probes were in
+fashion, so wider interest and larger funding were hard to find. I kept pushing
+the setup forward anyway, toward what I thought it should be able to do.
 
 In February 2024 I went to a meeting of the ITPA group on the divertor and
-scrape-off layer (DivSOL). It showed me where my own research could go:
-[boron films under plasma](projects/boron-powder-plasma-sputtering/), studied
-in [PIHTI](projects/pihti-setup/), my own setup, with lasers, optics and
-hydrogen. That is where I find the same joy now, and the telescope comes out
-only now and then.
+scrape-off layer (DivSOL). Boron and wall conditioning were among its central
+subjects, and my setup was ready for them: I began to make
+[boron films under plasma](projects/boron-powder-plasma-sputtering/) and to
+study them with lasers and optics, in hydrogen. What changed was not the work
+itself but the sense that it is needed. That is where I find the same joy now,
+and the telescope comes out only now and then.
