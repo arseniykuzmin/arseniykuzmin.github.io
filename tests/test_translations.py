@@ -1,4 +1,4 @@
-"""The Russian, Japanese and (hidden) Irish versions: data/i18n/<lang>.json and projects/<slug>/index.<lang>.md.
+"""The Russian, Japanese and (for fun, unindexed) Irish versions: data/i18n/<lang>.json and projects/<slug>/index.<lang>.md.
 
 A translation may leave things out (the page falls back to English), but what it gives must fit the English:
 the same keys, placeholders, pictures, links and rows.
@@ -118,11 +118,14 @@ class TranslatedPages(unittest.TestCase):
                     self.assertEqual(page_shape(page), page_shape(english), page)
 
 
-class HiddenLanguage(unittest.TestCase):
-    def test_irish_is_left_out_of_the_other_languages_pages(self):
+class UnindexedLanguage(unittest.TestCase):
+    def test_irish_is_in_every_menu_but_not_offered_to_search_engines(self):
         for lang in ("en", "ru", "ja"):
             ctx = render_ctx("cv.html", words=Words(lang))
-            self.assertNotIn("ga", [language["code"] for language in ctx["languages"]], lang)
+            listed = {language["code"]: language for language in ctx["languages"]}
+            self.assertEqual(list(listed), ["en", "ru", "ja", "ga"], lang)
+            self.assertTrue(listed["ga"].get("noindex"), lang)
+            self.assertFalse(any(listed[code].get("noindex") for code in ("en", "ru", "ja")), lang)
             self.assertFalse(ctx["noindex"], lang)
 
     def test_the_irish_pages_name_themselves_and_ask_not_to_be_indexed(self):

@@ -25,7 +25,7 @@
     {% if noindex %}<meta name="robots" content="noindex">{% endif %}
     {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
     {% if alternate_url %}<link rel="alternate" href="{{ alternate_url }}">{% endif %}
-{% for language in languages %}
+{% for language in languages if not language.noindex %}
     <link rel="alternate" hreflang="{{ language.code }}" href="{{ language.url }}">
 {%- endfor %}
     <link rel="alternate" hreflang="x-default" href="{{ languages[0].url }}">
@@ -35,7 +35,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ owner.name | e }}">
     <meta property="og:locale" content="{{ locale }}">
-{% for language in languages if not language.current %}
+{% for language in languages if not language.current and not language.noindex %}
     <meta property="og:locale:alternate" content="{{ language.locale }}">
 {%- endfor %}
     <meta property="og:title" content="{{ share.title | e }}">

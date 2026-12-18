@@ -38,14 +38,14 @@ ASSET_VERSION = str(int(time.time()))
 I18N = DATA / "i18n"
 DEFAULT_LANG = "en"
 # Every page is built in each language: English at the root, the others under /ru/, /ja/ and /ga/.
-# A hidden language is built but kept out of the language menu and the hreflang links of the other
-# languages, and asks search engines not to index it: only someone with the link finds it. An icon
-# takes the globe's place on that language's own pages.
+# A "noindex" language is in the language menu but not in the hreflang and og:locale links, and its pages
+# ask search engines not to index them: Irish is there for fun, half translated. An icon takes the
+# globe's place on that language's own pages.
 LANGS = {
     "en": {"short": "EN", "name": "English", "locale": "en_US"},
     "ru": {"short": "RU", "name": "Русский", "locale": "ru_RU"},
     "ja": {"short": "日本語", "name": "日本語", "locale": "ja_JP"},
-    "ga": {"short": "GA", "name": "Gaeilge", "locale": "ga_IE", "hidden": True, "icon": "☘️"},
+    "ga": {"short": "GA", "name": "Gaeilge", "locale": "ga_IE", "noindex": True, "icon": "☘️"},
 }
 # The forms a counted word takes in each language, as CLDR names them; a language not listed has one and other.
 PLURAL_FORMS = {
@@ -366,7 +366,7 @@ def render_ctx(path: str = "", nav_active: str | None = None, words: Words | Non
         "page_path": here,
         "lang": lang,
         "locale": LANGS[lang]["locale"],
-        "noindex": LANGS[lang].get("hidden", False),
+        "noindex": LANGS[lang].get("noindex", False),
         "t": words,
         "ui_js": {key: words(key) for key in JS_WORDS},
         "languages": [
@@ -378,7 +378,6 @@ def render_ctx(path: str = "", nav_active: str | None = None, words: Words | Non
                 "current": code == lang,
             }
             for code, info in LANGS.items()
-            if not info.get("hidden") or code == lang
         ],
     }
 
