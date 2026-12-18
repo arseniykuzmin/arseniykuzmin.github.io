@@ -37,11 +37,21 @@ SCRIPT_FILES = ("project_detail_ui.js", "scroltotop.js")
 ASSET_VERSION = str(int(time.time()))
 I18N = DATA / "i18n"
 DEFAULT_LANG = "en"
-# Every page is built in each language: English at the root, the others under /ru/ and /ja/.
+# Every page is built in each language: English at the root, the others under /ru/, /ja/ and /ga/.
+# A hidden language is built but kept out of the language menu and the hreflang links of the other
+# languages, and asks search engines not to index it: only someone with the link finds it. An icon
+# takes the globe's place on that language's own pages.
 LANGS = {
     "en": {"short": "EN", "name": "English", "locale": "en_US"},
     "ru": {"short": "RU", "name": "Русский", "locale": "ru_RU"},
     "ja": {"short": "日本語", "name": "日本語", "locale": "ja_JP"},
+    "ga": {"short": "GA", "name": "Gaeilge", "locale": "ga_IE", "hidden": True, "icon": "☘️"},
+}
+# The forms a counted word takes in each language, as CLDR names them; a language not listed has one and other.
+PLURAL_FORMS = {
+    "ru": ("one", "few", "many"),
+    "ja": ("other",),
+    "ga": ("one", "two", "few", "many", "other"),
 }
 # Words the page scripts need, handed to them as window.UI_TEXT.
 JS_WORDS = (
@@ -104,13 +114,16 @@ def deep_merge(base, over):
 
 
 def plural_category(n: int | None, lang: str) -> str:
-    """Which form of a counted word to use: Russian has one, few and many; English one and other."""
+    """Which form of a counted word to use (PLURAL_FORMS): Russian has one, few and many; Irish one, two,
+    few (3-6), many (7-10) and other; English one and other."""
     if n is None:
         return "other"
     if lang == "ru":
         if n % 10 == 1 and n % 100 != 11:
             return "one"
         return "few" if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else "many"
+    if lang == "ga":
+        return {1: "one", 2: "two"}.get(n) or ("few" if 3 <= n <= 6 else "many" if 7 <= n <= 10 else "other")
     return "one" if n == 1 and lang == "en" else "other"
 
 
@@ -353,6 +366,7 @@ def render_ctx(path: str = "", nav_active: str | None = None, words: Words | Non
         "page_path": here,
         "lang": lang,
         "locale": LANGS[lang]["locale"],
+        "noindex": LANGS[lang].get("hidden", False),
         "t": words,
         "ui_js": {key: words(key) for key in JS_WORDS},
         "languages": [
@@ -364,6 +378,7 @@ def render_ctx(path: str = "", nav_active: str | None = None, words: Words | Non
                 "current": code == lang,
             }
             for code, info in LANGS.items()
+            if not info.get("hidden") or code == lang
         ],
     }
 

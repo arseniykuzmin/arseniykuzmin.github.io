@@ -22,6 +22,7 @@
     {% if base_href %}<base href="{{ base_href }}">{% endif %}
     <meta charset="UTF-8">
     <title>{% block head_title %}{% endblock %}</title>
+    {% if noindex %}<meta name="robots" content="noindex">{% endif %}
     {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
     {% if alternate_url %}<link rel="alternate" href="{{ alternate_url }}">{% endif %}
 {% for language in languages %}

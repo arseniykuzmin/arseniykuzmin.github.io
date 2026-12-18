@@ -1,0 +1,265 @@
+{
+  "ui": {
+    "skip_link": "Léim go dtí an t-ábhar",
+    "nav_label": "Príomhnascleanúint",
+    "nav_projects": "Tionscadail",
+    "nav_publications": "Foilseacháin",
+    "nav_conferences": "Comhdhálacha",
+    "nav_cv": "CV",
+    "menu": "Roghchlár",
+    "theme_switch": "Athraigh an téama",
+    "theme_light": "Téama geal",
+    "theme_dark": "Téama dorcha",
+    "back_to_top": "Ar ais go barr",
+    "language": "Teanga",
+    "footer_role": "fisiceoir turgnamhach",
+    "copy_email": "Cóipeáil an seoladh ríomhphoist",
+    "copy_email_user": "Cóipeáil ainm úsáideora an ríomhphoist",
+    "copied": "Cóipeáilte: {text}",
+    "present": "anois",
+    "selected_work": "Saothar roghnaithe",
+    "other_work": "Saothar eile",
+    "go_to_year": "Téigh go bliain",
+    "find": "Aimsigh",
+    "clear": "Glan",
+    "done": "Déanta",
+    "show": "Taispeáin",
+    "close": "Dún",
+    "portrait_alt": "Portráid {name}",
+    "title_home": "{name}: fisiceoir turgnamhach, Ollscoil Kyoto",
+    "home_see_work": "Féach ar an obair",
+    "home_what_i_do": "Cad a dhéanaim",
+    "home_all_projects": "Gach tionscadal ({n})",
+    "home_open_on_github": "Oscail ar GitHub:",
+    "home_selected_papers": "Páipéir roghnaithe i bpictiúir",
+    "home_highlights": "Buaicphointí",
+    "home_all_papers": "Gach páipéar ({n})",
+    "home_newest": "An ceann is nuaí:",
+    "home_measured_with_pihti": "tomhaiste le PIHTI",
+    "home_all_the_work": "An obair ar fad",
+    "home_where_worked": "Áiteanna inar oibrigh mé",
+    "home_full_cv": "An CV iomlán",
+    "door_publications": {
+      "one": "foilseachán",
+      "two": "fhoilseachán",
+      "few": "fhoilseachán",
+      "many": "bhfoilseachán",
+      "other": "foilseachán"
+    },
+    "door_publications_note": "ó {year} i leith",
+    "door_conferences": "léacht agus póstaer comhdhála",
+    "door_conferences_note": "{n} acu idirnáisiúnta",
+    "door_projects": {
+      "one": "tionscadal",
+      "two": "thionscadal",
+      "few": "thionscadal",
+      "many": "dtionscadal",
+      "other": "tionscadal"
+    },
+    "door_projects_note": "gléasanna, turgnaimh, bogearraí",
+    "title_cv": "{name}: CV",
+    "cv_contact_label": "Teagmháil agus teangacha oibre",
+    "cv_what_i_work_on": "An obair a dhéanaim",
+    "cv_toolbox": "Uirlisí: cód/sonraí · samhaltú · DAQ/rialú · CAD/dearadh meicniúil",
+    "cv_education": "Oideachas",
+    "cv_education_place": "MEPhI, Moscó",
+    "cv_experience": "Taithí",
+    "cv_experience_years": "2006–anois",
+    "cv_the_work": "An obair féin",
+    "title_projects": "{name}: Tionscadail",
+    "share_projects": "Tionscadail ({n}): gléasanna saotharlainne, uirlisí chun plasma a thomhas, turgnaimh agus bogearraí oscailte.",
+    "projects_heading": "Tionscadail",
+    "projects_find_label": "Aimsigh tionscadail",
+    "projects_placeholder": "Gléas, modh…",
+    "projects_count": {
+      "one": "{n} tionscadal",
+      "two": "{n} thionscadal",
+      "few": "{n} thionscadal",
+      "many": "{n} dtionscadal",
+      "other": "{n} tionscadal"
+    },
+    "projects_of": {
+      "one": "{shown} as {n} tionscadal",
+      "two": "{shown} as {n} thionscadal",
+      "few": "{shown} as {n} thionscadal",
+      "many": "{shown} as {n} dtionscadal",
+      "other": "{shown} as {n} tionscadal"
+    },
+    "of_short": "{shown} as {n}",
+    "projects_places": "Áiteanna",
+    "projects_pill": "Aimsigh & áiteanna",
+    "projects_empty": "Níl aon tionscadal a oireann don chuardach seo.",
+    "projects_open": "Oscail an tionscadal: {title}",
+    "projects_outputs": "Torthaí an tionscadail",
+    "publication_named": "Foilseachán: {title}",
+    "patent_named": "Paitinn: {label}",
+    "patent_short": "Paitinn {label}",
+    "project_details_button": "Sonraí",
+    "project_all_back": "← Gach tionscadal",
+    "project_back": "← Tionscadail",
+    "project_nav_label": "Tionscadail",
+    "project_papers_links": "Páipéir agus naisc",
+    "project_more": "Tuilleadh tionscadal",
+    "project_next": "An chéad tionscadal eile",
+    "project_all": "Gach tionscadal ({n})",
+    "project_category": "Catagóir",
+    "project_details": "Sonraí",
+    "project_period": "Tréimhse",
+    "project_lab": "Saotharlann",
+    "project_patent": "Paitinn",
+    "project_published": "Saothar foilsithe",
+    "project_on_page": "Ar an leathanach seo",
+    "project_details_title": "Sonraí an tionscadail",
+    "project_details_close": "Dún sonraí an tionscadail",
+    "project_gallery": "Gailearaí",
+    "project_related": "Gaolmhar",
+    "enlarge_named": "Méadaigh: {label}",
+    "enlarge_picture": "Méadaigh an pictiúr",
+    "lightbox_label": "Pictiúr méadaithe",
+    "lightbox_prev": "An pictiúr roimhe seo",
+    "lightbox_next": "An chéad phictiúr eile",
+    "play": "Seinn",
+    "pause": "Cuir ar sos",
+    "title_publications": "{name}: Foilseacháin",
+    "share_publications": "Foilseacháin ({n}) ar hidrigin in ábhair d'imoibreoirí comhleá agus ar speictreascópacht phlasma.",
+    "share_publications_latest": "An ceann is déanaí: {title} ({venue} {year}). {rest}",
+    "pubs_heading": "Foilseacháin",
+    "pubs_find_label": "Aimsigh páipéir",
+    "pubs_placeholder": "Teideal, údar, iris…",
+    "pubs_in_all": "i ngach páipéar ({n})",
+    "pubs_count": {
+      "one": "{n} páipéar",
+      "two": "{n} pháipéar",
+      "few": "{n} pháipéar",
+      "many": "{n} bpáipéar",
+      "other": "{n} páipéar"
+    },
+    "pubs_of": {
+      "one": "{shown} as {n} páipéar",
+      "two": "{shown} as {n} pháipéar",
+      "few": "{shown} as {n} pháipéar",
+      "many": "{shown} as {n} bpáipéar",
+      "other": "{shown} as {n} páipéar"
+    },
+    "pubs_highlights": "Buaicphointí",
+    "pubs_all": "Gach páipéar",
+    "pubs_corresponding_set": "Údar comhfhreagrach",
+    "pubs_pill": "Aimsigh páipéir",
+    "pubs_empty": "Níl aon pháipéar a oireann don chuardach seo.",
+    "pubs_set_line": {
+      "one": "{k} as {n} páipéar",
+      "two": "{k} as {n} pháipéar",
+      "few": "{k} as {n} pháipéar",
+      "many": "{k} as {n} bpáipéar",
+      "other": "{k} as {n} páipéar"
+    },
+    "pubs_see_all": "féach orthu go léir",
+    "pubs_highlighted": "Páipéir aibhsithe",
+    "pubs_enlarge_figures": "Méadaigh na fíoracha: {title}",
+    "pubs_open_doi": "oscail an DOI",
+    "pubs_patent": "paitinn",
+    "pubs_read_online": "léigh ar líne",
+    "pubs_corrigendum": "ceartúchán",
+    "pubs_in_list": "sa liosta",
+    "pubs_project": "tionscadal: {title}",
+    "pubs_more": {
+      "one": "páipéar eile, {first}–{last}",
+      "two": "pháipéar eile, {first}–{last}",
+      "few": "pháipéar eile, {first}–{last}",
+      "many": "bpáipéar eile, {first}–{last}",
+      "other": "páipéar eile, {first}–{last}"
+    },
+    "pubs_and_others": "agus {n} eile",
+    "pubs_see_all_n": "Féach ar gach páipéar ({n})",
+    "pubs_bibtex": "Gach páipéar ({n}) mar chomhad BibTeX",
+    "pubs_corresponding": "Comhfhreagrach",
+    "pubs_enlarged_figure": "Fíor mhéadaithe",
+    "title_conferences": "{name}: Comhdhálacha",
+    "share_conferences": "Ranníocaíochtaí ag comhdhálacha ar idirghníomhaíocht idir plasma agus dromchlaí, ar hidrigin agus ar speictreascópacht: {intl} idirnáisiúnta agus {dom} intíre, chomh maith le cur i láthair ó mhic léinn ({students}).",
+    "share_conferences_alt": "Suaitheantas comhdhála le portráid {name}, os comhair cruinneoige ar a bhfuil ponc do gach tír",
+    "conf_heading": "Comhdhálacha",
+    "conf_find_label": "Aimsigh comhdhálacha",
+    "conf_placeholder": "Teideal, cruinniú, cathair…",
+    "conf_in_all": "i ngach ranníocaíocht ({n})",
+    "conf_count": "{n} ranníocaíocht",
+    "conf_of": "{shown} as {n} ranníocaíocht",
+    "conf_mine": "Mo ranníocaíochtaí",
+    "conf_international": "Idirnáisiúnta",
+    "conf_domestic": "Intíre",
+    "conf_students": "Curtha i láthair ag mic léinn",
+    "conf_pill": "Aimsigh",
+    "conf_empty": "Níl aon ranníocaíocht a oireann don chuardach seo.",
+    "conf_by_student": "Le mac léinn",
+    "conf_domestic_pill": "Intíre",
+    "conf_oral": "cur i láthair béil",
+    "conf_poster": "cur i láthair póstaeir"
+  },
+  "about": {
+    "title": "Fisiceoir turgnamhach: idirghníomhaíocht idir plasma agus dromchlaí, agus speictreascópacht",
+    "position": "Ollscoil Kyoto",
+    "location": "Kyoto, an tSeapáin",
+    "profile": "Is fisiceoir turgnamhach mé. Déanaim staidéar ar an gcaoi a n-idirghníomhaíonn plasma le dromchlaí, tomhaisim an plasma ón solas a astaíonn sé, agus tógaim na córais dhiagnóiseacha agus rialaithe a theastaíonn ó na turgnaimh.",
+    "landing": {
+      "role": "fisiceoir turgnamhach in Ollscoil Kyoto, sa tSeapáin",
+      "headline": "Déanaim staidéar ar a dtarlaíonn nuair a thagann plasma, fuar nó te, i dteagmháil le balla.",
+      "lead": "Is é an comhleá a thugann a fuinneamh don Ghrian. Chun é a úsáid ar an Domhan, ní mór dúinn an balla timpeall an phlasma a thuiscint: súnn sé an breosla hidrigine, agus nuair a bhaintear adaimh as, fuaraíonn siad an plasma. Tomhaisim an dá rud, go minic le gléasanna a thógaim féin.",
+      "feature": {
+        "title": "PIHTI, an gléas atá á thógáil agam i Kyoto ó 2019 i leith",
+        "text": "Tá leathán miotail tanaí te os comhair plasma hidrigine, agus comhaireann mais-speictriméadar an hidrigin a thagann tríd. Anois fásann an gléas céanna scannáin thanaí agus déanann sé anailís orthu le léasair, gan an folús a bhriseadh.",
+        "photo_alt": "Croí cruach PIHTI ar an mbinse, lena chliabháin dhearga agus uaine priontáilte 3T."
+      },
+      "cards": [
+        {
+          "title": "Gléasanna",
+          "text": "Córais fholúis, tóireadóirí, leictreonaic agus bogearraí rialaithe, ón gcéad líníocht go dtí gléas a oibríonn. Is é an t-aonad rialaithe seo a stiúrann PIHTI."
+        },
+        {
+          "title": "Solas",
+          "text": "Insíonn solas plasma cad as a bhfuil sé déanta, cé chomh te is atá sé agus cé chomh tapa is a ghluaiseann sé. Tomhaisim speictrim agus scríobhaim na bogearraí oscailte a dhéanann anailís orthu."
+        },
+        {
+          "title": "Gléasanna comhleá móra",
+          "text": "Ó 2013 go 2017, bhí mo thóireadóirí tréscaoilte ag obair i mballa an tokamak QUEST in Ollscoil Kyushu. Thomhais siad an hidrigin a shroich an balla, fiú taobh thiar de na sciatha."
+        },
+        {
+          "title": "Lasmuigh den chomhleá",
+          "text": "[Scagaire paitinnithe a thaispeánann lochtanna táthaithe](x-ray-filter-inspection), [gléasra gréine a dhéanann uisce óil as sáile](seawater-desalination-device), agus modh chun a thomhas [cé chomh láidir is a ghreamaíonn cealla beo](cell-adhesion-study)."
+        }
+      ],
+      "tools": [
+        {"name": "speictrim echelle"},
+        {"name": "teochtaí hidrigine ón solas"},
+        {"name": "aonad rialaithe plasma"},
+        {"name": "PIHTI i CAD 3T"}
+      ],
+      "contact_title": "Teagmháil",
+      "contact": "Fáilte roimh cheisteanna faoin obair, roimh smaointe agus roimh mholtaí:"
+    },
+    "experience": [
+      {"short": "Ollscoil Kyoto", "city": "Kyoto"},
+      {"short": "NIFS, an héileatrón LHD", "city": "Toki"},
+      {"short": "Ollscoil Kyushu, an tokamak QUEST", "city": "Kasuga"},
+      {"short": "NIITFA, taighde tionsclaíoch", "city": "Moscó"},
+      {"short": "Ollscoil Núicléach MEPhI, PhD", "city": "Moscó"},
+      {"short": "Ollscoil Núicléach MEPhI, PhD", "city": "Moscó"}
+    ]
+  },
+  "highlights": {
+    "10.48550/arXiv.2612.23638": {
+      "alt": "Líníocht de phláta nicile, leath lom agus leath clúdaithe le scannán tanaí. Téann gás hidrigine tríd an leath clúdaithe chomh maith agus a théann sé trí nicil lom, ach laghdaítear faoi fhachtóir 56–75 an hidrigin bhreise a thugann plasma taobh thiar den scannán.",
+      "takeaway": "Ligeann scannán B-N-O micriméadar ar tiús ar nicil do ghás hidrigine dul tríd mar a rinne sé riamh, ach laghdaíonn sé an flosc breise ón bplasma faoi fhachtóir 56–75 tar éis 390 s, agus faoi fhachtóir 17–22 ag a bhuaic. Mhíneodh gráinní forluiteacha é seo: téann an gás eatarthu, agus tuirlingíonn cáithníní an phlasma orthu."
+    },
+    "10.1016/j.nme.2018.11.009": {
+      "alt": "Plasma casta LHD, gearrtha ar oscailt san áit a dtéann amharclíne dhíreach speictriméadair isteach ina imeall. Sreabhann an carbón ionsamhlaithe ar shiúl i gcos amháin den atreodóir agus i dtreo an speictriméadair sa chos eile, rud nach bhfágann ach 2.8 km/s, cé go dtugann an tomhas 27 km/s."
+    },
+    "10.1016/j.jnucmat.2014.12.092": {
+      "alt": "Líníocht: fad is a bhíonn an plasma ar siúl, coinníonn an balla miotail suas le 80 % den hidrigin a instealladh, agus tógann an caidéal an chuid eile. Nuair a stopann an plasma, tagann brúcht hidrigine amach arís."
+    },
+    "10.1016/j.jnucmat.2010.10.054": {
+      "alt": "Líníocht de dhá phróiseas iomaíocha: baineann iain deoitéiriam sraitheanna de bhalla carbóin agus imíonn an ocsaigin leo, agus brúnn iain eile an ocsaigin níos doimhne. Brúnn iain 100 eV beagán isteach í, agus glanann baint 500 nm an balla i 200 nóiméad. Brúnn iain 400 eV go domhain í, agus baineann an glanadh 1000 nm i 90 nóiméad."
+    },
+    "10.21517/0202-3822-2009-32-3-30-34": {
+      "era": "MEPhI · Máistreacht"
+    }
+  }
+}

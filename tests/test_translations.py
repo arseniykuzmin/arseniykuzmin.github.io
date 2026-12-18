@@ -1,4 +1,4 @@
-"""The Russian and Japanese versions: data/i18n/<lang>.json and projects/<slug>/index.<lang>.md.
+"""The Russian, Japanese and (hidden) Irish versions: data/i18n/<lang>.json and projects/<slug>/index.<lang>.md.
 
 A translation may leave things out (the page falls back to English), but what it gives must fit the English:
 the same keys, placeholders, pictures, links and rows.
@@ -9,7 +9,17 @@ import re
 import unittest
 from pathlib import Path
 
-from cvsite.builder import LANGS, Words, deep_merge, lang_file, localize_links, parse_front_matter, plural_category
+from cvsite.builder import (
+    LANGS,
+    PLURAL_FORMS,
+    Words,
+    deep_merge,
+    lang_file,
+    localize_links,
+    parse_front_matter,
+    plural_category,
+    render_ctx,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 TRANSLATED = [lang for lang in LANGS if lang != "en"]
@@ -31,7 +41,7 @@ class InterfaceWords(unittest.TestCase):
             for key, value in lang_file(lang).get("ui", {}).items():
                 self.assertIn(key, english, f"{lang}: {key}")
                 if isinstance(value, dict):
-                    allowed = {"one", "few", "many"} if lang == "ru" else {"one", "other"}
+                    allowed = set(PLURAL_FORMS.get(lang, ("one", "other")))
                     self.assertLessEqual(set(value), allowed, f"{lang}: {key}")
                 for form in forms(value):
                     self.assertEqual(
@@ -44,6 +54,10 @@ class InterfaceWords(unittest.TestCase):
         words = Words("ru")
         self.assertEqual(words("projects_count", n=16), "16 проектов")
         self.assertEqual(words("conf_count", n=52), "52 доклада")
+
+    def test_irish_counts_agree_with_the_number(self):
+        self.assertEqual([plural_category(n, "ga") for n in (0, 1, 2, 3, 6, 7, 10, 11, 16, 20, 102)],
+                         ["other", "one", "two", "few", "few", "many", "many", "other", "other", "other", "other"])
 
     def test_a_placeholder_without_a_value_waits_for_the_page_script(self):
         self.assertEqual(Words("en")("projects_of", n=16), "{shown} of 16 projects")
@@ -102,6 +116,19 @@ class TranslatedPages(unittest.TestCase):
                 page = english.with_name(f"index.{lang}.md")
                 if page.is_file():
                     self.assertEqual(page_shape(page), page_shape(english), page)
+
+
+class HiddenLanguage(unittest.TestCase):
+    def test_irish_is_left_out_of_the_other_languages_pages(self):
+        for lang in ("en", "ru", "ja"):
+            ctx = render_ctx("cv.html", words=Words(lang))
+            self.assertNotIn("ga", [language["code"] for language in ctx["languages"]], lang)
+            self.assertFalse(ctx["noindex"], lang)
+
+    def test_the_irish_pages_name_themselves_and_ask_not_to_be_indexed(self):
+        ctx = render_ctx("cv.html", words=Words("ga"))
+        self.assertTrue(ctx["noindex"])
+        self.assertEqual([language["code"] for language in ctx["languages"] if language["current"]], ["ga"])
 
 
 class Links(unittest.TestCase):

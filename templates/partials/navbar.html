@@ -23,7 +23,7 @@
                 <li class="nav-lang">
                     {# One button for any number of languages; the list opens under it, or inside the phone menu. #}
                     <details class="lang-menu">
-                        <summary title="{{ t('language') }}"><svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9z"/></svg><span class="visually-hidden">{{ t('language') }}: </span><span class="lang-current-short" aria-hidden="true">{{ current.short }}</span><span class="lang-current-name">{{ current.name }}</span></summary>
+                        <summary title="{{ t('language') }}">{% if current.icon %}<span class="lang-globe lang-icon" aria-hidden="true">{{ current.icon }}</span>{% else %}<svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9z"/></svg>{% endif %}<span class="visually-hidden">{{ t('language') }}: </span><span class="lang-current-short" aria-hidden="true">{{ current.short }}</span><span class="lang-current-name">{{ current.name }}</span></summary>
                         <ul class="lang-list">
 {% for language in languages %}
                             <li><a href="{{ language.href }}" hreflang="{{ language.code }}" lang="{{ language.code }}"{% if language.current %} aria-current="page"{% endif %}>{{ language.name }}</a></li>
