@@ -244,6 +244,111 @@
       {"short": "Ollscoil Núicléach MEPhI, PhD", "city": "Moscó"}
     ]
   },
+  "projects": {
+    "deposition-device": {
+      "title": "Gléas sil-leagain W–C",
+      "category": "Gléas turgnamhach",
+      "summary": "Gléas a leagann tungstan agus carbón síos le chéile ina scannán tanaí amháin.",
+      "imageAlt": "An gléas sil-leagain ag obair, a théitheoir ag lonrú go dearg, agus le hais sin líníocht: baineann iain ón bplasma adaimh de dhiosca graifíte agus d'fháinne tungstain, agus tuirlingíonn siad ar shamplaí téite."
+    },
+    "hydrogen-retention-tore-supra": {
+      "title": "Coinneáil hidrigine i dtíleanna Tore Supra",
+      "category": "Anailís ábhar",
+      "summary": "An méid hidrigine a d'fhan i ndá thíl as balla an tokamak Tore Supra, agus cé chomh domhain is a chuaigh sí.",
+      "imageAlt": "Tíl ó bhalla istigh an tokamak Tore Supra i dtrasghearradh, le scála doimhneachta: tá 95 % den bhreosla gafa pacáilte sa chraiceann, agus tá 5 % scaipthe tríd an tíl síos go 9 mm."
+    },
+    "wc-film-growth-model": {
+      "title": "Samhail fáis scannán tungstain–carbóin",
+      "category": "Samhail fáis",
+      "summary": "Conas a fhásann scannán measctha de thungstan agus de charbón: mín agus cothrom ar dtús, ansin ina cholúin agus ina chruinníní.",
+      "imageAlt": "Scannán tungstain–carbóin i dtrí chéim: measctha go cothrom nuair atá sé tanaí, colúin shaibhre i dtungstan le cruinníní saibhre i gcarbón nuair atá sé níos tibhe, agus ag scealpadh de nuair atá sé róthiubh."
+    },
+    "oxygen-removal-graphite-wall": {
+      "title": "Ocsaigin a bhaint de bhalla graifíte",
+      "category": "Glanadh le plasma",
+      "summary": "Cé mhéad fuinnimh is féidir a bheith ag iain ghlantacháin sula dtosaíonn siad ag adhlacadh na hocsaigine atá siad ceaptha a bhaint? Cuid de m'obair dhochtúireachta.",
+      "imageAlt": "Dhá phróiseas in iomaíocht le linn ionradaíochta le hiain deoitéiriam: imíonn an ocsaigin in éineacht leis an gcarbón a bhaintear, agus brúitear an ocsaigin níos doimhne. Brúnn iain dhiana 400 eV i bhfad níos doimhne í ná iain mhíne 100 eV."
+    },
+    "cell-adhesion-study": {
+      "title": "Staidéar ar ghreamú ceall",
+      "category": "Bith-ionstraimíocht",
+      "summary": "Mias ceall a chroitheadh faoi mhicreascóp chun meastachán a dhéanamh ar cé chomh láidir is a ghreamaíonn gach cill.",
+      "imageAlt": "Bogann croiteoir mias ceall, scannánaíonn micreascóp iad, agus léiríonn an t-achar a bhogann gach cill cé chomh láidir is a ghreamaíonn sí."
+    },
+    "pihti-setup": {
+      "title": "Gléas turgnamhach PIHTI",
+      "category": "Gléas turgnamhach",
+      "summary": "Tréscaoileadh hidrigine ó phlasma, scannáin thanaí, agus Raman agus LIBS in situ, in aon ghléas folúis amháin atá á thógáil ó 2019 i leith.",
+      "imageAlt": "Samhail CAD de ghléas PIHTI agus gar-radharc ar a chroílár: téann hidrigin ó phlasma trí leathán miotail te isteach san fholús, áit a gcomhaireann mais-speictriméadar í."
+    },
+    "plasma-device-control-unit": {
+      "title": "Aonad rialaithe do ghléas plasma",
+      "category": "Rialú ionstraimí",
+      "summary": "Aonad rialaithe agus bailithe sonraí ar Raspberry Pi do thurgnaimh le plasma, atá ag fás anois ina theaghlach de bhoscaí ionstraime ESP32 líonraithe.",
+      "imageAlt": "An tAonad Rialaithe, bosca lámhdhéanta le scáileán tadhaill. Léann sé brú, teocht agus sruth an phlasma, agus stiúrann sé sreabhadh an gháis agus an plasma."
+    },
+    "x-ray-filter-inspection": {
+      "title": "Scagaire X-ghathach d'iniúchadh neamhscriosach",
+      "category": "Paitinn",
+      "summary": "Ionsamhlú MCNP agus dearadh scagaire paitinnithe chun siúntaí táthaithe fáinneacha a iniúchadh le raidiseatóip.",
+      "imageAlt": "Soilsíonn foinse gháma taobh istigh d'fheadán táthán fáinneach. Ligeann scagaire atá ag casadh na gathanna díreacha tríd agus stopann sé ga fánach; feictear locht sa táthán ar an mbrathadóir mar spota geal."
+    },
+    "quest-permeation-experiments": {
+      "title": "Turgnaimh tréscaoilte ar an tokamak QUEST",
+      "category": "Diagnóisic i dtokamak",
+      "summary": "Tomhais ar fhlosc hidrigine le tóireadóirí tréscaoilte sa tokamak QUEST.",
+      "imageAlt": "An t-údar taobh istigh de shoitheach folúis QUEST, an tokamak i dtrasghearradh lena thóireadóirí balla, agus tóireadóir a chomhaireann na hadaimh hidrigine a théann trína leathán."
+    },
+    "carbon-impurity-flow-lhd": {
+      "title": "Sreabhadh eisíontais charbóin in LHD",
+      "category": "Anailís speictreascópachta",
+      "summary": "Tomhais aistrithe Doppler ar shreabhadh ian carbóin in imeall stocastach agus i gcosa atreodóra LHD.",
+      "imageAlt": "Gluaiseann ian carbóin in imeall an phlasma chasta in LHD ar shiúl ó speictriméadar. Tagann a sholas gorm chuige beagán níos deirge, agus tugann an t-aistriú 27 km/s."
+    },
+    "boron-powder-plasma-sputtering": {
+      "title": "Spriúchadh plasma ar phúdar bóróin",
+      "category": "Spriúchadh plasma",
+      "summary": "Foinse spriúchta plasma chun scannáin bhóróin a leagan síos agus chun staidéar in situ a dhéanamh ar dhromchlaí.",
+      "imageAlt": "Púdar bóróin i mias mhiotail, iain ón bplasma ag baint adamh bóróin as agus á gcur ar shampla os a chionn, agus an scannán críochnaithe lena dhathanna trasnaíochta."
+    },
+    "hydrogen-molecule-spectroscopy": {
+      "title": "Speictreascópacht mhóilíní hidrigine",
+      "category": "Speictreascópacht mhóilíneach",
+      "summary": "Pobail chreathúla agus rothlacha H₂ agus D₂, le dhá theocht, in atreodóir LHD, ó speictrim Fulcher-α.",
+      "imageAlt": "Is beag líne dhearg a thugann móilíní hidrigine fuara a rothlaíonn go mall; tugann cinn the a rothlaíonn go tapa a lán línte. Tá an dá chineál ann san am céanna, ag 750 K agus 4170 K."
+    },
+    "seawater-desalination-device": {
+      "title": "Gléas díshalannaithe sáile",
+      "category": "Taighde agus forbairt fheidhmeach",
+      "summary": "Gléas gréine a dhéanann fíoruisce as sáile agus a úsáideann an teas céanna dhá uair déag.",
+      "imageAlt": "Cuireann an ghrian teas i dtiomsaitheoir, fiuchann a ghal sáile sa chéad cheann de dhá shoitheach déag, agus fiuchann gal gach soithigh an chéad cheann eile ag brú níos ísle, rud a thugann 850 go 910 lítear fíoruisce in aghaidh an lae."
+    },
+    "echelle-spectrometer-gui": {
+      "title": "Próiseáil íomhánna speictriméadair echelle",
+      "category": "Bogearraí anailíse",
+      "summary": "Slabhra uirlisí oscailte PyQt a iompaíonn íomhánna echelle 2T ina speictrim chalabraithe ó LHD.",
+      "imageAlt": "Fráma ceamara le stráicí cuartha ar dhathanna an bhogha báistí, 28 acu, agus an speictream amháin, ó 409 go 801 nm, a rinneadh as, le líne dhearg gheal na hidrigine."
+    },
+    "oxygen-effect-hydrogen-retention": {
+      "title": "Tionchar na hocsaigine ar choinneáil hidrigine i ngraifítí",
+      "category": "Staidéar ar choinneáil",
+      "summary": "Le beagán ocsaigine breise, coinníonn graifít i bhfad níos mó hidrigine.",
+      "imageAlt": "An ghraifít chéanna i bplasma hidrigine, agus i bplasma le 4.3 % ocsaigine, áit a ngaistítear cúig huaire níos mó hidrigine idir na cisil charbóin."
+    },
+    "fulcher-alpha-analizer": {
+      "title": "Anailíseoir astúcháin Fulcher-α",
+      "category": "Bogearraí anailíse",
+      "summary": "Pacáiste oscailte Python a fhaigheann teochtaí rothlacha agus creathúla H₂ agus D₂ ó speictrim Fulcher-α.",
+      "imageAlt": "Téann línte speictreacha dearga hidrigine isteach sa ríomhchlár fulcheranalyzer, agus tugann cuar lúbtha trí sheacht bpointe dhá theocht, 750 K agus 4170 K."
+    }
+  },
+  "places": {
+    "kyoto": {"label": "Ollscoil Kyoto", "years": "2018–anois"},
+    "nifs": {"label": "An Institiúid Náisiúnta um Eolaíocht an Chomhleá · LHD", "years": "2017–2018"},
+    "quest": {"label": "Ollscoil Kyushu · an tokamak QUEST", "years": "2013–2017"},
+    "industry": {"label": "Institiúid Taighde na Fisice Teicniúla agus an Uathoibrithe · NIITFA", "years": "2012–2013"},
+    "mephi": {"label": "Ollscoil Taighde Náisiúnta Núicléach MEPhI", "years": "2006–2012"}
+  },
   "highlights": {
     "10.48550/arXiv.2612.23638": {
       "alt": "Líníocht de phláta nicile, leath lom agus leath clúdaithe le scannán tanaí. Téann gás hidrigine tríd an leath clúdaithe chomh maith agus a théann sé trí nicil lom, ach laghdaítear faoi fhachtóir 56–75 an hidrigin bhreise a thugann plasma taobh thiar den scannán.",
