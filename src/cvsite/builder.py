@@ -530,6 +530,21 @@ def picture_row(spec: dict, sizes: dict, words: Words | None = None) -> str:
     )
 
 
+def film_figure(spec: dict, sizes: dict) -> str:
+    """A short silent film, named in the text as [[name]] like a picture row.
+
+    The page's script plays it while it is in view and stops it when it leaves (project_detail_ui.js); a
+    reader who wants no motion, or has no script, gets the poster and the player's own controls.
+    """
+    src, poster = site_asset_url(spec["src"]), site_asset_url(spec["poster"])
+    size = "".join(f' {k}="{esc_attr(v)}"' for k, v in size_attr_dict(sizes, poster).items())
+    return (
+        f'<figure class="film"><video src="{esc_attr(src)}" poster="{esc_attr(poster)}"{size}'
+        f' aria-label="{esc_attr(spec["alt"].strip())}" controls muted loop playsinline preload="none" data-film></video>'
+        f'<figcaption>{esc_text(spec["caption"].strip())}</figcaption></figure>'
+    )
+
+
 def build_about_media() -> dict:
     src = source_path_for_site_asset("static/kaa.png")
     if not src:
@@ -868,7 +883,9 @@ def split_lead(body: str) -> tuple[str, str]:
     return parts[0], "<!--more-->".join(parts[1:])
 
 
-def md_to_html_fragment(md: str, sizes: dict, rows: dict | None = None, words: Words | None = None) -> str:
+def md_to_html_fragment(
+    md: str, sizes: dict, rows: dict | None = None, words: Words | None = None, films: dict | None = None
+) -> str:
     if not md.strip():
         return ""
     html_out = markdown.markdown(
@@ -879,7 +896,12 @@ def md_to_html_fragment(md: str, sizes: dict, rows: dict | None = None, words: W
     for p in list(soup.find_all("p")):
         named = re.fullmatch(r"\[\[([a-z0-9-]+)\]\]", p.get_text(strip=True))
         if named:
-            p.replace_with(BeautifulSoup(picture_row((rows or {})[named.group(1)], sizes, words), "html.parser"))
+            name = named.group(1)
+            if name in (films or {}):
+                figure = film_figure(films[name], sizes)
+            else:
+                figure = picture_row((rows or {})[name], sizes, words)
+            p.replace_with(BeautifulSoup(figure, "html.parser"))
             continue
         imgs = [c for c in p.children if getattr(c, "name", None) == "img"]
         if len(imgs) != 1:
@@ -988,11 +1010,11 @@ def build_project_container_html(
         if cap:
             fig_inner += f"<figcaption>{esc_text(cap)}</figcaption>"
         parts.append(f'<figure class="project-figure">{fig_inner}</figure>')
-    lead_html = md_to_html_fragment(lead, sizes, fm.get("rows"), words)
+    lead_html = md_to_html_fragment(lead, sizes, fm.get("rows"), words, fm.get("films"))
     parts.append(f'<article class="project-body">{lead_html}</article>')
     parts.append("</section>")
     if rest.strip():
-        more_html = md_to_html_fragment(rest, sizes, fm.get("rows"), words)
+        more_html = md_to_html_fragment(rest, sizes, fm.get("rows"), words, fm.get("films"))
         parts.append(f'<section class="project-more">{more_html}</section>')
     gallery = fm.get("gallery")
     if isinstance(gallery, list) and gallery:

@@ -13,6 +13,17 @@ links:
     url: https://queezz.github.io/echelle_spectra
   - label: DOI ar Zenodo
     url: https://doi.org/10.5281/zenodo.21371984
+films:
+  boron-reel:
+    src: /projects/echelle-spectrometer-gui/boron-powder-reel.mp4
+    poster: /projects/echelle-spectrometer-gui/boron-powder-reel.webp
+    alt: >
+      Fráma ceamara de stríocaí daite a osclaíonn amach ina speictream, a
+      athraíonn ansin tríd an díluchtú agus líne bhóróin ag fás in aice leis an
+      hidrigin.
+    caption: >
+      Díluchtú amháin, ar luas mall. Tá scála na déine logartamach, agus is é an
+      speictream liath sa chúlra an ceann díreach roimh theacht an phúdair.
 gallery:
   - src: /img/echellegui.png
     caption: >
@@ -50,3 +61,14 @@ sé anois ina phacáiste oscailte.
 Cothaíonn a aschur an anailís a thagann ina dhiaidh, lena n-áirítear
 [Anailíseoir astúcháin Fulcher-α](projects/fulcher-alpha-analizer/). Cuirtear
 na leaganacha a eisítear i gcartlann ar Zenodo le DOI.
+
+## Díluchtú amháin, ó fhráma go speictream
+
+San fhíseán thíos, déantar na céimeanna seo ar dhíluchtú amháin, agus púdar
+bóróin ag titim isteach sa phlasma. Scarann
+fráma amh an cheamara ina stríocaí cuartha, a dhíríonn agus a thagann le chéile
+ina speictream amháin ó 400 go 800 nm. Ansin seinntear an speictream
+calabraithe ar luas mall tríd an díluchtú, agus fásann líne an bhóróin ag
+703 nm in aice le líne na hidrigine. Seasann na dathanna don tonnfhad.
+
+[[boron-reel]]

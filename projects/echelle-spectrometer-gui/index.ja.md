@@ -11,6 +11,14 @@ links:
     url: https://queezz.github.io/echelle_spectra
   - label: Zenodo DOI
     url: https://doi.org/10.5281/zenodo.21371984
+films:
+  boron-reel:
+    src: /projects/echelle-spectrometer-gui/boron-powder-reel.mp4
+    poster: /projects/echelle-spectrometer-gui/boron-powder-reel.webp
+    alt: >
+      色の縞が並ぶカメラ画像がスペクトルに展開し、放電の進行とともに、水素の線の横でホウ素の線が伸びていく動画。
+    caption: >
+      1回の放電をスローで再生しています。強度は対数目盛で、後ろの灰色のスペクトルは粉末が届く直前のものです。
 gallery:
   - src: /img/echellegui.png
     caption: >
@@ -29,3 +37,9 @@ gallery:
 - 管理者権限なしで、持ち込みのノートPCでも動く、バージョンを固定したポータブルなキット。
 
 出力は、[Fulcher-α発光解析ツール](projects/fulcher-alpha-analizer/)をはじめとする後段の解析に使われます。リリースしたバージョンはDOI付きでZenodoに保管しています。
+
+## 1回の放電で見る、画像からスペクトルまで
+
+下の動画は、プラズマにホウ素粉末が落ちていく1回の放電で、この処理を順に見せるものです。カメラの生画像が曲がった縞に分かれ、それがまっすぐになってつながり、400〜800 nmの1本のスペクトルになります。続いて較正済みのスペクトルが放電の進行に合わせてスローで動き、703 nmのホウ素の線が水素の線の横で伸びていきます。色は波長を表しています。
+
+[[boron-reel]]

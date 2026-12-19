@@ -101,6 +101,7 @@ def page_shape(path: Path) -> dict:
         "gallery": [item.get("src") for item in meta.get("gallery") or []],
         "links": [item.get("url") for item in meta.get("links") or []],
         "rows": {name: [p["src"] for p in row["pictures"]] for name, row in (meta.get("rows") or {}).items()},
+        "films": {name: [film["src"], film["poster"]] for name, film in (meta.get("films") or {}).items()},
         "hero": meta.get("hero"),
         "named rows": re.findall(r"\[\[([a-z0-9-]+)\]\]", body),
         "link targets": sorted(re.findall(r"\]\(([^)\s]+)", body) + re.findall(r"href=['\"]([^'\"]+)", body)),

@@ -233,6 +233,42 @@
     });
   }
 
+  // A short silent film plays, looping, while it is in view and stops when it leaves. A reader who wants no
+  // motion gets the poster and the controls; one who pauses or plays it has the say from then on.
+  function initFilms() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll("video[data-film]").forEach(function (film) {
+      let wanted = "";
+      let touched = false;
+
+      function quietly(action) {
+        wanted = action;
+        const done = film[action]();
+        if (done && done.catch) done.catch(function () {});
+      }
+
+      film.addEventListener("play", function () {
+        if (wanted !== "play") touched = true;
+      });
+      film.addEventListener("pause", function () {
+        if (wanted !== "pause") touched = true;
+      });
+
+      new IntersectionObserver(
+        function (entries) {
+          if (touched) return;
+          if (entries[0].isIntersecting) {
+            film.preload = "auto";
+            quietly("play");
+          } else if (!film.paused) {
+            quietly("pause");
+          }
+        },
+        { threshold: 0.5 }
+      ).observe(film);
+    });
+  }
+
   function renderMath() {
     if (!window.renderMathInElement) return;
     const root = document.getElementById("projectContainer");
@@ -341,6 +377,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     initGallery();
     initPlayers();
+    initFilms();
     renderMath();
     initOutline();
     initProjectDrawer();

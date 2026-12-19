@@ -723,6 +723,27 @@ body.project-drawer-open {
   line-height: 1.35;
 }
 
+/* A tall short film, with its caption under it. */
+.film {
+  max-width: 340px;
+  margin: 1.4rem auto 1.6rem;
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #252523;
+  border-radius: 8px;
+}
+
+.film figcaption {
+  margin-top: 0.6rem;
+  color: var(--project-muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
 /* Pictures side by side under one caption; with data-play the script turns them into a player. */
 .picture-row {
   margin: 1.4rem 0 1.6rem;
