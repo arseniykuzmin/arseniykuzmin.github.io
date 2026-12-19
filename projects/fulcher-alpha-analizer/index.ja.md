@@ -8,6 +8,17 @@ links:
     url: https://github.com/queezz/fulcheranalyzer
   - label: Zenodo DOI
     url: https://doi.org/10.5281/zenodo.21372075
+films:
+  fulcher-reel:
+    src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
+    poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.webp
+    wide:
+      src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel-wide.mp4
+      poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel-wide.webp
+    alt: >
+      2つの陽子と電子の雲で描いた水素分子が回転し、伸び縮みする動画。電子が1つに衝突し、その分子が赤い光子を成長するスペクトルへ送る。最後に線がボルツマンプロットになり、冷たい温度と熱い温度が現れる。
+    caption: >
+      LHDの公表データ：放電152478のフレーム10のスペクトル（JQSRT 2021）と、訂正後の2温度フィット（2022）、いずれもd状態。分子は簡単なモデルで描き、光子の数は測定された線に合わせています。
 gallery:
   - src: /projects/fulcher-alpha-analizer/fulcher-spectra-lhd.png
     caption: >
@@ -29,6 +40,10 @@ gallery:
 - コロナモデルで、励起状態の占有密度を基底状態の分布に換算します。
 - 公表されたアインシュタイン係数の表から選べます。報告された不確かさを伴う、推奨の半経験的なデータセットも含まれています。
 - バッチコマンドで、抽出した線強度のデータセット全体を処理し、要約表と品質確認用のプロットを書き出します。必要なら並列で実行します。
+
+下の動画は、このパッケージがフィットしている物理を示しています。電子衝突は水素分子の回転を変えずにd状態へ励起するので、Fulcher-α帯のQ枝の各線は1つの回転準位にある分子を数えることになり、その数のボルツマンプロットは冷たい成分と熱い成分に分かれます。
+
+[[fulcher-reel]]
 
 ## 再現性を前提にした設計
 

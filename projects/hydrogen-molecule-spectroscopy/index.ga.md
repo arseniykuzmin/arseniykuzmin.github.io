@@ -7,6 +7,23 @@ hero_caption: >
   Ríomhadh patrúin na línte.
 period: 2018–anois
 lab: Ollscoil Kyoto, in éineacht leis an Institiúid Náisiúnta um Eolaíocht an Chomhleá — LHD
+films:
+  fulcher-reel:
+    src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
+    poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.webp
+    wide:
+      src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel-wide.mp4
+      poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel-wide.webp
+    alt: >
+      Rothlaíonn agus síneann móilíní hidrigine, tarraingthe mar dhá phrótón i
+      scamall leictreon. Buaileann leictreon ceann acu, agus seolann sé fótón
+      dearg isteach i speictream atá ag fás; ansin déantar breacadh Boltzmann
+      de na línte, le teocht fhuar agus teocht the.
+    caption: >
+      Sonraí foilsithe LHD: speictream an díluchtaithe 152478, fráma 10 (JQSRT
+      2021), agus an oiriúnú dhá theocht ceartaithe (2022), don staid d.
+      Tarraingítear na móilíní ó shamhlacha simplí, agus leanann líon na
+      bhfótón na línte tomhaiste.
 gallery:
   - src: /img/fulcheralpha.png
     caption: >
@@ -32,6 +49,17 @@ N = 11 do H₂ agus v = 3, N = 14 do D₂. I ngach leibhéal creathúil, leanann
 pobail rothlacha dáileadh Boltzmann le dhá theocht, agus tugann samhail
 chorónach an dáileadh sin ar ais go dtí an bhunstaid leictreonach, suas go
 candamuimhreacha rothlacha arda.
+
+Taispeánann an físeán thíos conas a théann an dá theocht isteach i mbanda
+amháin de sholas dearg. Nuair a bhuaileann leictreon móilín, ardaíonn sé ceann
+dá leictreoin go dtí an staid d. Coinníonn an móilín a rothlú, agus nuair a
+thiteann sé go dtí an staid a, scaoileann sé fótón dearg ar an líne den
+bhrainse Q a bhaineann leis an rothlú sin. Tógann go leor fótón den sórt sin
+an speictream tomhaiste, agus comhaireann neart na línte na móilíní i ngach
+leibhéal rothlach: grúpa fuar a rothlaíonn go mall agus grúpa te a rothlaíonn
+go tapa.
+
+[[fulcher-reel]]
 
 ## Mar a leanann na pobail an plasma
 

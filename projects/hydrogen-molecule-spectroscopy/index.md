@@ -6,6 +6,23 @@ hero_caption: >
   the 2022 corrigendum. The line patterns are calculated.
 period: 2018–present
 lab: Kyoto University, with the National Institute for Fusion Science — LHD
+films:
+  fulcher-reel:
+    src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
+    poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.webp
+    wide:
+      src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel-wide.mp4
+      poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel-wide.webp
+    alt: >
+      Hydrogen molecules, drawn as two protons in a cloud of electrons, spin
+      and stretch. An electron hits one, which sends a red photon into a
+      growing spectrum; the lines then become a Boltzmann plot with a cold and
+      a hot temperature.
+    caption: >
+      Published LHD data: the spectrum of shot 152478, frame 10 (JQSRT 2021),
+      and the corrected two-temperature fit (2022), for the d state. The
+      molecules are drawn from simple models, and the photon counts follow the
+      measured lines.
 gallery:
   - src: /img/fulcheralpha.png
     caption: >
@@ -31,6 +48,16 @@ H₂ and v = 3, N = 14 for D₂. In every vibrational level the rotational
 populations follow a two-temperature Boltzmann distribution, and a coronal
 model carries that distribution back to the electronic ground state, up to
 high rotational quantum numbers.
+
+The film below shows how the two temperatures get into one band of red light.
+An electron striking a molecule lifts one of its electrons into the d state.
+The molecule keeps its rotation, and as it drops to the a state it sends out a
+red photon on the Q line that belongs to that rotation. Many such photons
+build the measured spectrum, and the line strengths count the molecules in
+each rotational level: a cold group that spins slowly and a hot one that spins
+fast.
+
+[[fulcher-reel]]
 
 ## How the populations follow the plasma
 

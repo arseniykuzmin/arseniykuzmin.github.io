@@ -10,6 +10,23 @@ links:
     url: https://github.com/queezz/fulcheranalyzer
   - label: DOI ar Zenodo
     url: https://doi.org/10.5281/zenodo.21372075
+films:
+  fulcher-reel:
+    src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
+    poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.webp
+    wide:
+      src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel-wide.mp4
+      poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel-wide.webp
+    alt: >
+      Rothlaíonn agus síneann móilíní hidrigine, tarraingthe mar dhá phrótón i
+      scamall leictreon. Buaileann leictreon ceann acu, agus seolann sé fótón
+      dearg isteach i speictream atá ag fás; ansin déantar breacadh Boltzmann
+      de na línte, le teocht fhuar agus teocht the.
+    caption: >
+      Sonraí foilsithe LHD: speictream an díluchtaithe 152478, fráma 10 (JQSRT
+      2021), agus an oiriúnú dhá theocht ceartaithe (2022), don staid d.
+      Tarraingítear na móilíní ó shamhlacha simplí, agus leanann líon na
+      bhfótón na línte tomhaiste.
 gallery:
   - src: /projects/fulcher-alpha-analizer/fulcher-spectra-lhd.png
     caption: >
@@ -45,6 +62,14 @@ fhlosctha (d) agus sa bhunstaid leictreonach (X) araon.
 - Ordú baisce a phróiseálann tacair shonraí iomlána de dhéine línte a baineadh
   amach, agus a scríobhann táblaí achoimre agus breacthaí seiceála cáilíochta,
   go comhthreomhar nuair is gá.
+
+Taispeánann an físeán thíos an fhisic a oiriúnaíonn an pacáiste. Ardaíonn
+tuairt leictreon móilíní hidrigine go dtí an staid d gan a rothlú a athrú,
+agus mar sin comhaireann gach líne den bhrainse Q i mbanda Fulcher-α na
+móilíní i leibhéal rothlach amháin, agus scoilteann breacadh Boltzmann na
+n-uimhreacha sin ina chuid fhuar agus ina chuid the.
+
+[[fulcher-reel]]
 
 ## In-atáirgthe de réir dearaidh
 

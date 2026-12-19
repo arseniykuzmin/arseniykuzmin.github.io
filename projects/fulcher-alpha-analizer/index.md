@@ -10,6 +10,23 @@ links:
     url: https://github.com/queezz/fulcheranalyzer
   - label: Zenodo DOI
     url: https://doi.org/10.5281/zenodo.21372075
+films:
+  fulcher-reel:
+    src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
+    poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.webp
+    wide:
+      src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel-wide.mp4
+      poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel-wide.webp
+    alt: >
+      Hydrogen molecules, drawn as two protons in a cloud of electrons, spin
+      and stretch. An electron hits one, which sends a red photon into a
+      growing spectrum; the lines then become a Boltzmann plot with a cold and
+      a hot temperature.
+    caption: >
+      Published LHD data: the spectrum of shot 152478, frame 10 (JQSRT 2021),
+      and the corrected two-temperature fit (2022), for the d state. The
+      molecules are drawn from simple models, and the photon counts follow the
+      measured lines.
 gallery:
   - src: /projects/fulcher-alpha-analizer/fulcher-spectra-lhd.png
     caption: >
@@ -43,6 +60,13 @@ electronic states.
   recommended semiempirical set with its reported uncertainties.
 - A batch command that runs whole datasets of extracted line intensities and
   writes summary tables and quality-check plots, in parallel when needed.
+
+The film below shows the physics the package fits. Electron impact lifts
+hydrogen molecules into the d state without changing their rotation, so each Q
+line of the Fulcher-α band counts the molecules in one rotational level, and
+the Boltzmann plot of those counts splits into a cold and a hot part.
+
+[[fulcher-reel]]
 
 ## Reproducible by design
 

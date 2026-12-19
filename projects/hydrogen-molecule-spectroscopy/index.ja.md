@@ -4,6 +4,17 @@ hero_caption: >
   低温の分子はゆっくり回転して線が少なく、高温の分子は速く回転して線が多くなります。LHDのダイバータでは両方が同時に光っています。H₂では750 Kと4170 Kで、2022年の正誤表の値です。線のパターンは計算で求めたものです。
 period: 2018–現在
 lab: 京都大学（核融合科学研究所と共同）、大型ヘリカル装置（LHD）
+films:
+  fulcher-reel:
+    src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
+    poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.webp
+    wide:
+      src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel-wide.mp4
+      poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel-wide.webp
+    alt: >
+      2つの陽子と電子の雲で描いた水素分子が回転し、伸び縮みする動画。電子が1つに衝突し、その分子が赤い光子を成長するスペクトルへ送る。最後に線がボルツマンプロットになり、冷たい温度と熱い温度が現れる。
+    caption: >
+      LHDの公表データ：放電152478のフレーム10のスペクトル（JQSRT 2021）と、訂正後の2温度フィット（2022）、いずれもd状態。分子は簡単なモデルで描き、光子の数は測定された線に合わせています。
 gallery:
   - src: /img/fulcheralpha.png
     caption: >
@@ -16,6 +27,10 @@ gallery:
 ## 温度は1つではなく2つ
 
 広帯域・高分解能の発光分光で、Fulcher-αのQ枝を100–200 msの1回の露光で記録します。そのスペクトルから、上準位（d³Πu）の回転振動準位の占有密度を、H₂ではv = 2、N = 11まで、D₂ではv = 3、N = 14まで分離して求めました。どの振動準位でも回転準位の占有密度は2温度のボルツマン分布に従います。コロナモデルを使うと、その分布を高い回転量子数まで電子基底状態の分布に換算できます。
+
+下の動画は、2つの温度が1本の赤い光の帯にどう入り込むかを示しています。電子が分子に衝突すると、分子の電子の1つがd状態に上がります。分子は回転を保ったままa状態へ落ち、その回転に対応するQ枝の線に赤い光子を放ちます。こうした光子が積み重なって測定されたスペクトルになり、線の強さから各回転準位の分子の数がわかります。ゆっくり回る冷たい集団と、速く回る熱い集団です。
+
+[[fulcher-reel]]
 
 ## 占有密度はプラズマにどう従うか
 
