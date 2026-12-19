@@ -17,6 +17,9 @@ films:
   boron-reel:
     src: /projects/echelle-spectrometer-gui/boron-powder-reel.mp4
     poster: /projects/echelle-spectrometer-gui/boron-powder-reel.webp
+    wide:
+      src: /projects/echelle-spectrometer-gui/boron-powder-reel-wide.mp4
+      poster: /projects/echelle-spectrometer-gui/boron-powder-reel-wide.webp
     alt: >
       A camera frame of colored stripes unfolds into a spectrum, which then
       changes through the discharge as a boron line grows beside hydrogen.
@@ -56,6 +59,23 @@ for processing raw spectrometer images, and has grown into an open package.
 Its output feeds the downstream analysis, including the
 [Fulcher-α Emission Analyzer](projects/fulcher-alpha-analizer/). Released
 versions are archived on Zenodo with a DOI.
+
+## The spectrometer
+
+The frames come from the mirror echelle spectrometer at NIFS, which collects
+the light of LHD through optical fibers. H. Tanaka built it for a master's
+thesis at Kyoto University in 2012 ([Hasuo et al., J. Phys.: Conf. Ser.
+2012](https://doi.org/10.1088/1742-6596/397/1/012016)), and M. Shinohara added
+the correcting optics in front of the slit for a bachelor's thesis the same
+year. The end of the fiber is imaged onto a narrow slit. A concave mirror
+makes the light parallel and sends it to the echelle grating, which spreads it
+into many overlapping high orders. A prism, which the light passes before and
+after the grating, pulls these orders apart across the sensor, and they land
+as the curved stripes of the frame at the top of this page. The measurements
+in [Ishihara et al., JQSRT
+2021](publications.html#paper-10-1016-j-jqsrt-2021-107592) were made with it.
+
+![Plan of the echelle spectrometer, drawn to scale. Light from an optical fiber enters a small box of correcting optics, passes a slit and crosses the main box to a collimating mirror. It then goes through a prism to the echelle grating, back through the prism, and to a focusing mirror that images it onto the camera.](/projects/echelle-spectrometer-gui/nifs-echelle-plan.png "The spectrometer in plan, drawn to scale from M. Shinohara's CAD file; below, the box of correcting optics seen from the side. The curvature of the mirrors is exaggerated.")
 
 ## One discharge, from frame to spectrum
 

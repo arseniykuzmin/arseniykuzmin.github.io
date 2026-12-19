@@ -7,6 +7,20 @@ hero_caption: >
   Ríomhadh cruth an phlasma agus an amharclíne le haghaidh LHD.
 period: 2017–2018
 lab: An Institiúid Náisiúnta um Eolaíocht an Chomhleá — an Gléas Mór Héiliciúil
+films:
+  magnetic-dance:
+    src: /projects/carbon-impurity-flow-lhd/magnetic-dance.mp4
+    poster: /projects/carbon-impurity-flow-lhd/magnetic-dance.webp
+    wide:
+      src: /projects/carbon-impurity-flow-lhd/magnetic-dance-wide.mp4
+      poster: /projects/carbon-impurity-flow-lhd/magnetic-dance-wide.webp
+    alt: >
+      Gléas le cornaí héiliciúla copair a chasann, agus gearradh ag bogadh
+      timpeall air. Thíos, casann an trasghearradh: dromchlaí dúnta gorma,
+      ciseal stocastach órga agus cosa dearga a shroicheann an balla.
+    caption: >
+      Réimse na gcornaí amháin, ríomhta gan phlasma. Thuas, casann an gléas
+      leis an ngearradh; thíos, an trasghearradh ag an ngearradh.
 gallery:
   - src: /img/carbonflow.png
     caption: >
@@ -60,6 +74,16 @@ is beag nach gcealaíonn an dá aistriú Doppler a chéile. Níl ansin ach cuid 
 fhreagra: thabharfadh an chos chlé léi féin 6 km/s, in aghaidh 27 sa tomhas.
 
 ![Ar chlé: trí ghearradh de phlasma casta LHD, agus amharclíne dhíreach an speictriméadair ag dul tríothu ag pointí 1, 2 agus 3. Ar dheis: nuair a chuirtear na gearrthacha ina seasamh, luíonn na pointí céanna ar chuar ó chos chlé an atreodóra go dtí an chos dheis.](/projects/carbon-impurity-flow-lhd/line-of-sight.jpg "Casann an plasma 5° le gach céim timpeall an ghléis. Nuair a chuirtear na gearrthacha go léir ina seasamh, mar atá sa pháipéar ó 2018, déantar cuar den líne dhíreach. Ar dheis: bun an phlasma, méadaithe. San ionsamhlú, gluaiseann an carbón ar shiúl ón speictriméadar ag 1 agus ina threo ag 3.")
+
+Is ón dá chorna héiliciúla, a théann deich n-uaire timpeall an ghléis, a
+thagann an casadh. San fhíseán thíos, bogann gearradh tríd an deichiú cuid de
+LHD. Ar an mbealach casann an trasghearradh leath-chasadh agus filleann sé ar
+an gcruth a bhí air ag an tús, ionas go dtéann an físeán timpeall gan uaim.
+Laistigh tá na dromchlaí maighnéadacha dúnta (gorm). Timpeall orthu tá an
+ciseal stocastach (ór), ina bhfánann na línte réimse, agus cosa an atreodóra
+(dearg), a thugann na línte chuig an mballa.
+
+[[magnetic-dance]]
 
 ## An t-imeall a fheiceáil in 3T
 

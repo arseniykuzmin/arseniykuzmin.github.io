@@ -27,8 +27,9 @@ class PictureRows(unittest.TestCase):
             for name, film in films.items():
                 self.assertIn(name, named, f"{page}: film {name} is never shown")
                 self.assertTrue(film.get("caption") and film.get("alt"), f"{page}: film {name} needs a caption and alt")
-                for key in ("src", "poster"):
-                    self.assertTrue((ROOT / film[key].lstrip("/")).is_file(), film[key])
+                for cut in (film, film.get("wide") or {}):
+                    for key in ("src", "poster") if cut else ():
+                        self.assertTrue((ROOT / cut[key].lstrip("/")).is_file(), cut[key])
 
 
 if __name__ == "__main__":

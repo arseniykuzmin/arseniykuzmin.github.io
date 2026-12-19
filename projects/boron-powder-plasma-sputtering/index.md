@@ -4,6 +4,20 @@ subtitle: Plasma sputtering source for boron-film deposition and in-situ surface
 hero_caption: >
   From powder to film. Plasma ions are drawn into the powder bed by the target
   bias and knock boron atoms out, which land on the sample above.
+films:
+  cleanup-reel:
+    src: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel.mp4
+    poster: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel.webp
+    wide:
+      src: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel-wide.mp4
+      poster: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel-wide.webp
+    alt: >
+      A camera frame of colored stripes above a spectrum that changes over an
+      hour: the nitrogen bands sink while an argon line climbs.
+    caption: >
+      One hour of plasma, sped up. The intensity scale is logarithmic, and the
+      gray outline is the spectrum at the start. Between the four recordings the
+      spectrum is blended, not measured.
 gallery:
   - src: /projects/boron-powder-plasma-sputtering/2024-11-11-Boron-Deposition-Installation-02.jpg
     caption: >
@@ -52,3 +66,16 @@ a laboratory source we can make such surfaces deliberately, expose them under
 known conditions, and then measure what actually happened.
 
 Several master's theses have already grown from this work.
+
+## A plasma cleans its own chamber
+
+The film below shows the light of one boron-film run, seen through an echelle
+spectrometer: an argon–deuterium plasma, recorded four times over one hour.
+The chamber had been opened that afternoon, so its walls still held air and
+water. No gas was switched; argon and deuterium flowed steadily all hour.
+Nitrogen, water and hydrogen molecules take energy from argon atoms in their
+long-lived excited states, and those states feed the argon line at 811.5 nm.
+As the plasma scrubbed the molecules off the walls, the nitrogen bands sank and
+argon brightened many times over. The colors stand for wavelength.
+
+[[cleanup-reel]]

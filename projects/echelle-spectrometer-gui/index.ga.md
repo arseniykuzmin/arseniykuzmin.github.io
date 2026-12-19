@@ -17,6 +17,9 @@ films:
   boron-reel:
     src: /projects/echelle-spectrometer-gui/boron-powder-reel.mp4
     poster: /projects/echelle-spectrometer-gui/boron-powder-reel.webp
+    wide:
+      src: /projects/echelle-spectrometer-gui/boron-powder-reel-wide.mp4
+      poster: /projects/echelle-spectrometer-gui/boron-powder-reel-wide.webp
     alt: >
       Fráma ceamara de stríocaí daite a osclaíonn amach ina speictream, a
       athraíonn ansin tríd an díluchtú agus líne bhóróin ag fás in aice leis an
@@ -61,6 +64,25 @@ sé anois ina phacáiste oscailte.
 Cothaíonn a aschur an anailís a thagann ina dhiaidh, lena n-áirítear
 [Anailíseoir astúcháin Fulcher-α](projects/fulcher-alpha-analizer/). Cuirtear
 na leaganacha a eisítear i gcartlann ar Zenodo le DOI.
+
+## An speictriméadar
+
+Tagann na frámaí ó speictriméadar echelle scátháin ag NIFS, a bhailíonn solas
+LHD trí shnáithíní optúla. Thóg H. Tanaka é le haghaidh tráchtas máistreachta
+in Ollscoil Kyoto in 2012 ([Hasuo et al., J. Phys.: Conf. Ser.
+2012](https://doi.org/10.1088/1742-6596/397/1/012016)), agus chuir M.
+Shinohara an optaic cheartaitheach os comhair na scoilte an bhliain chéanna,
+le haghaidh tráchtas baitsiléara. Déantar íomhá de cheann an tsnáithín ar
+scoilt chúng. Déanann scáthán cuasach an solas comhthreomhar agus seolann sé
+chuig an ngreille echelle é, a scaipeann ina lear mór ord ard forluiteach é.
+Tarraingíonn priosma, a dtéann an solas tríd roimh an ngreille agus ina
+diaidh, na hoird seo óna chéile trasna an bhraiteora, agus luíonn siad mar
+stríocaí cuartha an fhráma ag barr an leathanaigh seo. Rinneadh na tomhais in
+[Ishihara et al., JQSRT
+2021](publications.html#paper-10-1016-j-jqsrt-2021-107592) leis an ionstraim
+seo.
+
+![Plean den speictriméadar echelle, tarraingthe de réir scála. Téann solas ó shnáithín optúil isteach i mbosca beag optaic cheartaitheach, gabhann sé trí scoilt agus trasna an phríomhbhosca chuig scáthán comhthreomhaithe. Ansin téann sé trí phriosma chuig an ngreille echelle, ar ais tríd an bpriosma, agus chuig scáthán fócasaithe a dhéanann íomhá de ar an gceamara.](/projects/echelle-spectrometer-gui/nifs-echelle-plan.png "An speictriméadar i bplean, de réir scála ó chomhad CAD M. Shinohara; thíos, bosca na hoptaice ceartaithí ón taobh. Tá cuaire na scáthán áibhéalaithe.")
 
 ## Díluchtú amháin, ó fhráma go speictream
 

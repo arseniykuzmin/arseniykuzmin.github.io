@@ -7,6 +7,20 @@ hero_caption: >
   line of sight are computed for LHD.
 period: 2017–2018
 lab: National Institute for Fusion Science — Large Helical Device
+films:
+  magnetic-dance:
+    src: /projects/carbon-impurity-flow-lhd/magnetic-dance.mp4
+    poster: /projects/carbon-impurity-flow-lhd/magnetic-dance.webp
+    wide:
+      src: /projects/carbon-impurity-flow-lhd/magnetic-dance-wide.mp4
+      poster: /projects/carbon-impurity-flow-lhd/magnetic-dance-wide.webp
+    alt: >
+      A heliotron with copper helical coils turns while a cut moves round
+      it. Below, the cross-section at the cut rotates: blue closed surfaces, a
+      gold stochastic layer and red legs reaching the wall.
+    caption: >
+      The field of the coils alone, computed without plasma. Above, the
+      machine turns with the cut; below is the cross-section at the cut.
 gallery:
   - src: /img/carbonflow.png
     caption: >
@@ -57,6 +71,15 @@ is only part of the answer: the left leg alone would give 6 km/s, against the
 measured 27.
 
 ![Left: three cuts of the twisted LHD plasma, crossed by the spectrometer's straight line of sight at points 1, 2 and 3. Right: with the cuts turned upright, the same points lie on a curve from the left divertor leg to the right one.](/projects/carbon-impurity-flow-lhd/line-of-sight.jpg "The plasma turns by 5° for every degree around the machine. With all cuts turned upright, as in the 2018 paper, the straight line becomes a curve. Right: the lower end of the plasma, enlarged. In the simulation carbon runs away from the spectrometer at 1 and toward it at 3.")
+
+The twist comes from the two helical coils, which wind ten times around the
+machine. The film below moves a cut through one tenth of LHD. On the way the
+cross-section turns half a turn and comes back to the shape it started with,
+so the film loops without a seam. Inside lie the closed magnetic surfaces
+(blue). Around them are the stochastic layer (gold), where field lines wander,
+and the divertor legs (red), where they run out to the wall.
+
+[[magnetic-dance]]
 
 ## Seeing the edge in 3D
 

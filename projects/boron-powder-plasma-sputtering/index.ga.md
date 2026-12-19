@@ -5,6 +5,20 @@ hero_caption: >
   Ó phúdar go scannán. Tarraingíonn laofacht na targaide iain ón bplasma
   isteach sa leaba phúdair, agus baineann siad adaimh bhóróin as an bpúdar;
   tuirlingíonn na hadaimh sin ar an sampla thuas.
+films:
+  cleanup-reel:
+    src: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel.mp4
+    poster: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel.webp
+    wide:
+      src: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel-wide.mp4
+      poster: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel-wide.webp
+    alt: >
+      Fráma ceamara de stríocaí daite os cionn speictrim a athraíonn thar uair
+      an chloig: téann bandaí an nítrigine síos agus fásann líne an argóin.
+    caption: >
+      Uair an chloig de phlasma, ar luas tapa. Tá scála na déine logartamach,
+      agus is é an imlíne liath an speictream ag an tús. Idir na ceithre
+      thaifeadadh ní thomhaistear an speictream; cumasctar é.
 gallery:
   - src: /projects/boron-powder-plasma-sputtering/2024-11-11-Boron-Deposition-Installation-02.jpg
     caption: >
@@ -59,3 +73,18 @@ dromchlaí mar sin a dhéanamh d'aon ghnó, iad a nochtadh faoi choinníollacha
 aitheanta, agus ansin a thomhas cad a tharla i ndáiríre.
 
 Tá roinnt tráchtas máistreachta fásta as an obair seo cheana féin.
+
+## Glanann plasma a sheomra féin
+
+San fhíseán thíos, feictear solas ó rith amháin a d'fhás scannán bóróin, trí
+speictriméadar echelle: plasma argóin agus deoitéiriam, taifeadta ceithre
+huaire in uair an chloig. Osclaíodh an seomra an tráthnóna sin, agus mar sin
+bhí aer agus uisce fós ar a bhallaí. Níor athraíodh aon ghás: shreabh argón
+agus deoitéiriam go seasta ar feadh na huaire. Baineann móilíní nítrigine,
+uisce agus hidrigine fuinneamh d'adaimh argóin atá i staideanna spreagtha
+fadsaolacha, agus is iad na staideanna sin a chothaíonn líne an argóin ag
+811.5 nm. De réir mar a sciúr an plasma na móilíní de na ballaí, chuaigh
+bandaí an nítrigine síos agus d'éirigh an t-argón i bhfad níos gile. Seasann
+na dathanna don tonnfhad.
+
+[[cleanup-reel]]

@@ -530,17 +530,30 @@ def picture_row(spec: dict, sizes: dict, words: Words | None = None) -> str:
     )
 
 
+def film_video(src: str, poster: str, alt: str, sizes: dict, cls: str) -> str:
+    src, poster = site_asset_url(src), site_asset_url(poster)
+    size = "".join(f' {k}="{esc_attr(v)}"' for k, v in size_attr_dict(sizes, poster).items())
+    return (
+        f'<video class="{cls}" src="{esc_attr(src)}" poster="{esc_attr(poster)}"{size} aria-label="{esc_attr(alt)}"'
+        ' controls muted loop playsinline preload="none" data-film></video>'
+    )
+
+
 def film_figure(spec: dict, sizes: dict) -> str:
     """A short silent film, named in the text as [[name]] like a picture row.
 
-    The page's script plays it while it is in view and stops it when it leaves (project_detail_ui.js); a
-    reader who wants no motion, or has no script, gets the poster and the player's own controls.
+    The film is tall, for phones. With a `wide:` cut (its own src and poster) a desktop shows that one instead;
+    the stylesheet hides the other, and a hidden film loads nothing but its poster. The page's script plays the
+    film in view and stops it when it leaves (project_detail_ui.js); a reader who wants no motion, or has no
+    script, gets the poster and the player's own controls.
     """
-    src, poster = site_asset_url(spec["src"]), site_asset_url(spec["poster"])
-    size = "".join(f' {k}="{esc_attr(v)}"' for k, v in size_attr_dict(sizes, poster).items())
+    alt = spec["alt"].strip()
+    videos = film_video(spec["src"], spec["poster"], alt, sizes, "film-tall")
+    wide = spec.get("wide")
+    if wide:
+        videos += film_video(wide["src"], wide["poster"], alt, sizes, "film-wide")
     return (
-        f'<figure class="film"><video src="{esc_attr(src)}" poster="{esc_attr(poster)}"{size}'
-        f' aria-label="{esc_attr(spec["alt"].strip())}" controls muted loop playsinline preload="none" data-film></video>'
+        f'<figure class="film{" film-two" if wide else ""}">{videos}'
         f'<figcaption>{esc_text(spec["caption"].strip())}</figcaption></figure>'
     )
 

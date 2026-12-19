@@ -3,6 +3,17 @@ period: 2024–現在
 subtitle: ホウ素膜の成膜とその場表面研究のためのプラズマスパッタリング源。
 hero_caption: >
   粉末から膜へ。プラズマのイオンがターゲットのバイアスで粉末層に引き込まれてホウ素原子をたたき出し、その原子が上にある試料に付着します。
+films:
+  cleanup-reel:
+    src: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel.mp4
+    poster: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel.webp
+    wide:
+      src: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel-wide.mp4
+      poster: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel-wide.webp
+    alt: >
+      色の縞が並ぶカメラ画像の下で、スペクトルが1時間かけて変わり、窒素のバンドが沈んでアルゴンの線が伸びていく動画。
+    caption: >
+      1時間のプラズマを早送りで再生しています。強度は対数目盛で、灰色の輪郭は最初のスペクトルです。4回の記録のあいだは測定しておらず、スペクトルをなめらかにつないでいます。
 gallery:
   - src: /projects/boron-powder-plasma-sputtering/2024-11-11-Boron-Deposition-Installation-02.jpg
     caption: >
@@ -26,3 +37,9 @@ gallery:
 私が関心を持っているのは、表面そのものです。核融合装置の中で、ホウ素は単なるコーティングではありません。酸素、水素、炭素、基板と反応し、プラズマにさらされると変化します。ホウ素がどれだけ役に立つかは、この化学で決まります。実験室の成膜源があれば、そうした表面を意図して作り、既知の条件で照射し、実際に何が起きたかを測ることができます。
 
 この研究からは、すでにいくつかの修士論文が生まれています。
+
+## プラズマが自分で真空容器をきれいにする
+
+下の動画は、ホウ素膜を成膜した1回の実験の光を、エシェル分光器で見たものです。アルゴンと重水素のプラズマを、1時間に4回記録しました。真空容器はその日の午後に大気開放していたので、壁にはまだ空気と水が付いていました。ガスは切り替えておらず、アルゴンと重水素は1時間ずっと一定に流れていました。窒素、水、水素の分子は、寿命の長い励起状態にあるアルゴン原子からエネルギーを奪います。811.5 nmのアルゴンの線は、この励起状態をもとに光ります。プラズマが壁から分子をはがしていくにつれて、窒素のバンドは沈み、アルゴンは何倍にも明るくなりました。色は波長を表しています。
+
+[[cleanup-reel]]

@@ -15,6 +15,9 @@ films:
   boron-reel:
     src: /projects/echelle-spectrometer-gui/boron-powder-reel.mp4
     poster: /projects/echelle-spectrometer-gui/boron-powder-reel.webp
+    wide:
+      src: /projects/echelle-spectrometer-gui/boron-powder-reel-wide.mp4
+      poster: /projects/echelle-spectrometer-gui/boron-powder-reel-wide.webp
     alt: >
       色の縞が並ぶカメラ画像がスペクトルに展開し、放電の進行とともに、水素の線の横でホウ素の線が伸びていく動画。
     caption: >
@@ -37,6 +40,12 @@ gallery:
 - 管理者権限なしで、持ち込みのノートPCでも動く、バージョンを固定したポータブルなキット。
 
 出力は、[Fulcher-α発光解析ツール](projects/fulcher-alpha-analizer/)をはじめとする後段の解析に使われます。リリースしたバージョンはDOI付きでZenodoに保管しています。
+
+## 分光器
+
+これらの画像は、NIFSにあるミラー型のエシェル分光器で撮ったもので、LHDの光を光ファイバーで集めています。この分光器は、京都大学のH. Tanakaが2012年の修士論文で製作し（[Hasuo et al., J. Phys.: Conf. Ser. 2012](https://doi.org/10.1088/1742-6596/397/1/012016)）、同じ年にM. Shinoharaが卒業論文でスリット前の補正光学系を加えたものです。ファイバー端面の像を細いスリットに結び、凹面鏡で平行光にしてエシェル回折格子に当てると、光は重なり合う多数の高次の回折次数に分かれます。回折格子の前後で2回通るプリズムがこれらの次数をセンサー上で横に引き離し、ページ冒頭の画像のような曲がった縞になります。[Ishihara et al., JQSRT 2021](publications.html#paper-10-1016-j-jqsrt-2021-107592)の測定は、この分光器で行われました。
+
+![縮尺どおりに描いたエシェル分光器の平面図。光ファイバーからの光が小さな補正光学系の箱に入り、スリットを通って主筐体を横切り、コリメート鏡へ向かう。その後プリズムを通ってエシェル回折格子に当たり、再びプリズムを通って集光鏡へ進み、カメラ上に像を結ぶ。](/projects/echelle-spectrometer-gui/nifs-echelle-plan.png "分光器の平面図（M. ShinoharaのCADファイルから縮尺どおりに作図）。下は補正光学系の箱を横から見たもの。鏡の曲率は誇張しています。")
 
 ## 1回の放電で見る、画像からスペクトルまで
 
