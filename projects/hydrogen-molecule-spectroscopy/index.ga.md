@@ -22,8 +22,9 @@ films:
     caption: >
       Sonraí foilsithe LHD: speictream an díluchtaithe 152478, fráma 10 (JQSRT
       2021), agus an oiriúnú dhá theocht ceartaithe (2022), don staid d.
-      Tarraingítear na móilíní ó shamhlacha simplí, agus leanann líon na
-      bhfótón na línte tomhaiste.
+      Tarraingítear na móilíní ó shamhlacha simplí. Leanann líon na bhfótón an
+      t-oiriúnú foilsithe, agus is é an speictream tomhaiste taobh thiar díobh
+      an tástáil.
 gallery:
   - src: /img/fulcheralpha.png
     caption: >
@@ -55,9 +56,9 @@ amháin de sholas dearg. Nuair a bhuaileann leictreon móilín, ardaíonn sé ce
 dá leictreoin go dtí an staid d. Coinníonn an móilín a rothlú, agus nuair a
 thiteann sé go dtí an staid a, scaoileann sé fótón dearg ar an líne den
 bhrainse Q a bhaineann leis an rothlú sin. Tógann go leor fótón den sórt sin
-an speictream tomhaiste, agus comhaireann neart na línte na móilíní i ngach
-leibhéal rothlach: grúpa fuar a rothlaíonn go mall agus grúpa te a rothlaíonn
-go tapa.
+línte a thagann leis an speictream tomhaiste, agus comhaireann neart na línte
+na móilíní i ngach leibhéal rothlach: grúpa fuar a rothlaíonn go mall agus
+grúpa te a rothlaíonn go tapa.
 
 [[fulcher-reel]]
 

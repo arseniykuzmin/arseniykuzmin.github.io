@@ -25,8 +25,8 @@ films:
     caption: >
       Published LHD data: the spectrum of shot 152478, frame 10 (JQSRT 2021),
       and the corrected two-temperature fit (2022), for the d state. The
-      molecules are drawn from simple models, and the photon counts follow the
-      measured lines.
+      molecules are drawn from simple models. The photon counts follow the
+      published fit, and the measured spectrum behind them is the check.
 gallery:
   - src: /projects/fulcher-alpha-analizer/fulcher-spectra-lhd.png
     caption: >

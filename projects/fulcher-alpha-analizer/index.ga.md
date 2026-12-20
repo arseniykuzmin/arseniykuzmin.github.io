@@ -25,8 +25,9 @@ films:
     caption: >
       Sonraí foilsithe LHD: speictream an díluchtaithe 152478, fráma 10 (JQSRT
       2021), agus an oiriúnú dhá theocht ceartaithe (2022), don staid d.
-      Tarraingítear na móilíní ó shamhlacha simplí, agus leanann líon na
-      bhfótón na línte tomhaiste.
+      Tarraingítear na móilíní ó shamhlacha simplí. Leanann líon na bhfótón an
+      t-oiriúnú foilsithe, agus is é an speictream tomhaiste taobh thiar díobh
+      an tástáil.
 gallery:
   - src: /projects/fulcher-alpha-analizer/fulcher-spectra-lhd.png
     caption: >
