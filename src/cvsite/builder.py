@@ -647,11 +647,13 @@ def project_period_text(project: dict) -> str:
 def group_projects(projects: list[dict], places: list[dict], words: Words | None = None) -> list[dict]:
     """Group projects by place (in data/project-places.json order), newest first within each.
 
-    Ongoing projects lead, newest start first; finished ones follow by end year, then start year.
-    Projects with no period keep their data order at the end of their group.
+    A place's "order" list of slugs, when it has one, leads its group in that order.
+    The rest follow: ongoing projects first, newest start first; finished ones by end year,
+    then start year. Projects with no period keep their data order at the end of their group.
     """
     words = words or Words(DEFAULT_LANG)
     groups = {place["key"]: {**place, "projects": []} for place in places}
+    hand_set = {slug: rank for place in places for rank, slug in enumerate(place.get("order", []))}
     other = {"key": "other", "label": words("other_work"), "years": "", "projects": []}
     for index, project in enumerate(projects):
         item = dict(project)
@@ -664,6 +666,8 @@ def group_projects(projects: list[dict], places: list[dict], words: Words | None
         else:
             item["period_short"] = ""
             item["_sort"] = (2, 0, 0, index)
+        rank = hand_set.get(project.get("slug"))
+        item["_sort"] = (0, rank) if rank is not None else (1, *item["_sort"])
         groups.get(project.get("place"), other)["projects"].append(item)
     ordered = list(groups.values()) + [other]
     for group in ordered:

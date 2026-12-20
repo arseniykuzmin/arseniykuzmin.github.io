@@ -2,7 +2,16 @@
   {
     "key": "kyoto",
     "label": "Kyoto University",
-    "years": "2018–present"
+    "years": "2018–present",
+    "order": [
+      "pihti-setup",
+      "laser-diagnostics",
+      "boron-powder-plasma-sputtering",
+      "hydrogen-molecule-spectroscopy",
+      "fulcher-alpha-analizer",
+      "plasma-device-control-unit",
+      "fleet"
+    ]
   },
   {
     "key": "nifs",
