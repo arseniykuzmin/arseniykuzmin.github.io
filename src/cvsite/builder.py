@@ -948,6 +948,7 @@ def md_to_html_fragment(
         md,
         extensions=["extra", "tables", "sane_lists"],
     )
+    words = words or Words(DEFAULT_LANG)
     soup = BeautifulSoup(html_out, "html.parser")
     for p in list(soup.find_all("p")):
         named = re.fullmatch(r"\[\[([a-z0-9-]+)\]\]", p.get_text(strip=True))
@@ -979,7 +980,13 @@ def md_to_html_fragment(
         raw_src = img.get("src") or ""
         sau = site_asset_url(raw_src)
         fig = soup.new_tag("figure", attrs={"class": "md-figure"})
+        # The picture opens in the page's viewer (project_detail_ui.js), like gallery and row pictures.
+        named = img.get("title") or img.get("alt") or ""
+        label = words("enlarge_named", label=named.strip()) if named.strip() else words("enlarge_picture")
+        thumb = soup.new_tag("button", attrs={"class": "thumb", "type": "button", "aria-label": label})
+        fig.append(thumb)
         new_img = soup.new_tag("img", src=sau)
+        new_img["data-full"] = sau
         new_img["alt"] = img.get("alt") or ""
         new_img["loading"] = "lazy"
         new_img["decoding"] = "async"
@@ -987,7 +994,7 @@ def md_to_html_fragment(
         if wh:
             new_img["width"] = wh["width"]
             new_img["height"] = wh["height"]
-        fig.append(new_img)
+        thumb.append(new_img)
         src_path = source_path_for_site_asset(raw_src)
         light_copy = web_copy(src_path, max_width=1440)
         if light_copy:
@@ -996,9 +1003,11 @@ def md_to_html_fragment(
         if twin:
             dark_img = copy.copy(new_img)
             dark_copy = web_copy(twin, max_width=1440)
-            dark_img["src"] = dark_copy["url"] if dark_copy else site_asset_url(twin.relative_to(ROOT).as_posix())
+            dark_full = site_asset_url(twin.relative_to(ROOT).as_posix())
+            dark_img["src"] = dark_copy["url"] if dark_copy else dark_full
+            dark_img["data-full"] = dark_full
             new_img["class"], dark_img["class"] = "theme-light", "theme-dark"
-            fig.append(dark_img)
+            thumb.append(dark_img)
         title = img.get("title")
         if title:
             fc = soup.new_tag("figcaption")

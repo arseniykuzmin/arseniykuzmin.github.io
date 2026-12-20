@@ -10,7 +10,7 @@ links:
   - label: QUEST
     url: https://www.triam.kyushu-u.ac.jp/QUEST_HP/indexen.html
 gallery:
-  - src: /img/kaainquest.jpg
+  - src: /projects/quest-permeation-experiments/quest-vessel-2014.jpg
     caption: >
       Внутри вакуумной камеры QUEST.
 ---

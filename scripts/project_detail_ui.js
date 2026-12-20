@@ -100,6 +100,23 @@
     }
   });
 
+  // A picture smaller than the window is drawn larger, up to twice its own size, so that the
+  // enlarged view is never smaller than the picture on the page.
+  const large = lightbox.querySelector("img");
+  function fitLarge() {
+    if (!large.naturalWidth) return;
+    const scale = Math.min(
+      (window.innerWidth * 0.9) / large.naturalWidth,
+      (window.innerHeight * 0.82) / large.naturalHeight,
+      2
+    );
+    large.style.width = scale > 1 ? Math.round(large.naturalWidth * scale) + "px" : "";
+  }
+  large.addEventListener("load", fitLarge);
+  window.addEventListener("resize", function () {
+    if (lightbox.classList.contains("show")) fitLarge();
+  });
+
   function showLightbox(index) {
     if (!galleryItems.length) return;
     if (index < 0) index = galleryItems.length - 1;
@@ -107,8 +124,9 @@
     currentIndex = index;
     const item = galleryItems[currentIndex];
     const picture = shownImage(item.images);
-    const large = lightbox.querySelector("img");
+    large.style.width = "";
     large.src = picture.dataset.full || picture.src;
+    if (large.complete) fitLarge();
     large.alt = item.caption || "";
     lightbox.querySelector("figcaption").textContent = item.caption || "";
     lightbox.classList.add("show");
