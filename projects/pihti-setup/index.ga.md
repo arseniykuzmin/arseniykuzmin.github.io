@@ -136,9 +136,9 @@ sprioc de phúdar bóróin uirlis sil-leagain de PIHTI freisin.
 
 **2025–2026: diagnóisic san fholús, agus bratanna.** I mí Iúil 2025 tháinig
 speictrim Raman in situ de scannán bóróin a bhí díreach leagtha síos, agus an
-chéad tástáil LIBS i mí na Samhna. Faoi mhí na Nollag 2025 bhí an seicheamh
+chéad LIBS sa chros tomhais nua i mí na Samhna. Faoi mhí na Nollag 2025 bhí an seicheamh
 iomlán ag rith gan an folús a bhriseadh: scannán a leagan síos, é a nochtadh do
-phlasma hidrigine–ocsaigine, agus ansin é a thomhas le Raman agus LIBS. I mí
+phlasma hidrigine–ocsaigine, agus ansin é a thomhas le Raman agus LIBS (tá [leathanach dá cuid féin](/projects/laser-diagnostics/) ag obair léasair na saotharlainne). I mí
 Eanáir 2026 rinneadh comparáid ar PIHTI idir tréscaoileadh hidrigine trí nicil
 lom agus trí nicil chlúdaithe le scannáin B-N-O ó shil-leagan léasair bhíogaigh.
 Cuireadh rialú aisfhotha ar shruth an phlasma i bhfeidhm i mí Aibreáin 2026;

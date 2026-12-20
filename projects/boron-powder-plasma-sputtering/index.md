@@ -64,7 +64,8 @@ What interests me is the surface itself. In a fusion device boron is more than a
 coating. It reacts with oxygen, hydrogen, carbon and the substrate, and it
 changes under plasma exposure. How useful it is depends on this chemistry. With
 a laboratory source we can make such surfaces deliberately, expose them under
-known conditions, and then measure what actually happened.
+known conditions, and then measure what actually happened, mostly
+with [lasers, still in vacuum](projects/laser-diagnostics/).
 
 Several master's theses have already grown from this work.
 

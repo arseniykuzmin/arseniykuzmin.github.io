@@ -71,7 +71,8 @@ an bórón. Imoibríonn sé le hocsaigin, le hidrigin, le carbón agus leis an
 tsubstráit, agus athraíonn sé nuair a nochtar do phlasma é. Braitheann a
 úsáidí atá sé ar an gceimic seo. Le foinse shaotharlainne is féidir linn
 dromchlaí mar sin a dhéanamh d'aon ghnó, iad a nochtadh faoi choinníollacha
-aitheanta, agus ansin a thomhas cad a tharla i ndáiríre.
+aitheanta, agus ansin a thomhas cad a tharla i ndáiríre, le
+[léasair den chuid is mó, agus iad fós san fholús](projects/laser-diagnostics/).
 
 Tá roinnt tráchtas máistreachta fásta as an obair seo cheana féin.
 

@@ -347,6 +347,12 @@
       "category": "Bonneagar taighde",
       "summary": "Léarscáil amháin de bhreis is céad stórlann taighde, rialacha tí comhroinnte, agus criú gníomhairí IS a bhfuil ainmneacha agus róil acu.",
       "imageAlt": "Cabhlach long seoil ag luí na gréine, agus dhá phortráid chruinne den chriú: Misha, máistir cuain i gcóta gorm, agus Ivan Vasilievich i hata fionnaidh."
+    },
+    "laser-diagnostics": {
+      "title": "Diagnóisic léasair ar dhromchlaí agus ar phlasma",
+      "category": "Diagnóisic léasair",
+      "summary": "Léasair a léann dromchlaí tar éis plasma sula n-athraíonn an t-aer iad, a fhásann scannáin, agus a fhiosraíonn adaimh agus móilíní an phlasma féin.",
+      "imageAlt": "Grianghraf d'optaic léasair ghlais na saotharlainne, agus líníocht de bhíoma 532 nm ag bualadh scannáin san fholús, agus solas Raman, solas drithle agus gás hidrigine ag teacht ar ais."
     }
   },
   "places": {

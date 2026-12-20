@@ -223,5 +223,15 @@
     "summary": "One map of over a hundred research repositories, shared house rules, and a crew of AI agents with names and roles.",
     "imageUrl": "/img/projects/fleet.jpg",
     "imageAlt": "A fleet of sailing ships at sunset, and two round crew portraits: Misha, a harbormaster in a navy coat, and Ivan Vasilievich in a fur hat."
+  },
+  {
+    "id": 18,
+    "slug": "laser-diagnostics",
+    "title": "Laser Diagnostics of Surfaces and Plasma",
+    "category": "Laser diagnostics",
+    "place": "kyoto",
+    "summary": "Lasers that read plasma-exposed surfaces before air can change them, grow films, and probe the plasma's own atoms and molecules.",
+    "imageUrl": "/img/projects/laser-diagnostics.jpg",
+    "imageAlt": "A photo of the lab's green laser optics, and a drawing of a 532 nm beam striking a film in vacuum, from which Raman light, the light of a spark and hydrogen gas come back."
   }
 ]

@@ -124,10 +124,10 @@ plasma supply came under computer control, and in November a boron powder
 target turned PIHTI into a deposition tool as well.
 
 **2025–2026: diagnostics in vacuum, and coatings.** In-situ Raman spectra of
-a freshly deposited boron film followed in July 2025, and the first LIBS test
-in November. By December 2025 the whole sequence ran without breaking vacuum:
+a freshly deposited boron film followed in July 2025, and the first LIBS in the
+new measurement cross in November. By December 2025 the whole sequence ran without breaking vacuum:
 deposit a film, expose it to a hydrogen–oxygen plasma, then measure it with
-Raman and LIBS. In January 2026 PIHTI compared hydrogen permeation through bare
+Raman and LIBS (the lab's laser work has [a page of its own](/projects/laser-diagnostics/)). In January 2026 PIHTI compared hydrogen permeation through bare
 nickel and nickel coated with pulsed-laser-deposited B-N-O films. Feedback
 control of the plasma current went live in April 2026; a membrane screen on
 the probe, a shared lab journal, and the design of a new bellows probe
