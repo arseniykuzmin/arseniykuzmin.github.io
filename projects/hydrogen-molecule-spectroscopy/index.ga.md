@@ -9,6 +9,7 @@ period: 2018–anois
 lab: Ollscoil Kyoto, in éineacht leis an Institiúid Náisiúnta um Eolaíocht an Chomhleá — LHD
 films:
   fulcher-reel:
+    licence: cc-by-4.0
     src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
     poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.webp
     wide:

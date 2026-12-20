@@ -6,6 +6,7 @@ hero_caption: >
   bias and knock boron atoms out, which land on the sample above.
 films:
   cleanup-reel:
+    licence: cc-by-4.0
     src: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel.mp4
     poster: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel.webp
     wide:

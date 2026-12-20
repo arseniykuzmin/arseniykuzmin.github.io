@@ -15,6 +15,7 @@ links:
     url: https://doi.org/10.5281/zenodo.21371984
 films:
   boron-reel:
+    licence: cc-by-4.0
     src: /projects/echelle-spectrometer-gui/boron-powder-reel.mp4
     poster: /projects/echelle-spectrometer-gui/boron-powder-reel.webp
     wide:

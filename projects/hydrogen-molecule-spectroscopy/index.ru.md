@@ -8,6 +8,7 @@ period: 2018–н. в.
 lab: Киотский университет совместно с Национальным институтом термоядерного синтеза — LHD
 films:
   fulcher-reel:
+    licence: cc-by-4.0
     src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
     poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.webp
     wide:

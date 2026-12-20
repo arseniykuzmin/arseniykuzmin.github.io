@@ -213,5 +213,15 @@
       "10.1016/j.jqsrt.2021.107592",
       "10.1016/j.jqsrt.2023.108751"
     ]
+  },
+  {
+    "id": 17,
+    "slug": "fleet",
+    "title": "Fleet: AI Agents Across My Research",
+    "category": "Research infrastructure",
+    "place": "kyoto",
+    "summary": "One map of over a hundred research repositories, shared house rules, and a crew of AI agents with names and roles.",
+    "imageUrl": "/img/projects/fleet.jpg",
+    "imageAlt": "A fleet of sailing ships at sunset, and two round crew portraits: Misha, a harbormaster in a navy coat, and Ivan Vasilievich in a fur hat."
   }
 ]

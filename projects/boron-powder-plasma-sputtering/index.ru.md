@@ -6,6 +6,7 @@ hero_caption: >
   они выбивают атомы бора, и те оседают на образце сверху.
 films:
   cleanup-reel:
+    licence: cc-by-4.0
     src: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel.mp4
     poster: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel.webp
     wide:

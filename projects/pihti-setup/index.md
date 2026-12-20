@@ -9,6 +9,29 @@ lab: Kyoto University
 links:
   - label: CAD on GitHub
     url: https://github.com/queezz/PIHTI
+rows:
+  in-service:
+    caption: >
+      December 2026 — the bellows stage in service, and the Raman setup measuring the boron films grown that week.
+    pictures:
+      - {src: /projects/pihti-setup/pihti-2026-bellows-stage-installed.jpg, label: "The bellows stage installed on the rig"}
+      - {src: /projects/pihti-setup/pihti-2026-raman-setup.jpg, label: "The Raman setup at work, its green laser lighting the optics"}
+films:
+  bellows-stage:
+    src: /projects/pihti-setup/bellows-stage.mp4
+    poster: /projects/pihti-setup/bellows-stage.webp
+    wide:
+      src: /projects/pihti-setup/bellows-stage-wide.mp4
+      poster: /projects/pihti-setup/bellows-stage-wide.webp
+    alt: >
+      A hand turns the handwheel of the bellows stage, and a lead screw slides
+      the carriage, with its slotted support and flange, along two linear
+      rails. On a wide screen the CAD model of the same stage moves beside it,
+      seen from the same viewpoint.
+    caption: >
+      December 2026 — the bellows stage as built: the handwheel turns a lead
+      screw that slides the probe carriage along its rails. On a wide screen
+      the CAD model moves beside it, seen from the same angle.
 gallery:
   - src: /projects/pihti-setup/pihti-assembly.png
     caption: >
@@ -111,6 +134,12 @@ the probe, a shared lab journal, and the design of a new bellows probe
 followed later in the year. In December 2026 the rig was laid out for two
 master's theses: one keeps the permeation probe at the plasma box, the other
 brings in the bellows stage with a transfer probe.
+The stage itself was built and installed on the rig that month, and its
+movable probe now carries a nickel sample into the plasma vessel.
+
+[[bellows-stage]]
+
+[[in-service]]
 
 ## What came out of it
 

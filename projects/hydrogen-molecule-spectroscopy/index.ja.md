@@ -6,6 +6,7 @@ period: 2018–現在
 lab: 京都大学（核融合科学研究所と共同）、大型ヘリカル装置（LHD）
 films:
   fulcher-reel:
+    licence: cc-by-4.0
     src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
     poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.webp
     wide:

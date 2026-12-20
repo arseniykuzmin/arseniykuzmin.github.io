@@ -9,6 +9,7 @@ period: 2017–2018
 lab: National Institute for Fusion Science — Large Helical Device
 films:
   magnetic-dance:
+    licence: cc-by-4.0
     src: /projects/carbon-impurity-flow-lhd/magnetic-dance.mp4
     poster: /projects/carbon-impurity-flow-lhd/magnetic-dance.webp
     wide:

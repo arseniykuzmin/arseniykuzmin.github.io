@@ -116,6 +116,7 @@
     "enlarge_named": "Méadaigh: {label}",
     "enlarge_picture": "Méadaigh an pictiúr",
     "lightbox_label": "Pictiúr méadaithe",
+    "film_licence": "Scannán le Arseniy Kuzmin, saor le hathúsáid ach creidiúint a thabhairt: {licence}",
     "lightbox_prev": "An pictiúr roimhe seo",
     "lightbox_next": "An chéad phictiúr eile",
     "play": "Seinn",
@@ -340,6 +341,12 @@
       "category": "Bogearraí anailíse",
       "summary": "Pacáiste oscailte Python a fhaigheann teochtaí rothlacha agus creathúla H₂ agus D₂ ó speictrim Fulcher-α.",
       "imageAlt": "Téann línte speictreacha dearga hidrigine isteach sa ríomhchlár fulcheranalyzer, agus tugann cuar lúbtha trí sheacht bpointe dhá theocht, 750 K agus 4170 K."
+    },
+    "fleet": {
+      "title": "Fleet: gníomhairí IS ar fud mo thaighde",
+      "category": "Bonneagar taighde",
+      "summary": "Léarscáil amháin de bhreis is céad stórlann taighde, rialacha tí comhroinnte, agus criú gníomhairí IS a bhfuil ainmneacha agus róil acu.",
+      "imageAlt": "Cabhlach long seoil ag luí na gréine, agus dhá phortráid chruinne den chriú: Misha, máistir cuain i gcóta gorm, agus Ivan Vasilievich i hata fionnaidh."
     }
   },
   "places": {

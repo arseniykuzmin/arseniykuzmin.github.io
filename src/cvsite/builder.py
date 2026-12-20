@@ -530,23 +530,62 @@ def picture_row(spec: dict, sizes: dict, words: Words | None = None) -> str:
     )
 
 
+def film_rungs(src: str, size: dict) -> str:
+    """Sharper copies kept beside a film, x-1080.mp4 for x.mp4 (the number is the short side), as a data-srcset
+    of widths in pixels. The page's script loads the smallest copy that is sharp in the player, before any of
+    it is fetched, and the largest when the reader turns on full screen."""
+    path = source_path_for_site_asset(src)
+    if not path or not size:
+        return ""
+    width, height = int(size["width"]), int(size["height"])
+    folder = src.rsplit("/", 1)[0]
+    rungs = [(width, src)]
+    for twin in sorted(path.parent.glob(f"{path.stem}-*{path.suffix}")):
+        side = twin.stem[len(path.stem) + 1 :]
+        if side.isdigit():
+            rungs.append((width * int(side) // min(width, height), f"{folder}/{twin.name}"))
+    if len(rungs) == 1:
+        return ""
+    return f' data-srcset="{esc_attr(", ".join(f"{url} {w}w" for w, url in sorted(rungs)))}"'
+
+
 def film_video(src: str, poster: str, alt: str, sizes: dict, cls: str) -> str:
     src, poster = site_asset_url(src), site_asset_url(poster)
-    size = "".join(f' {k}="{esc_attr(v)}"' for k, v in size_attr_dict(sizes, poster).items())
+    dims = size_attr_dict(sizes, poster)
+    size = "".join(f' {k}="{esc_attr(v)}"' for k, v in dims.items())
     return (
-        f'<video class="{cls}" src="{esc_attr(src)}" poster="{esc_attr(poster)}"{size} aria-label="{esc_attr(alt)}"'
-        ' controls muted loop playsinline preload="none" data-film></video>'
+        f'<video class="{cls}" src="{esc_attr(src)}" poster="{esc_attr(poster)}"{size}{film_rungs(src, dims)}'
+        f' aria-label="{esc_attr(alt)}" controls muted loop playsinline preload="none" data-film></video>'
     )
 
 
-def film_figure(spec: dict, sizes: dict) -> str:
+#: Licences a film may name with `licence:`, and the deed each links to; a translated page links the deed in its
+#: own language.
+FILM_LICENCES = {"cc-by-4.0": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")}
+
+
+def film_licence(spec: dict, words: Words) -> str:
+    """The note under a film the owner has licensed (its file carries the same licence in its tags)."""
+    key = spec.get("licence")
+    if not key:
+        return ""
+    name, deed = FILM_LICENCES[key]
+    if words.lang != DEFAULT_LANG:
+        deed += f"deed.{words.lang}"
+    link = f'<a href="{esc_attr(deed)}" rel="license">{esc_text(name)}</a>'
+    return f'<span class="film-licence">{esc_text(words("film_licence")).replace("{licence}", link)}</span>'
+
+
+def film_figure(spec: dict, sizes: dict, words: Words | None = None) -> str:
     """A short silent film, named in the text as [[name]] like a picture row.
 
     The film is tall, for phones. With a `wide:` cut (its own src and poster) a desktop shows that one instead;
-    the stylesheet hides the other, and a hidden film loads nothing but its poster. The page's script plays the
-    film in view and stops it when it leaves (project_detail_ui.js); a reader who wants no motion, or has no
-    script, gets the poster and the player's own controls.
+    the stylesheet hides the other, and a hidden film loads nothing but its poster. Each cut may keep sharper
+    copies beside it (film_rungs). The page's script plays the film in view and stops it when it leaves
+    (project_detail_ui.js); a reader who wants no motion, or has no script, gets the poster and the player's own
+    controls. With `licence:` the caption ends with a note of it (film_licence).
     """
+    words = words or Words(DEFAULT_LANG)
     alt = spec["alt"].strip()
     videos = film_video(spec["src"], spec["poster"], alt, sizes, "film-tall")
     wide = spec.get("wide")
@@ -554,7 +593,7 @@ def film_figure(spec: dict, sizes: dict) -> str:
         videos += film_video(wide["src"], wide["poster"], alt, sizes, "film-wide")
     return (
         f'<figure class="film{" film-two" if wide else ""}">{videos}'
-        f'<figcaption>{esc_text(spec["caption"].strip())}</figcaption></figure>'
+        f'<figcaption>{esc_text(spec["caption"].strip())}{film_licence(spec, words)}</figcaption></figure>'
     )
 
 
@@ -911,7 +950,7 @@ def md_to_html_fragment(
         if named:
             name = named.group(1)
             if name in (films or {}):
-                figure = film_figure(films[name], sizes)
+                figure = film_figure(films[name], sizes, words)
             else:
                 figure = picture_row((rows or {})[name], sizes, words)
             p.replace_with(BeautifulSoup(figure, "html.parser"))

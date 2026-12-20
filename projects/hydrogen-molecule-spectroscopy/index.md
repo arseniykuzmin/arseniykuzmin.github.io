@@ -8,6 +8,7 @@ period: 2018–present
 lab: Kyoto University, with the National Institute for Fusion Science — LHD
 films:
   fulcher-reel:
+    licence: cc-by-4.0
     src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
     poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.webp
     wide:

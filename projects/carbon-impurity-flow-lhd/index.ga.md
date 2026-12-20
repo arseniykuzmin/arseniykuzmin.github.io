@@ -9,6 +9,7 @@ period: 2017–2018
 lab: An Institiúid Náisiúnta um Eolaíocht an Chomhleá — an Gléas Mór Héiliciúil
 films:
   magnetic-dance:
+    licence: cc-by-4.0
     src: /projects/carbon-impurity-flow-lhd/magnetic-dance.mp4
     poster: /projects/carbon-impurity-flow-lhd/magnetic-dance.webp
     wide:

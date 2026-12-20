@@ -12,6 +12,7 @@ links:
     url: https://doi.org/10.5281/zenodo.21372075
 films:
   fulcher-reel:
+    licence: cc-by-4.0
     src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
     poster: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.webp
     wide:

@@ -744,6 +744,16 @@ body.project-drawer-open {
   line-height: 1.4;
 }
 
+.film-licence {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.film-licence a {
+  color: inherit;
+}
+
 /* A film with a wide cut: the tall one on phones, the wide one across the column on a desktop. */
 .film .film-wide {
   display: none;

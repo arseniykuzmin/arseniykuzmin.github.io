@@ -9,6 +9,30 @@ lab: Ollscoil Kyoto
 links:
   - label: CAD ar GitHub
     url: https://github.com/queezz/PIHTI
+rows:
+  in-service:
+    caption: >
+      Nollaig 2026 — an t-ardán le boilg i mbun oibre, agus an socrú Raman ag tomhas na scannán bórón a fásadh an tseachtain sin.
+    pictures:
+      - {src: /projects/pihti-setup/pihti-2026-bellows-stage-installed.jpg, label: "An t-ardán le boilg feistithe ar an ngléas"}
+      - {src: /projects/pihti-setup/pihti-2026-raman-setup.jpg, label: "An socrú Raman i mbun oibre, a léasar glas ag soilsiú na hoptaice"}
+films:
+  bellows-stage:
+    src: /projects/pihti-setup/bellows-stage.mp4
+    poster: /projects/pihti-setup/bellows-stage.webp
+    wide:
+      src: /projects/pihti-setup/bellows-stage-wide.mp4
+      poster: /projects/pihti-setup/bellows-stage-wide.webp
+    alt: >
+      Casann lámh roth láimhe an ardáin le boilg, agus sleamhnaíonn scriú
+      treorach an carráiste, lena thaca sliotáilte agus a fhlainse, feadh dhá
+      ráille líneacha. Ar scáileán leathan bogann samhail CAD an ardáin
+      chéanna lena thaobh, ón uillinn chéanna.
+    caption: >
+      Nollaig 2026 — an t-ardán le boilg mar a tógadh é: casann an roth láimhe
+      scriú treorach a shleamhnaíonn carráiste an tóireadóra feadh a ráillí.
+      Ar scáileán leathan bogann an tsamhail CAD lena thaobh, ón uillinn
+      chéanna.
 gallery:
   - src: /projects/pihti-setup/pihti-assembly.png
     caption: >
@@ -123,6 +147,13 @@ saotharlainne chomhroinnte, agus dearadh tóireadóra nua le boilg. I mí na
 Nollag 2026 leagadh amach an gléas do dhá thráchtas máistreachta: coinníonn
 ceann acu an tóireadóir tréscaoilte ag an mbosca plasma, agus tugann an ceann
 eile isteach an t-ardán le boilg agus tóireadóir aistrithe.
+Tógadh an t-ardán féin agus feistíodh ar an ngléas é an mhí sin, agus
+iompraíonn a thóireadóir inaistrithe sampla nicile isteach san árthach
+plasma anois.
+
+[[bellows-stage]]
+
+[[in-service]]
 
 ## Cad a tháinig as
 

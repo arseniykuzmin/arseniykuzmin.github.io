@@ -6,6 +6,7 @@ period: 2017–2018
 lab: 核融合科学研究所、大型ヘリカル装置（LHD）
 films:
   magnetic-dance:
+    licence: cc-by-4.0
     src: /projects/carbon-impurity-flow-lhd/magnetic-dance.mp4
     poster: /projects/carbon-impurity-flow-lhd/magnetic-dance.webp
     wide:

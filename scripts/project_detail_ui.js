@@ -233,13 +233,41 @@
     });
   }
 
+  // A film may come in several sizes (data-srcset, widths in pixels). Pick the smallest that is sharp at `need`
+  // pixels across, or the largest when none is.
+  function filmRung(film, need) {
+    const rungs = (film.dataset.srcset || "")
+      .split(",")
+      .map(function (part) {
+        const bits = part.trim().split(/\s+/);
+        return { src: bits[0], width: parseInt(bits[1], 10) };
+      })
+      .filter(function (rung) {
+        return rung.src && rung.width;
+      })
+      .sort(function (a, b) {
+        return a.width - b.width;
+      });
+    const sharp = rungs.find(function (rung) {
+      return rung.width >= need * 0.9;
+    });
+    return sharp || rungs[rungs.length - 1];
+  }
+
   // A short silent film plays, looping, while it is in view and stops when it leaves. A reader who wants no
   // motion gets the poster and the controls; one who pauses or plays it has the say from then on.
+  // The page loads the copy that is sharp in the player, before any of it is fetched: a phone or an ordinary
+  // screen gets the small one, a fine screen the large one. Full screen moves to the largest the screen can
+  // show and keeps the place. A reader who asked the browser to save data keeps the smallest.
   function initFilms() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    document.querySelectorAll("video[data-film]").forEach(function (film) {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const frugal = Boolean(navigator.connection && navigator.connection.saveData);
+    const films = Array.from(document.querySelectorAll("video[data-film]"));
+
+    films.forEach(function (film) {
       let wanted = "";
       let touched = false;
+      let swapping = false;
 
       function quietly(action) {
         wanted = action;
@@ -247,17 +275,57 @@
         if (done && done.catch) done.catch(function () {});
       }
 
+      function fit(need) {
+        if (!film.dataset.srcset) return;
+        const rung = filmRung(film, frugal ? 0 : need);
+        if (!rung || film.getAttribute("src") === rung.src) return;
+        if (film.readyState === 0 && film.paused) {
+          film.src = rung.src;
+          return;
+        }
+        const place = film.currentTime;
+        const resume = !film.paused;
+        swapping = true;
+        film.addEventListener(
+          "loadedmetadata",
+          function () {
+            if (place) film.currentTime = place;
+            swapping = false;
+            if (resume) quietly("play");
+          },
+          { once: true }
+        );
+        film.preload = "auto";
+        film.src = rung.src;
+      }
+
+      function fitPage() {
+        if (film.clientWidth) fit(film.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
+      }
+
+      film.fitScreen = function () {
+        const width = film.videoWidth || film.width;
+        const height = film.videoHeight || film.height;
+        if (!width || !height) return;
+        const scale = Math.min(screen.width / width, screen.height / height);
+        fit(width * scale * (window.devicePixelRatio || 1));
+      };
+
+      fitPage();
+      if (still) return;
+
       film.addEventListener("play", function () {
-        if (wanted !== "play") touched = true;
+        if (!swapping && wanted !== "play") touched = true;
       });
       film.addEventListener("pause", function () {
-        if (wanted !== "pause") touched = true;
+        if (!swapping && wanted !== "pause") touched = true;
       });
 
       new IntersectionObserver(
         function (entries) {
           if (touched) return;
           if (entries[0].isIntersecting) {
+            if (film.readyState === 0) fitPage();
             film.preload = "auto";
             quietly("play");
           } else if (!film.paused) {
@@ -267,6 +335,15 @@
         { threshold: 0.5 }
       ).observe(film);
     });
+
+    function onFullScreen() {
+      const shown = document.fullscreenElement || document.webkitFullscreenElement;
+      if (shown && shown.fitScreen) shown.fitScreen();
+    }
+    if (films.length) {
+      document.addEventListener("fullscreenchange", onFullScreen);
+      document.addEventListener("webkitfullscreenchange", onFullScreen);
+    }
   }
 
   function renderMath() {

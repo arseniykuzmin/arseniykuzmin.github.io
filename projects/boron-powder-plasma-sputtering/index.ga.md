@@ -7,6 +7,7 @@ hero_caption: >
   tuirlingíonn na hadaimh sin ar an sampla thuas.
 films:
   cleanup-reel:
+    licence: cc-by-4.0
     src: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel.mp4
     poster: /projects/boron-powder-plasma-sputtering/plasma-cleanup-reel.webp
     wide:

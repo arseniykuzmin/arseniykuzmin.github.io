@@ -97,6 +97,7 @@
         "enlarge_named": "拡大：{label}",
         "enlarge_picture": "画像を拡大",
         "lightbox_label": "拡大画像",
+        "film_licence": "映像：クズミン　アルセニイ。クレジットを表示すれば自由に再利用できます（{licence}）",
         "lightbox_prev": "前の画像",
         "lightbox_next": "次の画像",
         "play": "再生",
@@ -424,6 +425,12 @@
             "category": "解析ソフトウェア",
             "summary": "Fulcher-αスペクトルからH₂とD₂の回転温度と振動温度を求める公開Pythonパッケージ。",
             "imageAlt": "水素の赤いスペクトル線をfulcheranalyzerプログラムに入れると、7つの点を通る曲がった曲線から750 Kと4170 Kの2つの温度が得られる。"
+        },
+        "fleet": {
+            "title": "Fleet：研究を支えるAIエージェント",
+            "category": "研究インフラ",
+            "summary": "100を超える研究リポジトリを一枚にまとめた地図、共通のルール、そして名前と役割を持つAIエージェントのクルー。",
+            "imageAlt": "夕焼けの海を進む帆船の艦隊と、クルーの丸い肖像2枚。紺の上着を着た港長ミーシャと、毛皮の帽子をかぶったイワン・ワシーリエヴィチ。"
         }
     },
     "places": {
