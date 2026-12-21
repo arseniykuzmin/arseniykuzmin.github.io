@@ -56,7 +56,7 @@ PLURAL_FORMS = {
 # Words the page scripts need, handed to them as window.UI_TEXT.
 JS_WORDS = (
     "copied", "theme_light", "theme_dark", "done", "close", "play", "pause",
-    "lightbox_label", "lightbox_prev", "lightbox_next",
+    "lightbox_label", "lightbox_prev", "lightbox_next", "film_quality", "film_auto",
     "pubs_open_doi", "pubs_patent", "pubs_read_online", "pubs_corrigendum", "pubs_corresponding", "pubs_enlarged_figure",
 )
 
@@ -533,8 +533,8 @@ def picture_row(spec: dict, sizes: dict, words: Words | None = None) -> str:
 
 def film_rungs(src: str, size: dict) -> str:
     """Sharper copies kept beside a film, x-1080.mp4 for x.mp4 (the number is the short side), as a data-srcset
-    of widths in pixels. The page's script loads the smallest copy that is sharp in the player, before any of
-    it is fetched, and the largest when the reader turns on full screen."""
+    of widths in pixels. The page's script offers them as the film's quality buttons; on "Auto" it loads the
+    smallest copy that is sharp in the player, before any of it is fetched, and a sharper one in full screen."""
     path = source_path_for_site_asset(src)
     if not path or not size:
         return ""

@@ -96,6 +96,8 @@
         "enlarge_picture": "画像を拡大",
         "lightbox_label": "拡大画像",
         "film_licence": "映像：クズミン　アルセニイ。クレジットを表示すれば自由に再利用できます（{licence}）",
+        "film_quality": "画質",
+        "film_auto": "自動",
         "lightbox_prev": "前の画像",
         "lightbox_next": "次の画像",
         "play": "再生",

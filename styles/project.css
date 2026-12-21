@@ -709,6 +709,48 @@ body.project-drawer-open {
   line-height: 1.4;
 }
 
+/* The quality buttons under a film that comes in several sizes (project_detail_ui.js). */
+.film-quality {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+  margin-top: 6px;
+  color: var(--project-muted);
+  font: 0.8rem/1.2 Arial, Helvetica, sans-serif;
+}
+
+.film-quality span {
+  margin-right: 6px;
+}
+
+.film-quality button {
+  min-height: 30px;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.film-quality button:hover {
+  color: var(--project-accent);
+}
+
+.film-quality button:focus-visible {
+  outline: 2px solid var(--project-accent);
+  outline-offset: 1px;
+}
+
+.film-quality button[aria-pressed="true"] {
+  background: var(--project-surface);
+  color: var(--project-accent);
+  font-weight: 700;
+}
+
 .film-licence {
   display: block;
   margin-top: 0.3rem;
@@ -735,6 +777,10 @@ body.project-drawer-open {
 
   .film-two .film-wide {
     display: block;
+  }
+
+  .film-two .film-quality.film-wide {
+    display: flex;
   }
 }
 

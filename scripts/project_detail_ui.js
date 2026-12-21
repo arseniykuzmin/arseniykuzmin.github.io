@@ -251,14 +251,16 @@
     });
   }
 
-  // A film may come in several sizes (data-srcset, widths in pixels). Pick the smallest that is sharp at `need`
-  // pixels across, or the largest when none is.
-  function filmRung(film, need) {
-    const rungs = (film.dataset.srcset || "")
+  // A film may come in several sizes (data-srcset, widths in pixels), smallest first. `side` is the short side,
+  // the number readers know: 720, 1080, 2160.
+  function filmRungs(film) {
+    const shape = Math.min(film.width, film.height) / film.width || 1;
+    return (film.dataset.srcset || "")
       .split(",")
       .map(function (part) {
         const bits = part.trim().split(/\s+/);
-        return { src: bits[0], width: parseInt(bits[1], 10) };
+        const width = parseInt(bits[1], 10);
+        return { src: bits[0], width: width, side: Math.round(width * shape) };
       })
       .filter(function (rung) {
         return rung.src && rung.width;
@@ -266,26 +268,33 @@
       .sort(function (a, b) {
         return a.width - b.width;
       });
-    const sharp = rungs.find(function (rung) {
-      return rung.width >= need * 0.9;
-    });
-    return sharp || rungs[rungs.length - 1];
   }
+
+  // The reader's pick of quality: "auto", or a short side in pixels. It holds for every film until the tab closes.
+  const FILM_QUALITY = "filmQuality";
+  let filmQuality = "auto";
+  try {
+    filmQuality = parseInt(sessionStorage.getItem(FILM_QUALITY), 10) || "auto";
+  } catch (error) {}
 
   // A short silent film plays, looping, while it is in view and stops when it leaves. A reader who wants no
   // motion gets the poster and the controls; one who pauses or plays it has the say from then on.
-  // The page loads the copy that is sharp in the player, before any of it is fetched: a phone or an ordinary
-  // screen gets the small one, a fine screen the large one. Full screen moves to the largest the screen can
-  // show and keeps the place. A reader who asked the browser to save data keeps the smallest.
+  // On "Auto" the page loads the copy that is sharp in the player, before any of it is fetched: a phone or an
+  // ordinary screen gets the small one, a fine screen the large one. Full screen moves to the copy that is sharp
+  // on the whole screen and keeps the place. A reader who asked the browser to save data keeps the smallest.
+  // The buttons under the film pick one copy instead, in full screen too.
   function initFilms() {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const frugal = Boolean(navigator.connection && navigator.connection.saveData);
     const films = Array.from(document.querySelectorAll("video[data-film]"));
 
     films.forEach(function (film) {
+      const rungs = filmRungs(film);
+      const poster = film.poster;
+      const buttons = [];
       let wanted = "";
       let touched = false;
-      let swapping = false;
+      let swap = null;
 
       function quietly(action) {
         wanted = action;
@@ -293,57 +302,145 @@
         if (done && done.catch) done.catch(function () {});
       }
 
-      function fit(need) {
-        if (!film.dataset.srcset) return;
-        const rung = filmRung(film, frugal ? 0 : need);
+      // The frame on screen, held as the poster while another copy loads, so the picture does not blink.
+      function holdFrame() {
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.min(film.videoWidth, 1920);
+        canvas.height = Math.round((canvas.width * film.videoHeight) / film.videoWidth);
+        try {
+          canvas.getContext("2d").drawImage(film, 0, 0, canvas.width, canvas.height);
+          film.poster = canvas.toDataURL("image/jpeg", 0.85);
+        } catch (error) {}
+      }
+
+      function load(rung) {
         if (!rung || film.getAttribute("src") === rung.src) return;
-        if (film.readyState === 0 && film.paused) {
+        if (film.readyState === 0 && film.paused && !swap) {
           film.src = rung.src;
           return;
         }
-        const place = film.currentTime;
-        const resume = !film.paused;
-        swapping = true;
-        film.addEventListener(
-          "loadedmetadata",
-          function () {
-            if (place) film.currentTime = place;
-            swapping = false;
-            if (resume) quietly("play");
-          },
-          { once: true }
-        );
+        // A second change before the first has loaded keeps the place and the play state of the first.
+        if (!swap) {
+          swap = { place: film.currentTime, resume: !film.paused };
+          if (film.readyState >= 2) holdFrame();
+        }
         film.preload = "auto";
         film.src = rung.src;
       }
 
-      function fitPage() {
-        if (film.clientWidth) fit(film.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
+      film.addEventListener("loadedmetadata", function () {
+        if (!swap) return;
+        const from = swap;
+        swap = null;
+        if (from.place) film.currentTime = from.place;
+        else film.poster = poster;
+        if (from.resume) quietly("play");
+      });
+      film.addEventListener("seeked", function () {
+        if (!swap && film.poster !== poster) film.poster = poster;
+      });
+
+      function sharpAt(need) {
+        if (frugal) return rungs[0];
+        return (
+          rungs.find(function (rung) {
+            return rung.width >= need * 0.9;
+          }) || rungs[rungs.length - 1]
+        );
       }
+
+      // The largest copy within the reader's pick: 4K gives 1080p where a film has no 4K.
+      function picked() {
+        const within = rungs.filter(function (rung) {
+          return rung.side <= filmQuality;
+        });
+        return within[within.length - 1] || rungs[0];
+      }
+
+      film.fitPage = function () {
+        if (filmQuality !== "auto") load(picked());
+        else if (film.clientWidth) load(sharpAt(film.clientWidth * Math.min(window.devicePixelRatio || 1, 2)));
+        film.showQuality();
+      };
 
       film.fitScreen = function () {
         const width = film.videoWidth || film.width;
         const height = film.videoHeight || film.height;
-        if (!width || !height) return;
+        if (filmQuality !== "auto" || !width || !height) return;
         const scale = Math.min(screen.width / width, screen.height / height);
-        fit(width * scale * (window.devicePixelRatio || 1));
+        load(sharpAt(width * scale * (window.devicePixelRatio || 1)));
+        film.showQuality();
       };
 
-      fitPage();
+      function qualityName(side) {
+        return side >= 2160 ? "4K" : side + "p";
+      }
+
+      film.showQuality = function () {
+        const now = rungs.find(function (rung) {
+          return rung.src === film.getAttribute("src");
+        });
+        buttons.forEach(function (button) {
+          const on = button.value === String(filmQuality === "auto" || !now ? filmQuality : now.side);
+          button.setAttribute("aria-pressed", String(on));
+          if (button.value !== "auto") return;
+          const auto = uiWord("film_auto", "Auto");
+          button.textContent = on && now ? auto + " (" + qualityName(now.side) + ")" : auto;
+        });
+      };
+
+      if (rungs.length > 1) {
+        const bar = document.createElement("div");
+        bar.className = "film-quality" + (film.classList.contains("film-wide") ? " film-wide" : " film-tall");
+        bar.setAttribute("role", "group");
+        bar.setAttribute("aria-label", uiWord("film_quality", "Quality"));
+        const label = document.createElement("span");
+        label.textContent = uiWord("film_quality", "Quality");
+        label.setAttribute("aria-hidden", "true");
+        bar.append(label);
+        ["auto"]
+          .concat(
+            rungs.map(function (rung) {
+              return rung.side;
+            })
+          )
+          .forEach(function (value) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.value = value;
+            if (value !== "auto") button.textContent = qualityName(value);
+            button.addEventListener("click", function () {
+              filmQuality = value;
+              try {
+                sessionStorage.setItem(FILM_QUALITY, value);
+              } catch (error) {}
+              // A film that has not loaded yet only notes the pick; one that has takes it when it is next seen.
+              films.forEach(function (other) {
+                if (other === film || other.readyState === 0) other.fitPage();
+                else other.showQuality();
+              });
+            });
+            buttons.push(button);
+            bar.append(button);
+          });
+        film.after(bar);
+      }
+
+      film.fitPage();
       if (still) return;
 
       film.addEventListener("play", function () {
-        if (!swapping && wanted !== "play") touched = true;
+        if (!swap && wanted !== "play") touched = true;
       });
       film.addEventListener("pause", function () {
-        if (!swapping && wanted !== "pause") touched = true;
+        if (!swap && wanted !== "pause") touched = true;
       });
 
       new IntersectionObserver(
         function (entries) {
+          if (entries[0].isIntersecting && (film.readyState === 0 || filmQuality !== "auto")) film.fitPage();
           if (touched) return;
           if (entries[0].isIntersecting) {
-            if (film.readyState === 0) fitPage();
             film.preload = "auto";
             quietly("play");
           } else if (!film.paused) {
