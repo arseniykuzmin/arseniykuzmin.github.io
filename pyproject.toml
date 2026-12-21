@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cvsite"
-version = "1.19.3"
+version = "1.20.0"
 description = "Static site builder for arseniykuzmin.github.io"
 readme = "README.md"
 requires-python = ">=3.10"

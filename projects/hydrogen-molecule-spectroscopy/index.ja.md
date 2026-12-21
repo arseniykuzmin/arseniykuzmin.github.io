@@ -5,6 +5,17 @@ hero_caption: >
 period: 2018–現在
 lab: 京都大学（核融合科学研究所と共同）、大型ヘリカル装置（LHD）
 films:
+  three-ladders:
+    licence: cc-by-4.0
+    src: /projects/hydrogen-molecule-spectroscopy/three-ladders.mp4
+    poster: /projects/hydrogen-molecule-spectroscopy/three-ladders.webp
+    wide:
+      src: /projects/hydrogen-molecule-spectroscopy/three-ladders-wide.mp4
+      poster: /projects/hydrogen-molecule-spectroscopy/three-ladders-wide.webp
+    alt: >
+      水素分子の動画。電子の雲の中に2つの陽子がある。陽子を引き離すとエネルギー曲線が描かれ、その段は上に行くほど詰まる。電子の衝突で分子はd状態へまっすぐ上がり、赤い光を出してa状態へ落ちる。拡大鏡で見ると、どの段にも細かい回転のはしごがある。
+    caption: >
+      曲線は公表された第一原理計算（K. Pachuckiら）、段はFantz（2004）のデータです。振動の段に並ぶ分子は、測定値ではなく、説明用に6000 Kとして描いています。陽子の振動と回転は、各段に対応する運動を古典的に描いたものです。
   fulcher-reel:
     licence: cc-by-4.0
     src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
@@ -24,6 +35,14 @@ gallery:
 核融合プラズマの周辺部にある水素分子は熱平衡から遠く離れていて、その発光には、分子がどのようにしてその状態に至ったかの記録が残っています。私は京都大学とNIFSの共同研究者とともに、Fulcher-α帯（600–630 nm）の高分解能スペクトルを使って、大型ヘリカル装置（<a href='https://en.wikipedia.org/wiki/Large_Helical_Device' target='_blank' rel='noopener noreferrer'>LHD</a>）のダイバータと周辺部における水素分子の占有密度分布を調べています。
 
 <!--more-->
+
+## 水素分子はエネルギーをどこに蓄えるか
+
+分子はエネルギーを3通りに蓄え、それぞれが1つ上のものより約30倍細かいはしごになります。電子の1つをより広い軌道へ移すには約12 eVが必要です。2つの陽子の間の結合を伸び縮みさせるには1段につき約0.5 eVが必要で、結合が切れる手前では段の間隔が詰まっていきます。最も小さいのは回転で、最初の段はわずか0.015 eVです。
+
+下の動画は、この3つのはしごを順にたどります。電子は陽子が動く間もないほど速く基底状態の分子に衝突するので、d状態への遷移は真上に進み、いくつもの振動の段に分かれて届きます。a状態へ落ちるときは段がほぼ保たれ、遷移ごとに固有の赤い色が出ます。これらの帯が合わさったものがFulcher-αの光です。その後、分子はa状態から井戸のない曲線へ落ちて、ばらばらになります。どの段にも細かい回転のはしごがあり、次の動画はそれを読み取ります。
+
+[[three-ladders]]
 
 ## 温度は1つではなく2つ
 

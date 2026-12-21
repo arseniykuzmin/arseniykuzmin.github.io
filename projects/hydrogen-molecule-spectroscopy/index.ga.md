@@ -8,6 +8,26 @@ hero_caption: >
 period: 2018–anois
 lab: Ollscoil Kyoto, in éineacht leis an Institiúid Náisiúnta um Eolaíocht an Chomhleá — LHD
 films:
+  three-ladders:
+    licence: cc-by-4.0
+    src: /projects/hydrogen-molecule-spectroscopy/three-ladders.mp4
+    poster: /projects/hydrogen-molecule-spectroscopy/three-ladders.webp
+    wide:
+      src: /projects/hydrogen-molecule-spectroscopy/three-ladders-wide.mp4
+      poster: /projects/hydrogen-molecule-spectroscopy/three-ladders-wide.webp
+    alt: >
+      Móilín hidrigine: dhá phrótón i scamall leictreon. Nuair a
+      tharraingítear na prótóin óna chéile, tarraingíonn an fuinneamh cuar a
+      n-éiríonn a chéimeanna níos dlúithe gar don bharr. Cuireann buille
+      leictreoin an móilín díreach suas go dtí an staid d; titeann sé go dtí
+      an staid a i solas dearg, agus aimsíonn gloine formhéadúcháin dréimire
+      mín rothlach ar gach céim.
+    caption: >
+      Is ríomhaireachtaí ab initio foilsithe iad na cuair (K. Pachucki agus a
+      chomhghleacaithe), agus tagann na céimeanna ó Fantz (2004). Tarraingítear
+      na móilíní ar na céimeanna creathúla do theocht léirithe 6000 K, ní do
+      thomhas. Is pictiúr clasaiceach iad luascadh agus rothlú na bprótón den
+      ghluaiseacht taobh thiar de gach céim.
   fulcher-reel:
     licence: cc-by-4.0
     src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
@@ -41,6 +61,27 @@ Mhóir Héiliciúil
 le speictrim ardtaifigh de bhanda Fulcher-α (600–630 nm).
 
 <!--more-->
+
+## Cá gcoinníonn móilín hidrigine a fhuinneamh
+
+Coinníonn móilín fuinneamh ar thrí bhealach, agus déanann gach ceann acu
+dréimire atá thart ar thríocha uair níos míne ná an ceann os a chionn.
+Cosnaíonn sé thart ar 12 eV leictreon amháin a bhogadh go fithis níos
+leithne. Cosnaíonn sé thart ar 0.5 eV in aghaidh na céime an nasc idir an dá
+phrótón a shíneadh agus a bhrú, agus éiríonn na céimeanna níos dlúithe de
+réir mar a dhruideann an nasc le briseadh. Is é an rothlú is saoire: níl sa
+chéad chéim ach 0.015 eV.
+
+Leanann an físeán thíos na trí dhréimire. Buaileann leictreon móilín sa
+bhunstaid chomh tapa sin nach mbíonn am ag na prótóin bogadh, agus mar sin
+téann an léim go dtí an staid d díreach suas agus tuirlingíonn sí ar roinnt
+céimeanna creathúla. Nuair a thiteann sé go dtí an staid a, coinnítear an
+chéim den chuid is mó, agus tugann gach titim a dearg féin; le chéile, is
+iad na bandaí sin solas Fulcher-α. Ón staid a titeann an móilín ar chuar gan
+tobar agus briseann sé as a chéile. Tá dréimire mín rothlach ar gach céim,
+agus léann an chéad fhíseán eile é.
+
+[[three-ladders]]
 
 ## Dhá theocht, ní teocht amháin
 

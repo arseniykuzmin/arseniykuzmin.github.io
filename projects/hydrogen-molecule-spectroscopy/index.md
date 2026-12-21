@@ -7,6 +7,25 @@ hero_caption: >
 period: 2018–present
 lab: Kyoto University, with the National Institute for Fusion Science — LHD
 films:
+  three-ladders:
+    licence: cc-by-4.0
+    src: /projects/hydrogen-molecule-spectroscopy/three-ladders.mp4
+    poster: /projects/hydrogen-molecule-spectroscopy/three-ladders.webp
+    wide:
+      src: /projects/hydrogen-molecule-spectroscopy/three-ladders-wide.mp4
+      poster: /projects/hydrogen-molecule-spectroscopy/three-ladders-wide.webp
+    alt: >
+      A hydrogen molecule: two protons in a cloud of electrons. Pulling the
+      protons apart draws an energy curve whose steps crowd near the top. An
+      electron hit sends the molecule straight up to state d; it drops to
+      state a in red light, and a magnifier finds a fine rotation ladder on
+      every rung.
+    caption: >
+      The curves are published ab initio calculations (K. Pachucki and
+      colleagues), and the rungs come from Fantz (2004). The crowd on the
+      vibrational rungs is drawn for an illustrative 6000 K, not a
+      measurement. The protons' swing and spin are a classical picture of the
+      motion behind each rung.
   fulcher-reel:
     licence: cc-by-4.0
     src: /projects/hydrogen-molecule-spectroscopy/fulcher-reel.mp4
@@ -39,6 +58,24 @@ Device
 using high-resolution spectra of the Fulcher-α band (600–630 nm).
 
 <!--more-->
+
+## Where a hydrogen molecule keeps its energy
+
+A molecule stores energy in three ways, and each forms a ladder roughly
+thirty times finer than the one above. Moving one electron to a wider orbit
+costs about 12 eV. Stretching and squeezing the bond between the two protons
+costs about 0.5 eV per step, and the steps crowd together as the bond nears
+breaking. Tumbling costs least: the first rotation step is only 0.015 eV.
+
+The film below follows all three. An electron hits a molecule in its ground
+state so fast that the protons have no time to move, so the jump to state d
+goes straight up and lands on several vibrational rungs. The drop to state a
+mostly keeps the rung, and each drop gives its own red; together these bands
+are the Fulcher-α light. From state a the molecule falls onto a curve with no
+well and breaks apart. Every rung carries a fine rotation ladder of its own,
+and the next film reads it.
+
+[[three-ladders]]
 
 ## Two temperatures, not one
 
