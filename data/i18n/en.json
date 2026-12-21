@@ -80,9 +80,7 @@
 
         "title_project": "{title} | {name}",
         "project_details_button": "Details",
-        "project_all_back": "← All projects",
         "project_back": "← Projects",
-        "project_nav_label": "Projects",
         "project_papers_links": "Papers and links",
         "project_more": "More projects",
         "project_next": "Next project",

@@ -12,6 +12,9 @@
         };
     });
     var total = document.querySelectorAll('.grid-item').length;
+    // Find on a project page opens this page with its words.
+    var asked = new URLSearchParams(window.location.search).get('q');
+    if (asked) input.value = asked;
 
     function words(card) {
         var body = card.querySelector('.project-card-body').textContent;
@@ -60,6 +63,7 @@
     });
     PageRail.onClear(function () {
         input.value = '';
+        if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
         filter();
         PageRail.toTop();
     });

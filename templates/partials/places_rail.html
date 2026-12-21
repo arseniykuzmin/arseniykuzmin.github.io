@@ -1,0 +1,45 @@
+{# The left rail of the Projects page and of every project: the same boxes at the same spot.
+   On a project (current_slug) its place is unfolded, and Find opens the Projects page. #}
+{% set here = current_slug | default('') %}
+{% set total = project_groups | map(attribute='projects') | map('length') | sum %}
+            <aside class="page-rail" id="page-rail" aria-label="{{ t('projects_find_label') }}" data-all="{{ t('projects_count', n=total) }}" data-of="{{ t('projects_of', n=total) }}" data-of-short="{{ t('of_short', n=total) }}">
+{% if here %}
+                <form class="rail-box" action="projects.html" method="get" role="search">
+                    <label class="rail-label" for="projectFilter">{{ t('find') }}</label>
+                    <input type="search" id="projectFilter" class="rail-find" name="q" placeholder="{{ t('projects_placeholder') }}" autocomplete="off" enterkeyhint="search">
+                    <div class="rail-state">
+                        <a class="rail-count" href="projects.html#{{ here }}">{{ t('project_all', n=total) }}</a>
+                        <button class="rail-clear rail-go" type="submit">{{ t('find') }}</button>
+                    </div>
+                </form>
+{% else %}
+                <div class="rail-box">
+                    <label class="rail-label" for="projectFilter">{{ t('find') }}</label>
+                    <input type="search" id="projectFilter" class="rail-find" placeholder="{{ t('projects_placeholder') }}" autocomplete="off">
+                    <div class="rail-state">
+                        <p class="rail-count" role="status" data-rail-count>{{ t('projects_count', n=total) }}</p>
+                        <button class="rail-clear is-idle" type="button" data-rail-clear>{{ t('clear') }}</button>
+                    </div>
+                </div>
+{% endif %}
+                <nav class="rail-box" aria-labelledby="rail-places">
+                    <p class="rail-label" id="rail-places">{{ t('projects_places') }}</p>
+                    <ul class="rail-places">
+{% for group in project_groups %}
+{% set open = here and here in (group.projects | map(attribute='slug') | list) %}
+                        <li{% if open %} class="is-open"{% endif %}><a href="projects.html#place-{{ group.key }}">{{ group.label | e }}{% if group.years %}<small>{{ group.years | e }}</small>{% endif %}</a>
+{% if open %}
+                            <ul class="rail-place-projects">
+{% for p in group.projects %}
+                                <li><a href="projects/{{ p.slug }}/"{% if p.slug == here %} aria-current="page"{% endif %}>{{ p.title | e }}</a></li>
+{% endfor %}
+                            </ul>
+{% endif %}
+                        </li>
+{% endfor %}
+                    </ul>
+                </nav>
+{% if not here %}
+{% include "partials/rail_years.html" %}
+{% endif %}
+            </aside>

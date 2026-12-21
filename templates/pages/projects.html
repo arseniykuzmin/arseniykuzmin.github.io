@@ -28,27 +28,8 @@
 
 {% block content %}
         <div class="rail-page">
-{% set total = project_groups | map(attribute='projects') | map('length') | sum %}
             <h1 class="visually-hidden">{{ t('projects_heading') }}</h1>
-            <aside class="page-rail" id="page-rail" aria-label="{{ t('projects_find_label') }}" data-all="{{ t('projects_count', n=total) }}" data-of="{{ t('projects_of', n=total) }}" data-of-short="{{ t('of_short', n=total) }}">
-                <div class="rail-box">
-                    <label class="rail-label" for="projectFilter">{{ t('find') }}</label>
-                    <input type="search" id="projectFilter" class="rail-find" placeholder="{{ t('projects_placeholder') }}" autocomplete="off">
-                    <div class="rail-state">
-                        <p class="rail-count" role="status" data-rail-count>{{ t('projects_count', n=total) }}</p>
-                        <button class="rail-clear is-idle" type="button" data-rail-clear>{{ t('clear') }}</button>
-                    </div>
-                </div>
-                <nav class="rail-box" aria-labelledby="rail-places">
-                    <p class="rail-label" id="rail-places">{{ t('projects_places') }}</p>
-                    <ul class="rail-places">
-{% for group in project_groups %}
-                        <li><a href="projects.html#place-{{ group.key }}">{{ group.label | e }}{% if group.years %}<small>{{ group.years | e }}</small>{% endif %}</a></li>
-{% endfor %}
-                    </ul>
-                </nav>
-{% include "partials/rail_years.html" %}
-            </aside>
+{% include "partials/places_rail.html" %}
 {% set pill_text = t('projects_pill') %}
 {% include "partials/rail_controls.html" %}
             <div class="rail-main">

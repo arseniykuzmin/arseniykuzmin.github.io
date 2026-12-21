@@ -469,7 +469,17 @@
     });
   }
 
+  // In a short window the rail scrolls: start it where the open project shows.
+  function showInRail() {
+    const rail = document.getElementById("page-rail");
+    const here = rail && rail.querySelector('[aria-current="page"]');
+    if (!here) return;
+    const below = here.getBoundingClientRect().bottom - rail.getBoundingClientRect().bottom;
+    if (below > 0) rail.scrollTop += below + 60;
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    showInRail();
     initGallery();
     initPlayers();
     initFilms();

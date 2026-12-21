@@ -152,13 +152,14 @@ def lang_prefix(lang: str) -> str:
 
 
 PAGE_HREF_RE = re.compile(
-    r"""(\bhref=)(["'])/?((?:index|cv|projects|publications|conferences)\.html|projects/[a-z0-9-]+/)((?:[?#][^"']*)?)\2"""
+    r"""(\b(?:href|action)=)(["'])/?((?:index|cv|projects|publications|conferences)\.html|projects/[a-z0-9-]+/)((?:[?#][^"']*)?)\2"""
 )
 
 
 def localize_links(text: str, lang: str) -> str:
     """Point a translated page's links to pages at the same language's pages. A link that names its language
-    (hreflang, as in the language switch) is left alone, and so is every link to a file."""
+    (hreflang, as in the language switch) is left alone, and so is every link to a file. A form that opens a
+    page (Find on a project) follows the same rule."""
     if lang == DEFAULT_LANG:
         return text
 
@@ -167,7 +168,7 @@ def localize_links(text: str, lang: str) -> str:
             return match[0]
         return PAGE_HREF_RE.sub(lambda m: f"{m[1]}{m[2]}/{lang}/{m[3]}{m[4]}{m[2]}", match[0])
 
-    return re.sub(r"<a\b[^>]*>", tag, text)
+    return re.sub(r"<(?:a|form)\b[^>]*>", tag, text)
 
 
 def badge_hue(text: str) -> int:
@@ -1444,6 +1445,7 @@ def build_language(env: Environment, t: Words, shared: dict) -> None:
             outline=outline,
             project_meta=project_meta,
             projects_nav=projects_nav,
+            project_groups=project_groups,
             next_project=following[slug],
             current_slug=slug,
             share=share_meta(

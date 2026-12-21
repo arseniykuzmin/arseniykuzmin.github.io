@@ -4,6 +4,7 @@
 
 {% block head_extra %}
     <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="{{ asset_url('styles/rail.css') }}" />
     <link rel="stylesheet" href="{{ asset_url('styles/project.css') }}" />
 {% endblock %}
 
@@ -18,17 +19,8 @@
 {% block content %}
     <section class="project-detail-page">
         <button class="project-details-button" type="button" data-project-drawer-open aria-controls="projectDetailsDrawer" aria-expanded="false">{{ t('project_details_button') }}</button>
-        <div class="project-shell">
-            <aside class="project-rail project-rail--left">
-                <a class="rail-back" href="projects.html#{{ current_slug }}">{{ t('project_all_back') }}</a>
-                <nav aria-label="{{ t('project_nav_label') }}">
-                    <ul class="rail-project-list">
-{% for p in projects_nav %}
-                        <li><a href="projects/{{ p.slug }}/"{% if p.slug == current_slug %} class="is-active" aria-current="page"{% endif %}>{{ p.title | e }}</a></li>
-{% endfor %}
-                    </ul>
-                </nav>
-            </aside>
+        <div class="rail-page project-frame">
+{% include "partials/places_rail.html" %}
 
             <main class="project-main">
                 <div class="project-mobile-actions">

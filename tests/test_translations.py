@@ -153,6 +153,11 @@ class Links(unittest.TestCase):
         )
         self.assertEqual(localize_links(html, "en"), html)
 
+    def test_find_on_a_project_opens_the_projects_page_in_its_language(self):
+        form = '<form class="rail-box" action="projects.html" method="get" role="search">'
+        self.assertIn('action="/ru/projects.html"', localize_links(form, "ru"))
+        self.assertEqual(localize_links(form, "en"), form)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -245,7 +245,54 @@ html.dark-mode .rail-places a[aria-current] {
     display: none;
 }
 
-.rail-page :is(button, input, .rail-places a, .rail-sets a):focus-visible,
+/* On a project its place is unfolded: the place in colour, the project with the line. */
+.rail-places .is-open > a,
+html.dark-mode .rail-places .is-open > a {
+    color: var(--rail-accent);
+}
+
+.rail-place-projects {
+    margin: 0 0 10px;
+    padding: 0;
+    border-left: 2px solid var(--rail-line);
+    list-style: none;
+}
+
+.rail-places .rail-place-projects li + li {
+    border-top: 0;
+}
+
+.rail-places .rail-place-projects a,
+html.dark-mode .rail-places .rail-place-projects a {
+    margin: 0 -8px 0 -2px;
+    padding: 5px 8px 5px 11px;
+    color: var(--rail-ink);
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+}
+
+.rail-places .rail-place-projects a[aria-current],
+html.dark-mode .rail-places .rail-place-projects a[aria-current] {
+    color: var(--rail-accent);
+}
+
+a.rail-count,
+html.dark-mode a.rail-count {
+    color: var(--rail-count);
+    text-decoration: none;
+}
+
+a.rail-count:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* The button for Find comes with the first letter typed. */
+.rail-box:has(.rail-find:placeholder-shown) .rail-go {
+    visibility: hidden;
+}
+
+.rail-page :is(button, input, .rail-places a, .rail-sets a, a.rail-count):focus-visible,
 .rail-pill:focus-visible {
     outline: 2px solid var(--rail-accent, #8c0c0c);
     outline-offset: 2px;
