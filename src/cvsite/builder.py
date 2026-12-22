@@ -22,6 +22,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 from PIL import Image, ImageOps
 
+from .bibsync import parse_bibtex
+
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "dist"
 DATA = ROOT / "data"
@@ -1167,7 +1169,7 @@ def copy_file(src: Path, dst: Path) -> None:
 
 
 BIB_PRIVATE_FIELDS = {"aknotes", "abstracttex", "hyphenation", "opturl", "peerreview"}
-BIB_PRIVATE_KEYWORDS = {"featured", "first", "japanese", "noreview"}
+BIB_PRIVATE_KEYWORDS = {"featured", "first", "corresponding", "japanese", "noreview"}
 
 
 def public_bibtex(text: str) -> str:
@@ -1176,17 +1178,8 @@ def public_bibtex(text: str) -> str:
     Its header counts the papers and carries no date, so it cannot go out of date.
     """
     entries = []
-    for kind, key, body in re.findall(r"(?ms)^@(\w+)\{([^,]+),\n(.*?)^\}", text):
-        fields: list[list[str]] = []
-        depth = 0
-        for line in body.splitlines():
-            start = re.match(r"\s*([\w-]+)\s*=\s*", line) if depth == 0 else None
-            if start:
-                fields.append([start.group(1).lower(), line[start.end() :]])
-            elif fields:
-                fields[-1][1] += " " + line.strip()
-            depth += line.count("{") - line.count("}")
-        values = {name: value.strip().rstrip(",") for name, value in fields if name not in BIB_PRIVATE_FIELDS}
+    for kind, key, fields in parse_bibtex(text):
+        values = {name: value for name, value in fields.items() if name not in BIB_PRIVATE_FIELDS}
         words = [word.strip() for word in values.pop("keywords", "").strip("{}").split(",")]
         words = [word for word in words if word and word.lower() not in BIB_PRIVATE_KEYWORDS]
         if words:
