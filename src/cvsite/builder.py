@@ -283,6 +283,7 @@ def enrich_projects(projects: list[dict], publications: list[dict]) -> list[dict
             seen.add(key)
             pub = publications_by_doi.get(key)
             if not pub:
+                print(f"warning: project {item.get('slug') or item.get('title')} names {doi}, not in publications.json")
                 continue
             default_label = " ".join(
                 part for part in (str(pub.get("venue_abbr") or "Paper"), str(pub.get("year") or "")) if part
@@ -942,6 +943,12 @@ def split_lead(body: str) -> tuple[str, str]:
     return parts[0], "<!--more-->".join(parts[1:])
 
 
+def page_anchors(fragment: str, page: str) -> str:
+    """A link to a place on the same page (href="#x") written as page#x: every page has <base href="/">, so a bare
+    #x would lead to the home page. A translated page then gets its language like every other page link."""
+    return re.sub(r'(\bhref=)(["\'])#', lambda m: f"{m[1]}{m[2]}{page}#", fragment)
+
+
 def md_to_html_fragment(
     md: str, sizes: dict, rows: dict | None = None, words: Words | None = None, films: dict | None = None
 ) -> str:
@@ -1078,11 +1085,12 @@ def build_project_container_html(
         if cap:
             fig_inner += f"<figcaption>{esc_text(cap)}</figcaption>"
         parts.append(f'<figure class="project-figure">{fig_inner}</figure>')
-    lead_html = md_to_html_fragment(lead, sizes, fm.get("rows"), words, fm.get("films"))
+    page = f"projects/{slug}/"
+    lead_html = page_anchors(md_to_html_fragment(lead, sizes, fm.get("rows"), words, fm.get("films")), page)
     parts.append(f'<article class="project-body">{lead_html}</article>')
     parts.append("</section>")
     if rest.strip():
-        more_html = md_to_html_fragment(rest, sizes, fm.get("rows"), words, fm.get("films"))
+        more_html = page_anchors(md_to_html_fragment(rest, sizes, fm.get("rows"), words, fm.get("films")), page)
         parts.append(f'<section class="project-more">{more_html}</section>')
     gallery = fm.get("gallery")
     if isinstance(gallery, list) and gallery:
