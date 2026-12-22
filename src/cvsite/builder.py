@@ -360,6 +360,12 @@ def render_ctx(path: str = "", nav_active: str | None = None, words: Words | Non
     words = words or Words(DEFAULT_LANG)
     lang = words.lang
     here = lang_prefix(lang) + path
+    # The English address opens a visitor's own language (partials/language_pick.html): any language they picked in
+    # the menu, or one the browser asks for, except those kept from search engines.
+    language_pick = {
+        "pages": {code: "/" + lang_prefix(code) + path for code in LANGS},
+        "offered": [code for code, info in LANGS.items() if not info.get("noindex")],
+    }
     return {
         "base_href": "/",
         "site_url": SITE_URL,
@@ -371,6 +377,7 @@ def render_ctx(path: str = "", nav_active: str | None = None, words: Words | Non
         "lang": lang,
         "locale": LANGS[lang]["locale"],
         "noindex": LANGS[lang].get("noindex", False),
+        "language_pick": language_pick if lang == DEFAULT_LANG else None,
         "t": words,
         "ui_js": {key: words(key) for key in JS_WORDS},
         "languages": [

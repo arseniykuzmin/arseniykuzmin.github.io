@@ -129,10 +129,22 @@ function setupHeaderScrollTitle() {
     window.addEventListener('resize', updateHeaderHeight);
 }
 
-// The language list closes like a menu: a click elsewhere or Escape.
+// The language list closes like a menu: a click elsewhere or Escape. A language picked in it is kept for the
+// next visits (partials/language_pick.html); the middle button, which opens a new tab, counts as a pick too.
 function setupLanguageMenu() {
     const menu = document.querySelector('.lang-menu');
     if (!menu) return;
+    const keep = (e) => {
+        const link = e.target.closest('.lang-list a');
+        if (!link || e.button > 1) return;
+        try {
+            localStorage.setItem('cvLang', link.hreflang);
+        } catch (err) {
+            return;
+        }
+    };
+    menu.addEventListener('click', keep);
+    menu.addEventListener('auxclick', keep);
     document.addEventListener('click', (e) => {
         if (menu.open && !menu.contains(e.target)) menu.open = false;
     });

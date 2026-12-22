@@ -2,6 +2,9 @@
 <html lang="{{ lang }}">
 
 <head>
+{% if language_pick %}
+{% include "partials/language_pick.html" %}
+{% endif %}
     <script>
         (function () {
             var storedTheme = null;

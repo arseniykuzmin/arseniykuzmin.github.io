@@ -1,0 +1,26 @@
+    <script>
+        // Someone arriving at an English address gets the language they once picked in the menu, or else the first
+        // one of their browser's that the site has. Links inside the site, Back, Forward and a reload change
+        // nothing, and an address that names its language (/ru/, /ja/, /ga/) has no such script.
+        (function (pages, offered) {
+            var visit = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            if (visit && visit.type !== 'navigate') return;
+            if (document.referrer.indexOf(location.origin + '/') === 0) return;
+            var picked = null;
+            try {
+                picked = localStorage.getItem('cvLang');
+            } catch (e) {
+                picked = null;
+            }
+            if (!Object.prototype.hasOwnProperty.call(pages, picked)) {
+                picked = (navigator.languages || [navigator.language || '']).map(function (code) {
+                    return code.toLowerCase().split('-')[0];
+                }).filter(function (code) {
+                    return offered.indexOf(code) !== -1;
+                })[0];
+            }
+            if (picked && picked !== document.documentElement.lang) {
+                location.replace(pages[picked] + location.search + location.hash);
+            }
+        })({{ language_pick.pages | tojson }}, {{ language_pick.offered | tojson }});
+    </script>

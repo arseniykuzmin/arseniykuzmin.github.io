@@ -138,6 +138,23 @@ class UnindexedLanguage(unittest.TestCase):
         self.assertEqual([language["code"] for language in ctx["languages"] if language["current"]], ["ga"])
 
 
+class LanguagePick(unittest.TestCase):
+    """The English address opens the visitor's language; an address that names its language never does."""
+
+    def test_only_an_english_page_looks_for_the_visitors_language(self):
+        self.assertIsNotNone(render_ctx("cv.html", words=Words("en"))["language_pick"])
+        for lang in ("ru", "ja", "ga"):
+            self.assertIsNone(render_ctx("cv.html", words=Words(lang))["language_pick"], lang)
+
+    def test_it_leads_to_the_same_page_and_never_sends_anyone_to_irish_unasked(self):
+        pick = render_ctx("projects/pihti-setup/", words=Words("en"))["language_pick"]
+        self.assertEqual(pick["pages"], {
+            "en": "/projects/pihti-setup/", "ru": "/ru/projects/pihti-setup/",
+            "ja": "/ja/projects/pihti-setup/", "ga": "/ga/projects/pihti-setup/",
+        })
+        self.assertEqual(pick["offered"], ["en", "ru", "ja"])
+
+
 class Links(unittest.TestCase):
     def test_a_translated_page_links_to_pages_in_its_language(self):
         html = (
