@@ -378,7 +378,9 @@ html:lang(ja) :is(h1, h2, h3, strong) {
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
         max-height: 0;
         overflow: hidden;
-        transition: max-height 0.2s ease;
+        /* Closed, the menu is hidden too, so the Tab key passes by; it hides once it has folded. */
+        visibility: hidden;
+        transition: max-height 0.2s ease, visibility 0s linear 0.2s;
     }
 
     .nav-menu li {
@@ -391,6 +393,8 @@ html:lang(ja) :is(h1, h2, h3, strong) {
 
     .nav-menu.is-open {
         max-height: 80vh;
+        visibility: visible;
+        transition: max-height 0.2s ease;
     }
 
     /* In the phone menu the language is one more row, and its list opens in place. */

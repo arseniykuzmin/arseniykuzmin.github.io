@@ -559,9 +559,26 @@
     drawer.querySelectorAll("a[href*='#']").forEach(function (link) {
       link.addEventListener("click", closeDrawer);
     });
+    // The page behind is covered, so the Tab key stays in the sheet, as in the picture viewer.
+    function stops() {
+      return Array.from(
+        sheet.querySelectorAll("a[href], button:not([disabled]), input, summary, [tabindex]:not([tabindex='-1'])")
+      ).filter(function (el) {
+        return el.getClientRects().length > 0;
+      });
+    }
+
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+      if (!drawer.classList.contains("is-open")) return;
+      if (e.key === "Escape") {
         closeDrawer();
+      } else if (e.key === "Tab" && sheet) {
+        const all = stops();
+        if (!all.length) return;
+        const at = all.indexOf(document.activeElement);
+        const step = e.shiftKey ? -1 : 1;
+        e.preventDefault();
+        all[at === -1 ? (e.shiftKey ? all.length - 1 : 0) : (at + step + all.length) % all.length].focus();
       }
     });
   }
