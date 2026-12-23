@@ -322,6 +322,32 @@ html:lang(ja) :is(h1, h2, h3, strong) {
     opacity: 0;
 }
 
+/* A narrow window that still has the whole menu in a row: closer and a little smaller, so that the language and
+   theme buttons at its end stay in the window in every language (Russian is the widest). */
+@media (min-width: 761px) and (max-width: 960px) {
+    .site-header-inner {
+        gap: 10px;
+    }
+
+    .site-brand {
+        font-size: clamp(18px, 2.4vw, 24px);
+    }
+
+    .nav-menu {
+        gap: 4px;
+    }
+
+    .nav-menu > li > a {
+        padding: 6px;
+        font-size: clamp(14px, 1.75vw, 16px);
+    }
+
+    .nav-menu > li > a,
+    .lang-menu > summary {
+        white-space: nowrap;
+    }
+}
+
 /* Mobile: hamburger + collapsible panel */
 @media (max-width: 760px) {
     :root {
